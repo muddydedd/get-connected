@@ -2,7 +2,7 @@
 # Container entrypoint (P24.01). Runs as the unprivileged `node` user.
 #   1. Applies committed Prisma migrations (retried while PostgreSQL boots).
 #   2. Runs the idempotent academic catalog seed.
-#   3. Starts API + web + gateway through tools/start-stack.mjs.
+#   3. Starts API + web + gateway through docker/start-stack.mjs.
 #
 # Set RUN_MIGRATIONS=false to skip step 1 and RUN_SEED=false to skip step 2
 # (for example when migrations run as a separate release job).
@@ -42,4 +42,4 @@ if [ "${RUN_MIGRATIONS:-true}" = "true" ]; then
   fi
 fi
 
-exec node tools/start-stack.mjs
+exec node docker/start-stack.mjs
