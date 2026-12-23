@@ -136,6 +136,10 @@ launch('api', [apiEntry], resolve(repoRoot, 'apps/api'))
 launch('web', [nextBin, 'start', '-p', webPort, '-H', '127.0.0.1'], resolve(repoRoot, 'apps/web'))
 await waitForUpstreams()
 if (!stopping) {
-  launch('gateway', [gatewayEntry], resolve(repoRoot, 'apps/gateway'))
+  // http-proxy@1.18.1 (the latest release) still calls util._extend when it
+  // builds an outgoing request, which prints a DEP0060 deprecation notice on
+  // Node 26 for the first proxied request. Silence only that notice so the
+  // container log stays clean; every other warning and deprecation still shows.
+  launch('gateway', ['--disable-warning=DEP0060', gatewayEntry], resolve(repoRoot, 'apps/gateway'))
   console.log('[start-stack] API, web and gateway started')
 }
