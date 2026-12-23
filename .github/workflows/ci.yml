@@ -5,7 +5,8 @@
 #   test         unit tests for contracts, db, api, web, gateway (the API
 #                readiness tests ping a PostgreSQL service)
 #   integration  PostgreSQL service + Redis service, fresh migrations, idempotent
-#                seed (run twice), 244 integration tests on isolated databases
+#                seed (run twice), API + gateway build, 257 integration tests on
+#                isolated databases
 #   release      production build, fresh migrate + seed, full-stack smoke on the
 #                built gateway topology, design-kit / catalog / visual-harness
 #                checks and release artifact validation (tools/verify-release.mjs)
@@ -135,6 +136,12 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm db:generate
+      # The integration suites start the built API and gateway as child
+      # processes (dist/server.js), so they must be compiled in this job too.
+      - name: Build contracts, db, API and gateway (integration tests spawn the built servers)
+        run: >-
+          pnpm -r --filter @getconnected/contracts --filter @getconnected/db
+          --filter @getconnected/api --filter @getconnected/gateway build
       - name: Apply migrations to a fresh database
         run: pnpm db:migrate
       - name: Seed academic catalog (first run)

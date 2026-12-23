@@ -4,8 +4,19 @@ packages:
 
 # pnpm 12: install scripts are denied unless explicitly allowed here.
 # Each entry below was reviewed for this project (Prisma engines, esbuild,
-# Next.js native tooling, image/font resolvers). Everything else stays denied.
+# Next.js native tooling, image/font resolvers, embedded-postgres binaries).
+# embedded-postgres is a dev-only helper for local PostgreSQL (`pnpm local:pg`);
+# its platform packages only rehydrate symlinks in a postinstall script. Every
+# platform variant is listed so Linux CI / Docker installs approve the same
+# script as Windows development machines. Everything else stays denied.
 allowBuilds:
+  '@embedded-postgres/darwin-arm64': true
+  '@embedded-postgres/darwin-x64': true
+  '@embedded-postgres/linux-arm': true
+  '@embedded-postgres/linux-arm64': true
+  '@embedded-postgres/linux-ia32': true
+  '@embedded-postgres/linux-ppc64': true
+  '@embedded-postgres/linux-x64': true
   '@embedded-postgres/windows-x64': true
   '@prisma/engines': true
   '@tailwindcss/oxide': true
