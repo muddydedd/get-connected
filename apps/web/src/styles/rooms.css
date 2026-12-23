@@ -1,0 +1,347 @@
+/*
+ * Rooms and matchmaking (Phase 12, UI12; references 07 and 08).
+ *
+ * 07: a 640px column 141px below the 92px header with the "Choose a room."
+ *     heading and two selectable rows (Duo, Squad) built from the reference
+ *     `.item` row: 35px vertical padding, hairline above, 27px gap, a 44px
+ *     avatar group overlapping 24%, the room name and detail line, and the
+ *     accent arrow.
+ * 08: a 728px stage centring the 285px plate with the dashed 250px search
+ *     ring, the 151px hero motif inside it, the heading, the room-type/clock
+ *     line and Cancel. Motion, when enabled, is clipped to the ring.
+ */
+
+/* ------------------------------------------------------------------ 07 rooms */
+
+/* Reference 07: 640px column, 141px above the heading, 60px below. */
+.shell-wrap.shell-wrap--rooms {
+  padding: 141px 0 60px;
+}
+
+.rooms-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 34px;
+  min-width: 0;
+}
+
+.rooms-head {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.rooms-status {
+  font-size: 15px;
+}
+
+.rooms-list {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.rooms-row {
+  display: flex;
+  align-items: center;
+  gap: 27px;
+  width: 100%;
+  margin: 0;
+  padding: 35px 0;
+  border: 0;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.rooms-row:disabled {
+  cursor: progress;
+}
+
+.rooms-row__avatars {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  flex: none;
+}
+
+.rooms-row__text {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+/* Reference h3 inside the row: display face, 30px, line-height 1. */
+.rooms-row__title {
+  font-family: var(--font-display);
+  font-size: 30px;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0;
+  color: var(--txt);
+}
+
+.rooms-row__arrow {
+  flex: none;
+  color: var(--accent);
+}
+
+.rooms-note {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--m);
+  font-size: 14px;
+}
+
+.rooms-note svg {
+  flex: none;
+}
+
+.rooms-resume {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 18px;
+  padding: 14px 18px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--box);
+  font-size: 14px;
+}
+
+.rooms-resume__link {
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.rooms-error {
+  color: var(--accent);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .rooms-row__arrow {
+    transition: transform 0.15s ease;
+  }
+
+  .rooms-row:not(:disabled):hover .rooms-row__arrow,
+  .rooms-row:not(:disabled):focus-visible .rooms-row__arrow {
+    transform: translateX(4px);
+  }
+}
+
+/* ------------------------------------------------------------ 08 matchmaking */
+
+/* The stage itself centres the content; it adds no page padding. */
+.shell-wrap.shell-wrap--matchmaking {
+  padding: 0;
+}
+
+.mm-stage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 728px;
+}
+
+.mm-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 22px;
+  min-width: 0;
+  max-width: 100%;
+  text-align: center;
+}
+
+/* 285px plate holding the 250px dashed search ring. */
+.mm-plate {
+  width: 285px;
+  height: 285px;
+  flex: none;
+}
+
+.mm-ring {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 250px;
+  height: 250px;
+  flex: none;
+  border: 1px dashed #b9778240;
+  border-radius: 50%;
+  /* Any motion or connection wave is clipped to the illustrated ring. */
+  overflow: hidden;
+}
+
+/* Reference `.art`: hero.png at 151px, cover, screen blend, centred, with
+   the same grade and feathered mask the landing motif uses (.hero__art).
+   No top/left here on purpose: as an absolutely positioned child of the
+   flex plate it takes the plate's centred static position, exactly like the
+   reference `.art` (and the landing hero), so subpixel rounding matches. */
+.mm-ring__art {
+  position: absolute;
+  width: 151px;
+  aspect-ratio: 1;
+  background: center / cover url('/art/hero.png');
+  mix-blend-mode: screen;
+  filter: saturate(0.33) brightness(0.96);
+  -webkit-mask-image: radial-gradient(closest-side, #000 88%, #0000 138%);
+  mask-image: radial-gradient(closest-side, #000 88%, #0000 138%);
+  pointer-events: none;
+}
+
+/* Light themes: screen blend over a near-white page would erase the dark
+   glass bubbles, so the motif is drawn normally with a feathered mask, the
+   same treatment the landing motif uses. */
+html[data-theme='SAKURA_PINK'] .mm-ring__art,
+html[data-theme='PURE_LIGHT'] .mm-ring__art {
+  mix-blend-mode: normal;
+  filter: saturate(0.62) brightness(1.02) contrast(0.98);
+  -webkit-mask-image: radial-gradient(closest-side, #000 46%, #0000 98%);
+  mask-image: radial-gradient(closest-side, #000 46%, #0000 98%);
+}
+
+/* Connection wave: opt-in decorative motion, hidden at rest, clipped by the
+   ring above and never wider than the ring even at its largest scale. */
+.mm-ring__wave {
+  display: none;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html[data-motion='on'] .mm-ring__wave {
+    position: absolute;
+    inset: 35%;
+    display: block;
+    border: 1px solid var(--accent);
+    border-radius: 50%;
+    opacity: 0;
+    animation: mm-ring-wave 2.6s ease-out infinite;
+  }
+
+  html[data-motion='on'] .mm-ring__wave::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border: 1px solid var(--accent);
+    border-radius: 50%;
+    animation: mm-ring-wave 2.6s ease-out 1.3s infinite;
+  }
+
+  @keyframes mm-ring-wave {
+    0% {
+      transform: scale(0.35);
+      opacity: 0.5;
+    }
+
+    100% {
+      transform: scale(1.5);
+      opacity: 0;
+    }
+  }
+}
+
+.mm-status {
+  display: block;
+  white-space: pre-wrap;
+}
+
+.mm-error {
+  max-width: 440px;
+  color: var(--accent);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.mm-members {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px 22px;
+  max-width: 560px;
+}
+
+.mm-member {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  letter-spacing: -0.2px;
+  color: var(--txt);
+}
+
+.mm-member__guest {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  flex: none;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--soft);
+  color: var(--accent);
+  font-family: var(--font-display);
+  font-size: 20px;
+  letter-spacing: 0;
+}
+
+/* ------------------------------------------------------------- responsive */
+
+@media (max-width: 900px) {
+  .shell-wrap.shell-wrap--rooms {
+    padding: 64px 0 56px;
+  }
+
+  .mm-stage {
+    height: auto;
+    min-height: 600px;
+    padding: 56px 0 72px;
+  }
+}
+
+@media (max-width: 640px) {
+  .shell-wrap.shell-wrap--rooms {
+    padding: 36px 0 44px;
+  }
+
+  .rooms-stack {
+    gap: 26px;
+  }
+
+  .rooms-head h1,
+  .mm-col h1 {
+    font-size: 40px;
+  }
+
+  .rooms-row {
+    gap: 16px;
+    padding: 26px 0;
+  }
+
+  .rooms-row__title {
+    font-size: 26px;
+  }
+
+  .mm-stage {
+    min-height: 540px;
+    padding: 40px 0 64px;
+  }
+}

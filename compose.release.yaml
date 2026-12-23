@@ -1,0 +1,128 @@
+# Production-like local release stack (Phase 24, P24.01).
+#
+#   node tools/generate-secrets.mjs --release-env > .env.release   # local only, never commit
+#   docker compose --env-file .env.release -f compose.release.yaml up -d --build
+#   open https://localhost:8443   (Caddy internal CA: accept the warning or trust the root)
+#   docker compose --env-file .env.release -f compose.release.yaml down
+#
+# Four services on a private network; only Caddy publishes a port:
+#   caddy     same-origin TLS reverse proxy, WebSocket upgrades included (8443)
+#   app       the release image: gateway + API (persistent Node process) + Next.js
+#   postgres  durable data, named volume pgdata
+#   redis     live/ephemeral state only, named volume redisdata, no AOF/RDB
+#
+# Secrets come from .env.release (APP_SECRET, POSTGRES_PASSWORD, REDIS_PASSWORD);
+# compose refuses to start when one is missing. Nothing here is a public
+# deployment: for Render see render.yaml and docs/DEPLOYMENT.md.
+name: getconnected-release
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: getconnected
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env.release}
+      POSTGRES_DB: getconnected
+      POSTGRES_INITDB_ARGS: '--encoding=UTF8 --locale=C'
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U getconnected -d getconnected']
+      interval: 5s
+      timeout: 3s
+      retries: 20
+      start_period: 5s
+    networks: [backend]
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    environment:
+      REDIS_PASSWORD: ${REDIS_PASSWORD:?set REDIS_PASSWORD in .env.release}
+    # Live state only: nothing in Redis must survive a restart (PostgreSQL is
+    # the durable store). Password required on every connection.
+    command:
+      [
+        'sh',
+        '-c',
+        'exec redis-server --requirepass "$$REDIS_PASSWORD" --appendonly no --save "" --maxmemory 256mb --maxmemory-policy allkeys-lru',
+      ]
+    volumes:
+      - redisdata:/data
+    healthcheck:
+      test: ['CMD-SHELL', 'redis-cli -a "$$REDIS_PASSWORD" --no-auth-warning ping | grep -q PONG']
+      interval: 5s
+      timeout: 3s
+      retries: 20
+      start_period: 3s
+    networks: [backend]
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: getconnected:release
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    environment:
+      NODE_ENV: production
+      PORT: '10000'
+      GATEWAY_HOST: 0.0.0.0
+      WEB_ORIGIN: ${PUBLIC_ORIGIN:-https://localhost:8443}
+      NEXT_PUBLIC_APP_ORIGIN: ${PUBLIC_ORIGIN:-https://localhost:8443}
+      API_INTERNAL_URL: http://127.0.0.1:4000
+      DATABASE_URL: postgresql://getconnected:${POSTGRES_PASSWORD}@postgres:5432/getconnected
+      REDIS_URL: redis://:${REDIS_PASSWORD}@redis:6379
+      APP_SECRET: ${APP_SECRET:?set APP_SECRET in .env.release}
+      # Optional public Google OAuth web client ID for student-email
+      # verification; empty keeps signup closed (fails closed by design).
+      GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
+      LOG_LEVEL: ${LOG_LEVEL:-info}
+      # Owner policy decisions stay off unless explicitly approved (Phase 22).
+      AGE_GROUP_MIXING_APPROVED: ${AGE_GROUP_MIXING_APPROVED:-false}
+      RETENTION_SWEEP_SECONDS: ${RETENTION_SWEEP_SECONDS:-21600}
+      RUN_MIGRATIONS: 'true'
+      RUN_SEED: 'true'
+    expose:
+      - '10000'
+    # The app never writes durable data to disk; the tmpfs covers /tmp and
+    # Next.js image-optimizer cache so the root filesystem can stay read-only.
+    read_only: true
+    tmpfs:
+      - /tmp
+      - /app/apps/web/.next/cache
+    security_opt:
+      - no-new-privileges:true
+    networks: [backend]
+
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    depends_on:
+      app:
+        condition: service_healthy
+    environment:
+      GC_SITE_ADDRESS: localhost:8443
+      GC_UPSTREAM: app:10000
+      GC_TLS_MODE: internal
+    ports:
+      - '8443:8443'
+    volumes:
+      - ./docker/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    networks: [backend]
+
+networks:
+  backend:
+
+volumes:
+  pgdata:
+  redisdata:
+  caddy_data:
+  caddy_config:

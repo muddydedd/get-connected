@@ -1,0 +1,682 @@
+/*
+ * Ludo screen (Phase 18, UI18; reference 11) and the approved board art.
+ *
+ *  - the 988px play area: a 570px left column (four seat labels, the 570px
+ *    approved board, the turn strip with Roll dice) and an 89px gutter to a
+ *    slim conversation column on the right (title, hint, chat, composer);
+ *  - the 15x15 board art itself is drawn from inline grid styles in
+ *    components/ludo/LudoBoard.tsx (reference-exact cells, bases, tokens,
+ *    stars and centre diamond) and filtered `saturate(.56)`;
+ *  - live cues: the pulsing turn dot, legal token rings, move-target cells and
+ *    the lazy Babylon.js canvas layer that only animates actual rolls/moves.
+ *
+ * Only the surrounding UI gets restrained retro styling; the board keeps the
+ * approved art pixel for pixel (reference 11).
+ */
+
+/* --------------------------------------------------------------- nav row */
+
+.ludo-nav {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.ludo-soundbtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--m);
+}
+
+.ludo-soundbtn:hover {
+  color: var(--txt);
+}
+
+.ludo-soundbtn svg {
+  fill: var(--m);
+}
+
+/* --------------------------------------------------------------- play area */
+
+.ludo-page {
+  width: 988px;
+  max-width: 100%;
+  margin: auto;
+  padding: 62px 0 60px;
+}
+
+.ludo-grid {
+  display: grid;
+  grid-template-columns: 570px 1fr;
+  gap: 89px;
+  align-items: start;
+}
+
+.ludo-main {
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+  min-width: 0;
+}
+
+.ludo-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.ludo-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-width: 0;
+}
+
+.ludo-col {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  min-width: 0;
+}
+
+.ludo-grow {
+  flex: 1;
+  min-width: 0;
+}
+
+/* --------------------------------------------------------------- seat labels */
+
+.ludo-seats {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  height: 48px;
+  flex: none;
+}
+
+.ludo-seat {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+  white-space: nowrap;
+}
+
+.ludo-seat[data-turn='true'] {
+  color: var(--txt);
+}
+
+.ludo-seat[data-finished='true'] {
+  color: var(--m);
+}
+
+.ludo-seat__swatch {
+  flex: none;
+  width: 10px;
+  height: 10px;
+}
+
+.ludo-seat__rank {
+  margin-left: 2px;
+  color: var(--m);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: -0.2px;
+}
+
+/* --------------------------------------------------------------- board host */
+
+.ludo-board-frame {
+  position: relative;
+  flex: none;
+}
+
+.ludo-board {
+  position: relative;
+  display: grid;
+}
+
+.ludo-cell,
+.ludo-centre {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-width: 0;
+  min-height: 0;
+}
+
+.ludo-base {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-width: 0;
+  min-height: 0;
+}
+
+/* Duo keeps all four corners as approved art; the two idle corners get no
+   colour change (the board art stays exact) - only live cues are added. */
+.ludo-base--idle {
+  background-blend-mode: normal;
+}
+
+.ludo-base__slots {
+  display: grid;
+}
+
+.ludo-slot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+/* Tokens stay in normal paint order (like the reference, where a track token
+   is a child of its cell) so the next cell's hairline border paints over the
+   token's drop shadow. Only interactive / home-marked tokens are positioned. */
+.ludo-token {
+  display: block;
+  flex: none;
+  position: static;
+}
+
+.ludo-token[data-home='true'] {
+  position: relative;
+}
+
+.ludo-token--legal {
+  position: relative;
+  cursor: pointer;
+  z-index: 4;
+}
+
+.ludo-token--legal::after {
+  content: '';
+  position: absolute;
+  inset: -5px;
+  border-radius: 50%;
+  border: 2px solid var(--accent);
+  opacity: 0.9;
+  pointer-events: none;
+  animation: ludo-pulse 1.4s ease-in-out infinite;
+}
+
+.ludo-token--legal:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+.ludo-token--legal:disabled {
+  cursor: progress;
+}
+
+.ludo-token__home {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  pointer-events: none;
+}
+
+/* Destination cells of the legal moves in reach (never shown at rest). */
+.ludo-cell--target::after {
+  content: '';
+  position: absolute;
+  inset: 5px;
+  border-radius: 50%;
+  border: 2px dashed var(--hot);
+  opacity: 0.85;
+  pointer-events: none;
+}
+
+.ludo-cell {
+  position: relative;
+}
+
+@keyframes ludo-pulse {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(0.94);
+  }
+  50% {
+    opacity: 0.95;
+    transform: scale(1.06);
+  }
+}
+
+/* In-room stage (Phase 18): the same approved board, one cell size smaller. */
+.game-board__ludo {
+  display: flex;
+  justify-content: center;
+  min-width: 0;
+  padding: 6px 0 2px;
+}
+
+.game-board--ludo .game-board__ludo .ludo-board-frame {
+  box-shadow: 0 18px 40px #00000040;
+  border-radius: 12px;
+}
+
+/* The lazy Babylon.js layer sits over the resting board, never blocks input. */
+.ludo-engine-host {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.ludo-engine-host canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  outline: none;
+}
+
+/* --------------------------------------------------------------- turn strip */
+
+.ludo-turn {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+  color: var(--m);
+  font-size: 14px;
+}
+
+.ludo-turn svg {
+  fill: currentColor;
+}
+
+.ludo-turn[data-self='true'] {
+  color: var(--txt);
+}
+
+.ludo-turn__die {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 5px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: var(--soft);
+  color: var(--txt);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1;
+}
+
+.ludo-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 46px;
+}
+
+.ludo-foot__actions {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.ludo-movelist {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ludo-movelist__btn {
+  height: 34px;
+  padding: 0 11px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-control);
+  background: var(--soft);
+  color: var(--txt);
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  letter-spacing: -0.2px;
+}
+
+.ludo-movelist__btn:hover {
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--line));
+}
+
+.ludo-movelist__btn:disabled {
+  opacity: 0.55;
+}
+
+.ludo-live {
+  min-height: 20px;
+  color: var(--m);
+  font-size: 14px;
+}
+
+/* --------------------------------------------------------------- side column */
+
+.ludo-side {
+  display: flex;
+  flex-direction: column;
+  gap: 29px;
+  min-width: 0;
+  min-height: 100%;
+  align-self: stretch;
+}
+
+.ludo-side__titles {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ludo-side__titles h2 {
+  overflow-wrap: anywhere;
+}
+
+.ludo-side__spacer {
+  flex: 1;
+  min-height: 18px;
+}
+
+.ludo-side__line {
+  flex: none;
+  width: 100%;
+  height: 1px;
+  background: var(--line);
+}
+
+.ludo-side__hint {
+  overflow-wrap: anywhere;
+}
+
+.ludo-chat {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  min-width: 0;
+}
+
+.ludo-chat__head h3 {
+  font-size: 30px;
+}
+
+.ludo-chat__head svg {
+  fill: currentColor;
+}
+
+/* The resting conversation column is a plain flex column (reference 11); a
+   scroll container would round the avatar rims to its layer grid. The live
+   screen adds scrolling for long conversations only. */
+.ludo-chat__log {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  min-width: 0;
+}
+
+.ludo-chat__log--live {
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.ludo-msg {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  font-size: 16px;
+  line-height: 1.35;
+}
+
+.ludo-msg small {
+  flex: none;
+  white-space: nowrap;
+}
+
+.ludo-msg__body {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.ludo-msg[data-side='out'] small {
+  color: var(--txt);
+}
+
+.ludo-msg[data-pending='true'] {
+  opacity: 0.6;
+}
+
+.ludo-msg[data-failed='true'] .ludo-msg__body {
+  color: var(--danger);
+}
+
+.ludo-composer {
+  width: 100%;
+}
+
+.ludo-composer input {
+  flex: 1;
+  min-width: 0;
+  height: 47px;
+  padding: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--txt);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: inherit;
+}
+
+.ludo-composer input::placeholder {
+  color: var(--m);
+  opacity: 1;
+}
+
+.ludo-composer__send {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  padding: 0;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--m);
+}
+
+.ludo-composer__send:hover {
+  color: var(--txt);
+}
+
+.ludo-composer__send:disabled {
+  opacity: 0.45;
+}
+
+/* --------------------------------------------------------------- live states */
+
+.ludo-inline-note {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-control);
+  background: var(--box);
+  color: var(--m);
+  font-size: 14px;
+}
+
+.ludo-inline-note[data-tone='error'] {
+  border-color: color-mix(in srgb, var(--danger) 55%, var(--line));
+  color: var(--txt);
+}
+
+.ludo-frame {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  width: 570px;
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 62px 0 60px;
+}
+
+.ludo-frame h2 {
+  overflow-wrap: anywhere;
+}
+
+.ludo-frame__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* Result / lobby surface keeps the approved board at rest above the outcome. */
+.ludo-result {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  min-width: 0;
+}
+
+.ludo-result__headline {
+  font-family: var(--font-display);
+  font-size: 49px;
+  font-weight: 400;
+  line-height: 1;
+}
+
+.ludo-result__reason {
+  text-transform: capitalize;
+}
+
+.ludo-standings {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ludo-standings__row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 40px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-control);
+  background: var(--box);
+}
+
+.ludo-standings__row[data-outcome='WIN'] {
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--line));
+}
+
+.ludo-standings__rank {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 5px;
+  background: var(--soft);
+  color: var(--txt);
+  font-family: var(--font-mono);
+  font-size: 13px;
+}
+
+.ludo-standings__name {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* --------------------------------------------------------------- responsive */
+
+@media (max-width: 1080px) {
+  .ludo-page {
+    width: min(988px, calc(100% - 48px));
+  }
+
+  .ludo-grid {
+    grid-template-columns: 570px minmax(0, 1fr);
+    gap: 44px;
+  }
+}
+
+@media (max-width: 960px) {
+  .ludo-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 34px;
+    justify-items: center;
+  }
+
+  /* Phase 22 (UI22): the column must take the real grid width, otherwise the
+     570px seat row sizes the whole column and the board is clipped on phones. */
+  .ludo-main {
+    align-items: center;
+    width: 100%;
+  }
+
+  .ludo-seats,
+  .ludo-foot,
+  .ludo-side {
+    width: 570px;
+    max-width: 100%;
+  }
+
+  .ludo-side__spacer {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .ludo-page {
+    width: calc(100% - 32px);
+    padding: 34px 0 60px;
+  }
+
+  .ludo-board-frame {
+    zoom: 0.56;
+  }
+
+  .ludo-seats {
+    height: auto;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    row-gap: 10px;
+  }
+
+  .ludo-foot {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .ludo-foot__actions {
+    justify-content: space-between;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ludo-token--legal::after {
+    animation: none;
+    opacity: 0.8;
+  }
+}

@@ -1,0 +1,7458 @@
+/*
+ * Minimal Retro v2 component styles (Phase 04, P04.01-P04.05).
+ *
+ * Values are taken from the final computed cascade of design/html/reference.css
+ * (the last declaration for each property wins there) plus the inline
+ * exceptions of the approved screens. Class names used by the reference
+ * markup keep their reference names (.btn, .tag, .av, .tile, .frame,
+ * .retrobar, .rail, .tab, .input, .sel, .main, .ghost, .big, .sm, .wide ...);
+ * generic layout helpers are prefixed `u-` so they never collide with
+ * Tailwind utilities.
+ */
+
+/* ---------------------------------------------------------------- layout */
+
+.u-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.u-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.u-col {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.u-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.u-grid {
+  display: grid;
+  gap: 22px;
+}
+
+.u-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.u-grow {
+  flex: 1;
+  min-width: 0;
+}
+
+.u-wrap {
+  flex-wrap: wrap;
+}
+
+.line {
+  height: 1px;
+  background: var(--line);
+  width: 100%;
+  flex: none;
+}
+
+.mut {
+  color: var(--m);
+}
+
+.red {
+  color: var(--accent);
+}
+
+.green {
+  color: var(--green);
+}
+
+.ey {
+  font-family: var(--font-pixel);
+  font-size: 13px;
+  font-weight: 400;
+  line-height: normal;
+  letter-spacing: -0.6px;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.text-link {
+  color: var(--accent);
+}
+
+.text-link:hover {
+  text-decoration: underline;
+}
+
+/* ---------------------------------------------------------------- header */
+
+.site-head {
+  height: var(--head-h);
+  background: transparent;
+}
+
+.site-head__wrap {
+  width: calc(100% - (var(--head-inset) * 2));
+  margin: auto;
+  height: 100%;
+}
+
+.site-head__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  height: 100%;
+}
+
+.site-head__side {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  min-width: 0;
+}
+
+/* Header controls keep their full touch size and never shrink into each
+   other; on very narrow screens the row wraps instead (see the 360px query). */
+.site-head__side > * {
+  flex: none;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-display);
+  font-size: 32px;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.35px;
+  color: var(--txt);
+  white-space: nowrap;
+  flex: none;
+  min-height: var(--tap);
+  border-radius: 4px;
+}
+
+.brand svg {
+  width: 31px;
+  height: 31px;
+}
+
+/* Also used on a <button> while "Log in" is staged, so the box resets that a
+   link does not need are spelled out here; they change nothing for links. */
+.head-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-weight: 520;
+  color: var(--txt);
+  white-space: nowrap;
+}
+
+.head-link:hover {
+  color: var(--accent);
+}
+
+.head-note {
+  color: var(--m);
+  white-space: nowrap;
+}
+
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--tap);
+  height: var(--tap);
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--m);
+  flex: none;
+}
+
+.icon-btn:hover {
+  color: var(--txt);
+}
+
+/*
+ * In the reference header the theme trigger is an 18px icon sitting in a
+ * 28px-gap row. The button keeps a 44px hit area and gives back the extra
+ * width through negative margins, so the resting layout is unchanged.
+ */
+.icon-btn--head {
+  margin: 0 -13px;
+}
+
+/* ---------------------------------------------------------- theme switch */
+
+.theme-switch {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.theme-switch__pop {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: -13px;
+  z-index: 40;
+  width: 236px;
+  padding: 8px;
+  border-radius: 10px;
+  background: var(--box);
+  box-shadow:
+    0 0 0 1px var(--line),
+    0 16px 38px #00000066;
+}
+
+.theme-switch__label {
+  display: block;
+  padding: 6px 10px 6px;
+  color: var(--m);
+}
+
+.theme-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 44px;
+  padding: 6px 10px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--txt);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: -0.2px;
+  text-align: left;
+}
+
+.theme-option:hover {
+  background: var(--soft);
+}
+
+.theme-option[aria-checked='true'] {
+  background: var(--tint);
+  color: var(--accent);
+}
+
+.theme-swatch {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  flex: none;
+  box-shadow:
+    inset 0 0 0 1px #ffffff1f,
+    0 0 0 1px var(--line);
+}
+
+.theme-option__state {
+  margin-left: auto;
+  font-size: 11px;
+  color: var(--accent);
+}
+
+/* --------------------------------------------------------------- buttons */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  white-space: nowrap;
+  width: fit-content;
+  height: 46px;
+  padding: 0 19px;
+  border: 0;
+  border-radius: var(--radius-control);
+  background: transparent;
+  color: inherit;
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: -0.2px;
+  text-align: center;
+}
+
+/* Plain .btn is the quiet variant (no box until hovered); .ghost keeps the
+   1px outline from the reference; .soft is a filled secondary action. */
+.btn:not(.main):not(.ghost):not(.soft):hover {
+  background: var(--soft);
+}
+
+/* Reference specificity: `.btn.ghost` (two classes) keeps the 99px pill and
+   15px label from the earlier layer, while a plain `.btn` or `.btn.main.big`
+   resolves to the 6px stepped control. The outline stays 1px. */
+.btn.ghost {
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  background: transparent;
+  font-size: 15px;
+}
+
+.btn.ghost.sm {
+  border-radius: var(--radius-control);
+  font-size: 13px;
+}
+
+.btn.ghost.big {
+  border-radius: var(--radius-control);
+  font-size: 15px;
+}
+
+.btn.ghost:hover {
+  background: var(--soft);
+}
+
+.btn.soft {
+  border: 1px solid var(--line);
+  background: var(--soft);
+}
+
+.btn.soft:hover {
+  border-color: color-mix(in srgb, var(--txt) 26%, var(--line));
+}
+
+.btn.sm {
+  height: 37px;
+  padding: 0 14px;
+  font-size: 13px;
+}
+
+.btn.big {
+  height: 52px;
+  padding: 0 27px;
+  font-size: 15px;
+}
+
+.btn.wide {
+  width: 100%;
+}
+
+.btn.main {
+  background: var(--hot);
+  color: white;
+  border: 0;
+  box-shadow:
+    inset 0 1px #ffffff32,
+    inset 0 -3px #0002;
+  clip-path: polygon(
+    0 5px,
+    5px 5px,
+    5px 0,
+    calc(100% - 5px) 0,
+    calc(100% - 5px) 5px,
+    100% 5px,
+    100% calc(100% - 5px),
+    calc(100% - 5px) calc(100% - 5px),
+    calc(100% - 5px) 100%,
+    5px 100%,
+    5px calc(100% - 5px),
+    0 calc(100% - 5px)
+  );
+}
+
+.btn.main:hover {
+  background: color-mix(in srgb, var(--hot) 92%, var(--txt));
+}
+
+.btn.main svg {
+  margin: 0 2px;
+}
+
+/* The stepped clip-path would clip an outside focus ring, so focused
+   primary buttons fall back to the plain 6px radius with an outside ring. */
+.btn.main:focus-visible {
+  clip-path: none;
+  border-radius: 6px;
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.btn:disabled,
+.btn[aria-disabled='true'] {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.btn[aria-busy='true'] {
+  opacity: 0.75;
+}
+
+/* ------------------------------------------------------------------ tags */
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  white-space: nowrap;
+  width: fit-content;
+  height: 33px;
+  padding: 0 13px;
+  border: 0;
+  border-radius: 5px;
+  background: var(--soft);
+  color: var(--txt);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: -0.2px;
+}
+
+button.tag {
+  min-height: 33px;
+}
+
+button.tag:hover {
+  color: var(--accent);
+}
+
+button.tag:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.tag.sel {
+  color: var(--accent);
+  background: var(--tint);
+  border: 1px solid #c3808a4a;
+}
+
+.tag__remove {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  margin-right: -7px;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: inherit;
+}
+
+.tag__remove:hover {
+  background: var(--tint);
+}
+
+/* ----------------------------------------------------------------- badge */
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 10px;
+  border-radius: 8px;
+  white-space: nowrap;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: -0.2px;
+  background: var(--tint);
+  color: var(--accent);
+}
+
+/* Muted badges sit on --box rather than --soft: with the reference Pure Light
+   tokens #696970 on #eae9e6 is 4.49:1, just under WCAG AA for small text,
+   while #696970 on #f2f1f0 (--box) is 4.83:1. Other themes stay well above AA. */
+.badge--muted {
+  background: var(--box);
+  color: var(--m);
+}
+
+.badge--danger {
+  background: color-mix(in srgb, var(--danger) 14%, transparent);
+  color: var(--danger);
+}
+
+/* ---------------------------------------------------------------- avatar */
+
+/* The avatar artwork fills its circle, so no background colour is painted
+   under it (reference.css `.av` is image-only); a fill under the image
+   shifted the filtered edges by a few levels. */
+.av {
+  position: relative;
+  flex: none;
+  border-radius: 50%;
+  background-color: transparent;
+  background-repeat: no-repeat;
+  filter: saturate(0.55) brightness(1.08);
+}
+
+.av.live::after {
+  content: '';
+  position: absolute;
+  right: 4%;
+  bottom: 4%;
+  width: 18%;
+  height: 18%;
+  max-width: 13px;
+  max-height: 13px;
+  border-radius: 35%;
+  background: var(--green);
+  box-shadow: 0 0 0 2.5px var(--bg);
+}
+
+.dot {
+  display: inline-block;
+  flex: none;
+  width: 6px;
+  height: 6px;
+  border-radius: 2px;
+  background: var(--green);
+  box-shadow: none;
+}
+
+.av-live-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--m);
+}
+
+/* ------------------------------------------------- frames, tiles, panels */
+
+.frame {
+  border-radius: var(--radius-frame);
+  box-shadow: 0 0 0 1px var(--line);
+  overflow: hidden;
+}
+
+.tile {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  white-space: nowrap;
+  flex: none;
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--m);
+}
+
+.tile--sm {
+  width: 45px;
+  height: 45px;
+}
+
+.tile--md {
+  width: 64px;
+  height: 64px;
+  border-radius: 12px;
+}
+
+.tile--lg {
+  width: 102px;
+  height: 102px;
+  border-radius: 14px;
+}
+
+.retrobar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  height: 40px;
+  padding: 0 18px;
+  background: var(--box);
+  border-bottom: 1px solid var(--line);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: normal;
+  /* The reference title bar sits in the 12px mono scale, whose tracking is
+     -0.28px (the same tracking `.retrobar` inherits in reference.css). */
+  letter-spacing: -0.28px;
+  color: var(--m);
+  flex: none;
+}
+
+.panel {
+  background: transparent;
+  border: none;
+  padding: 0;
+}
+
+.flatpanel {
+  padding: 30px;
+  border-radius: 22px;
+  background: var(--box);
+}
+
+/* ------------------------------------------------------- member / shells */
+
+.rail {
+  display: flex;
+  align-items: center;
+  gap: 27px;
+  color: var(--m);
+}
+
+.rail__link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--tap);
+  min-height: var(--tap);
+  /* Also used on a <button> while the destination is staged (StagedLink), so
+     the browser's default button box is reset here; links are unaffected. */
+  margin: -12px -11.5px;
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--m);
+}
+
+.rail__link:hover {
+  color: var(--txt);
+}
+
+.rail__link[aria-current='page'] {
+  color: var(--accent);
+}
+
+.rail__avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--tap);
+  height: var(--tap);
+  margin: -6px -6px -6px -2px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--m);
+  flex: none;
+}
+
+.member-head__mobile {
+  display: none;
+  align-items: center;
+  gap: 10px;
+}
+
+.shell-wrap.shell-wrap--settings {
+  padding: 75px 0 60px;
+}
+
+.settings-grid {
+  display: grid;
+  grid-template-columns: 206px minmax(0, 1fr);
+  gap: 68px;
+  align-items: start;
+}
+
+.settings-side {
+  display: flex;
+  flex-direction: column;
+  gap: 27px;
+  padding-top: 8px;
+  min-width: 0;
+}
+
+.settings-side__nav {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-left: -10px;
+}
+
+/* Settings list labels are body copy (reference 15 / 20-24): DM Sans at 520,
+   the current section at 550 in the accent colour. */
+.settings-side__nav .tab {
+  font-family: var(--font-sans);
+  font-weight: 520;
+  letter-spacing: -0.28px;
+}
+
+.settings-side__nav .tab.active,
+.settings-side__nav .tab[aria-current='page'] {
+  font-weight: 550;
+}
+
+.settings-main {
+  display: flex;
+  flex-direction: column;
+  gap: 33px;
+  min-width: 0;
+}
+
+/* Section column inside a settings page: heading, then body 33px below
+   (reference 15 and 20-24 use `.col` with gap:33px). */
+.settings-section {
+  gap: 33px;
+}
+
+.menu-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.menu-list__item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: var(--tap);
+  padding: 10px 12px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--txt);
+  font-size: 15px;
+  text-align: left;
+}
+
+.menu-list__item:hover {
+  background: var(--soft);
+}
+
+.shell-main {
+  display: block;
+}
+
+.shell-wrap {
+  width: min(var(--shell-w, 840px), calc(100% - 40px));
+  margin: auto;
+  padding: 45px 0 60px;
+}
+
+.game-main {
+  width: min(754px, calc(100% - 40px));
+  margin: auto;
+  padding: 40px 0 60px;
+}
+
+.game-head__side {
+  gap: 26px;
+}
+
+.profile-main {
+  width: min(660px, calc(100% - 40px));
+  margin: auto;
+  padding: 55px 0 60px;
+}
+
+.profile-mobile-bar {
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  height: 72px;
+  padding: 0 25px;
+  color: var(--txt);
+}
+
+.profile-mobile-bar .icon-btn {
+  margin: 0 -12.5px;
+}
+
+/* Natural-width title between the two equal icon buttons: space-between then
+   centres it on the bar exactly like the reference top bar. */
+.profile-mobile-bar__spacer {
+  flex: none;
+}
+
+.admin-main {
+  width: min(1170px, calc(100% - 40px));
+  margin: auto;
+  padding: 44px 0 60px;
+}
+
+.admin-grid {
+  display: grid;
+  grid-template-columns: 162px minmax(0, 1fr);
+  gap: 46px;
+  align-items: start;
+}
+
+.admin-side {
+  display: flex;
+  flex-direction: column;
+  gap: 29px;
+  padding-top: 10px;
+  min-width: 0;
+}
+
+.admin-side__nav {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-left: -10px;
+}
+
+/* Admin column labels are body copy like the settings list (references
+   32-37): DM Sans at 520, the current section at 550 in the accent colour. */
+.admin-side .tab {
+  font-family: var(--font-sans);
+  font-weight: 520;
+  letter-spacing: -0.28px;
+}
+
+.admin-side .tab.active,
+.admin-side .tab[aria-current='page'] {
+  font-weight: 550;
+}
+
+.admin-side__badge {
+  margin-left: auto;
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+  color: var(--accent);
+}
+
+.foot {
+  padding: 30px 0;
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+  color: var(--m);
+}
+
+/* ------------------------------------------------------------------ tabs */
+
+.tab {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  height: 48px;
+  padding: 0 10px;
+  border-radius: 11px;
+  color: var(--m);
+  font-family: var(--font-mono);
+  font-size: 15px;
+  font-weight: 400;
+  letter-spacing: -0.2px;
+  white-space: nowrap;
+}
+
+.tab svg {
+  flex: none;
+}
+
+.tab:hover {
+  color: var(--txt);
+}
+
+.tab.active,
+.tab[aria-current='page'] {
+  color: var(--accent);
+  font-weight: 550;
+  background: transparent;
+}
+
+.tab .grow {
+  flex: 1;
+  min-width: 0;
+}
+
+.tabs {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  border-bottom: 1px solid var(--line);
+  overflow-x: auto;
+}
+
+.tabs__tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: var(--tap);
+  padding: 0 14px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  color: var(--m);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  letter-spacing: -0.2px;
+  white-space: nowrap;
+}
+
+.tabs__tab:hover {
+  color: var(--txt);
+}
+
+.tabs__tab[aria-selected='true'] {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+}
+
+.tabs__panel {
+  padding-top: 18px;
+}
+
+.tabs__panel:focus-visible {
+  outline-offset: 4px;
+}
+
+/* ---------------------------------------------------------------- fields */
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.field__label {
+  font-size: 14px;
+  font-weight: 520;
+  color: var(--txt);
+}
+
+.field__hint {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: -0.2px;
+  color: var(--m);
+}
+
+.field__error {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: -0.2px;
+  color: var(--danger);
+}
+
+.input {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  height: 51px;
+  padding: 0 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-control);
+  background: var(--box);
+  color: var(--m);
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.input svg {
+  color: var(--m);
+}
+
+.input:focus-within {
+  border-color: var(--accent);
+}
+
+.input:has(:focus-visible) {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.input[data-invalid='true'] {
+  border-color: var(--danger);
+}
+
+.input[data-disabled='true'] {
+  opacity: 0.55;
+}
+
+.input__field {
+  flex: 1;
+  min-width: 0;
+  height: 49px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--txt);
+  font-size: 15px;
+  font-weight: 500;
+  outline: none;
+}
+
+.input__field::placeholder {
+  color: var(--m);
+  opacity: 1;
+  font-weight: 450;
+}
+
+.textarea {
+  width: 100%;
+  min-height: 120px;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-control);
+  background: var(--box);
+  color: var(--txt);
+  font-size: 15px;
+  font-weight: 500;
+  resize: vertical;
+}
+
+.textarea::placeholder {
+  color: var(--m);
+  opacity: 1;
+  font-weight: 450;
+}
+
+.textarea:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+  border-color: var(--accent);
+}
+
+.textarea[data-invalid='true'] {
+  border-color: var(--danger);
+}
+
+/* -------------------------------------------------------------- combobox */
+
+.combo {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.combo__anchor {
+  position: relative;
+}
+
+.combo__control {
+  padding-right: 10px;
+}
+
+.combo__toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  margin-right: -4px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--m);
+  flex: none;
+}
+
+.combo__toggle:hover {
+  color: var(--txt);
+  background: var(--soft);
+}
+
+.combo__list {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  z-index: 30;
+  max-height: 320px;
+  overflow-y: auto;
+  padding: 6px;
+  margin: 0;
+  list-style: none;
+  border-radius: 10px;
+  background: var(--box);
+  box-shadow:
+    0 0 0 1px var(--line),
+    0 16px 38px #00000066;
+}
+
+.combo__option {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 2px;
+  min-height: var(--tap);
+  padding: 8px 12px;
+  border-radius: 6px;
+  color: var(--txt);
+  font-size: 15px;
+  line-height: 1.35;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+
+.combo__option[data-active='true'] {
+  background: var(--soft);
+  box-shadow: inset 2px 0 0 var(--accent);
+}
+
+.combo__option[aria-selected='true'] {
+  color: var(--accent);
+}
+
+.combo__option-meta {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: -0.2px;
+  color: var(--m);
+}
+
+.combo__status {
+  padding: 10px 12px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: -0.2px;
+  color: var(--m);
+  overflow-wrap: anywhere;
+}
+
+.combo__status[role='status']:empty {
+  display: none;
+}
+
+/* ------------------------------------------------------ switch & checkbox */
+
+.switch {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  width: 43px;
+  height: 24px;
+  padding: 3px;
+  border: 0;
+  border-radius: 40px;
+  background: #474754;
+  flex: none;
+}
+
+.switch::after {
+  content: '';
+  position: absolute;
+  inset: -10px -1px;
+}
+
+.switch__knob {
+  width: 18px;
+  height: 18px;
+  border-radius: 100%;
+  background: white;
+  margin-left: 0;
+}
+
+.switch[aria-checked='true'] {
+  background: var(--hot);
+}
+
+.switch[aria-checked='true'] .switch__knob {
+  margin-left: 19px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .switch__knob {
+    transition: margin-left 0.14s ease;
+  }
+}
+
+.switch[disabled],
+.switch[aria-disabled='true'] {
+  opacity: 0.5;
+}
+
+.checkbox {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 10px;
+  min-height: var(--tap);
+  padding: 10px 0;
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 450;
+}
+
+.checkbox input {
+  width: 18px;
+  height: 18px;
+  margin: 2px 0 0;
+  accent-color: var(--hot);
+  flex: none;
+}
+
+.checkbox input:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+/* --------------------------------------------------------- dialog/drawer */
+
+.dialog {
+  width: 100%;
+  max-width: min(508px, calc(100vw - 32px));
+  max-height: calc(100dvh - 32px);
+  margin: auto;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-frame);
+  background: transparent;
+  color: var(--txt);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.dialog::backdrop,
+.drawer::backdrop {
+  background: var(--backdrop);
+}
+
+.dialog__frame {
+  width: 100%;
+  border-radius: var(--radius-frame);
+  background: var(--bg);
+  box-shadow:
+    0 0 0 1px var(--line),
+    0 24px 60px #00000066;
+  overflow: hidden;
+}
+
+.dialog__chrome {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  color: var(--m);
+}
+
+.dialog__chrome-icon {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* 32px hit area around the 14px glyph. Negative margins on all four sides
+   collapse the 32px button to its 14px glyph slot in the flex row, so the
+   three window glyphs keep the reference 15px rhythm and the close glyph
+   stays flush with the title bar's 18px right padding. */
+.dialog__close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  margin: -9px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--m);
+  flex: none;
+}
+
+.dialog__close:hover {
+  color: var(--txt);
+  background: var(--soft);
+}
+
+.dialog__body {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 32px 34px;
+  background: var(--bg);
+}
+
+.dialog__footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.drawer {
+  position: fixed;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: var(--bg);
+  color: var(--txt);
+  box-shadow:
+    0 0 0 1px var(--line),
+    0 24px 60px #00000073;
+  overflow: hidden;
+}
+
+.drawer[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+.drawer--right {
+  inset: 0 0 0 auto;
+  width: min(360px, 88vw);
+  height: 100dvh;
+}
+
+.drawer--left {
+  inset: 0 auto 0 0;
+  width: min(360px, 88vw);
+  height: 100dvh;
+}
+
+.drawer--bottom {
+  inset: auto 0 0 0;
+  width: 100vw;
+  max-width: 100vw;
+  max-height: 85dvh;
+  border-radius: 16px 16px 0 0;
+}
+
+.drawer__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  height: 56px;
+  padding: 0 12px 0 20px;
+  border-bottom: 1px solid var(--line);
+  flex: none;
+}
+
+.drawer__title {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: -0.2px;
+  color: var(--m);
+}
+
+.drawer__close {
+  margin-right: -8px;
+}
+
+.drawer__body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 16px 20px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.drawer__foot {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 12px 20px 16px;
+  border-top: 1px solid var(--line);
+  flex: none;
+}
+
+.drawer--bottom .drawer__body {
+  flex: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .dialog[open] {
+    animation: gc-dialog-in 0.14s ease-out;
+  }
+
+  .drawer--right[open] {
+    animation: gc-drawer-right 0.18s ease-out;
+  }
+
+  .drawer--left[open] {
+    animation: gc-drawer-left 0.18s ease-out;
+  }
+
+  .drawer--bottom[open] {
+    animation: gc-drawer-bottom 0.18s ease-out;
+  }
+
+  .dialog[open]::backdrop,
+  .drawer[open]::backdrop {
+    animation: gc-fade-in 0.14s ease-out;
+  }
+
+  @keyframes gc-fade-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes gc-dialog-in {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @keyframes gc-drawer-right {
+    from {
+      transform: translateX(24px);
+      opacity: 0.6;
+    }
+    to {
+      transform: none;
+      opacity: 1;
+    }
+  }
+
+  @keyframes gc-drawer-left {
+    from {
+      transform: translateX(-24px);
+      opacity: 0.6;
+    }
+    to {
+      transform: none;
+      opacity: 1;
+    }
+  }
+
+  @keyframes gc-drawer-bottom {
+    from {
+      transform: translateY(24px);
+      opacity: 0.6;
+    }
+    to {
+      transform: none;
+      opacity: 1;
+    }
+  }
+}
+
+/* ------------------------------------------------------------ public hero */
+
+/* Reference `.hero` (lines 44 and 75 of reference.css) and the landing
+   composition of reference 01 (Phase 05, P05.01/P05.02). */
+.hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 770px;
+  padding-bottom: 90px;
+  background: radial-gradient(ellipse 29% 55% at 50% 40%, #71364620, transparent);
+}
+
+.pixelfield {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.star {
+  position: absolute;
+  display: block;
+}
+
+.plate {
+  position: relative;
+  overflow: hidden;
+}
+
+.hero__plate {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 295px;
+  height: 192px;
+  margin-bottom: 13px;
+}
+
+/* 169px hero.png centred in the plate with the reference screen blend, grade
+   and soft mask (.art in reference.css). It is also the static fallback.
+   Drawn as a real <img> (object-fit covers like background-size: cover). */
+.hero__art {
+  position: absolute;
+  width: 169px;
+  aspect-ratio: 1;
+  background: center / cover url('/art/hero.png');
+  mix-blend-mode: screen;
+  filter: saturate(0.33) brightness(0.96);
+  -webkit-mask-image: radial-gradient(closest-side, #000 88%, #0000 138%);
+  mask-image: radial-gradient(closest-side, #000 88%, #0000 138%);
+}
+
+/* Light themes: screen blend over a near-white page would erase the dark
+   glass bubbles, so the motif is drawn normally with a feathered radial mask -
+   the black square becomes a soft dark-glass medallion and the bubbles keep
+   their colour. Crimson Night (reference 01) is unchanged. */
+html[data-theme='SAKURA_PINK'] .hero__art,
+html[data-theme='PURE_LIGHT'] .hero__art {
+  mix-blend-mode: normal;
+  filter: saturate(0.62) brightness(1.02) contrast(0.98);
+  -webkit-mask-image: radial-gradient(closest-side, #000 46%, #0000 98%);
+  mask-image: radial-gradient(closest-side, #000 46%, #0000 98%);
+}
+
+/* Liquid reflection layer (Phase 05, P05.02): sits over the static motif,
+   fully transparent at rest and never intercepts pointer events. */
+.hero-liquid {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: block;
+  width: 100%;
+  height: 100%;
+  mix-blend-mode: screen;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.hero__plate[data-liquid='live'] .hero-liquid {
+  opacity: 1;
+}
+
+.hero__title {
+  font-family: var(--font-display);
+  font-size: 92px;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -1.2px;
+  color: var(--txt);
+  text-align: center;
+}
+
+.hero__lede {
+  margin: 20px 0 37px;
+  font-size: 18px;
+  line-height: 1.52;
+  color: var(--m);
+  text-align: center;
+}
+
+.hero__note {
+  margin-top: 15px;
+  font-size: 13.5px;
+  line-height: 1.52;
+  color: var(--m);
+  text-align: center;
+}
+
+/* ---------------------------------------------------------------- toasts */
+
+.toasts {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  left: 20px;
+  z-index: 80;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+  pointer-events: none;
+}
+
+.toast {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: fit-content;
+  max-width: min(420px, 100%);
+  padding: 10px 10px 10px 16px;
+  border-radius: 10px;
+  background: var(--box);
+  box-shadow:
+    0 0 0 1px var(--line),
+    0 16px 38px #00000066;
+  color: var(--txt);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  letter-spacing: -0.2px;
+  pointer-events: auto;
+  overflow-wrap: anywhere;
+}
+
+.toast--danger {
+  box-shadow:
+    0 0 0 1px var(--danger),
+    0 16px 38px #00000066;
+}
+
+.toast__message {
+  flex: 1;
+  min-width: 0;
+}
+
+.toast__close {
+  width: 32px;
+  height: 32px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .toast {
+    animation: gc-toast-in 0.16s ease-out;
+  }
+
+  @keyframes gc-toast-in {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
+
+/* -------------------------------------------------------------- skeleton */
+
+.skeleton {
+  display: block;
+  min-height: 14px;
+  border-radius: 6px;
+  background: var(--soft);
+}
+
+.skeleton--text {
+  height: 14px;
+  width: 100%;
+}
+
+.skeleton--circle {
+  border-radius: 50%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .skeleton {
+    animation: gc-shimmer 1.5s ease-in-out infinite;
+  }
+
+  @keyframes gc-shimmer {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.55;
+    }
+  }
+}
+
+/* ------------------------------------------------------- states & screens */
+
+.stage {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 874px;
+}
+
+.status {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 25px;
+  padding-bottom: 100px;
+  max-width: 100%;
+  text-align: center;
+}
+
+.status h1 {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.status p {
+  max-width: 34em;
+}
+
+.status__code-row,
+.status__icon-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.status__code {
+  font-family: var(--font-display);
+  font-size: 148px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -12px;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.status__help {
+  color: var(--m);
+}
+
+.status__help a {
+  padding: 8px 2px;
+  margin: -8px -2px;
+}
+
+.status__help a:hover {
+  color: var(--txt);
+  text-decoration: underline;
+}
+
+.status__actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding: 36px 20px;
+  text-align: center;
+  color: var(--m);
+}
+
+.empty h2,
+.empty h3 {
+  color: var(--txt);
+}
+
+.empty p {
+  max-width: 34em;
+}
+
+/* ------------------------------------------------- development gallery --- */
+
+/* Used only by /lab (development builds) and /lab/shells/[variant]. */
+.lab-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 56px;
+  width: min(1100px, calc(100% - 40px));
+  margin: auto;
+  padding: 40px 0 80px;
+}
+
+.lab-section {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  padding-top: 30px;
+  border-top: 1px solid var(--line);
+}
+
+.lab-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+  align-items: start;
+}
+
+.lab-wide {
+  width: min(320px, 100%);
+}
+
+.lab-raw-button {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  text-align: left;
+}
+
+.lab-raw-button:hover {
+  text-decoration: underline;
+}
+
+/* Long chip labels wrap instead of being clipped (Bangla overflow checks). */
+.tag--wrap {
+  white-space: normal;
+  height: auto;
+  min-height: 33px;
+  padding-top: 7px;
+  padding-bottom: 7px;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+.motion-demo {
+  position: relative;
+  height: 170px;
+  background: var(--box);
+}
+
+.motion-demo__art {
+  position: absolute;
+  inset: 16px;
+  border-radius: 8px;
+  background: radial-gradient(ellipse at 50% 40%, #71364640, transparent 70%);
+  will-change: transform;
+}
+
+@media (max-width: 760px) {
+  .lab-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ------------------------------------------------------------ responsive */
+
+@media (max-width: 900px) {
+  :root {
+    --head-h: 76px;
+    --head-inset: 20px;
+  }
+
+  .site-head__side {
+    gap: 18px;
+  }
+
+  .rail {
+    display: none;
+  }
+
+  .member-head__mobile {
+    display: flex;
+  }
+
+  .icon-btn--head {
+    margin: 0;
+  }
+
+  .theme-switch__pop {
+    right: -6px;
+  }
+
+  .admin-grid,
+  .settings-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 26px;
+  }
+
+  .settings-side {
+    gap: 14px;
+  }
+
+  .settings-side__nav {
+    flex-direction: row;
+    margin-left: 0;
+    overflow-x: auto;
+    padding-bottom: 4px;
+  }
+
+  .settings-side__nav .tab {
+    flex: none;
+    height: var(--tap);
+    padding: 0 12px;
+    gap: 9px;
+    font-size: 13px;
+  }
+
+  .shell-wrap--settings {
+    padding-top: 28px;
+  }
+
+  .profile-main {
+    padding-top: 0;
+  }
+
+  .admin-side {
+    gap: 14px;
+    padding-top: 0;
+  }
+
+  .admin-side__nav {
+    flex-direction: row;
+    margin-left: 0;
+    overflow-x: auto;
+    padding-bottom: 4px;
+  }
+
+  .admin-side__nav .tab {
+    flex: none;
+    height: var(--tap);
+    padding: 0 12px;
+    gap: 9px;
+    font-size: 13px;
+  }
+
+  .stage {
+    min-height: calc(100dvh - var(--head-h));
+  }
+
+  .shell-wrap,
+  .game-main,
+  .profile-main,
+  .admin-main {
+    padding-top: 28px;
+  }
+}
+
+@media (max-width: 640px) {
+  h1 {
+    font-size: clamp(32px, 9.4vw, 44px);
+  }
+
+  .profile-head {
+    display: none;
+  }
+
+  .profile-mobile-bar {
+    display: flex;
+  }
+
+  .profile-main {
+    width: 100%;
+    padding: 0 25px 34px;
+  }
+
+  h2 {
+    font-size: 36px;
+  }
+
+  h3 {
+    font-size: 26px;
+  }
+
+  .site-head__side {
+    gap: 12px;
+  }
+
+  .brand {
+    font-size: 27px;
+    gap: 8px;
+  }
+
+  .brand svg {
+    width: 27px;
+    height: 27px;
+  }
+
+  .head-link {
+    padding: 0 2px;
+    margin: 0 -2px;
+  }
+
+  .site-head__side .btn {
+    height: var(--tap);
+    padding: 0 13px;
+    font-size: 13px;
+  }
+
+  .icon-btn--head {
+    margin: 0 -8px;
+  }
+
+  .stage {
+    align-items: center;
+    padding: 24px 0 40px;
+  }
+
+  .hero {
+    height: auto;
+    min-height: 520px;
+    padding: 48px 0 72px;
+  }
+
+  .status {
+    gap: 18px;
+    padding: 0 20px 40px;
+  }
+
+  .status__code {
+    font-size: 104px;
+    letter-spacing: -8px;
+  }
+
+  .dialog__body {
+    padding: 22px 20px 24px;
+  }
+
+  .retrobar {
+    padding: 0 12px 0 16px;
+  }
+
+  .toasts {
+    right: 12px;
+    bottom: 12px;
+    left: 12px;
+  }
+}
+
+@media (max-width: 400px) {
+  .site-head__side {
+    gap: 8px;
+  }
+
+  .brand {
+    font-size: 23px;
+    gap: 6px;
+    letter-spacing: -0.2px;
+  }
+
+  .brand svg {
+    width: 24px;
+    height: 24px;
+  }
+
+  .site-head__side .btn {
+    padding: 0 10px;
+  }
+}
+
+/* 320-360px phones: tighten the row a little and let it wrap rather than
+   overflow if a font or text size makes the three actions too wide. */
+@media (max-width: 360px) {
+  :root {
+    --head-inset: 14px;
+  }
+
+  .site-head {
+    height: auto;
+    min-height: var(--head-h);
+  }
+
+  .site-head__inner {
+    flex-wrap: wrap;
+    align-content: center;
+    height: auto;
+    padding: 10px 0;
+    row-gap: 2px;
+  }
+
+  .site-head__side {
+    gap: 6px;
+    margin-left: auto;
+  }
+
+  .brand {
+    font-size: 21px;
+    gap: 5px;
+  }
+
+  .brand svg {
+    width: 22px;
+    height: 22px;
+  }
+
+  .site-head__side .btn {
+    padding: 0 9px;
+  }
+}
+
+/* Coarse pointers get larger close buttons without moving the icons. */
+@media (pointer: coarse) {
+  /* The "Need help? / Send feedback" links keep their look but get a 44px
+     hit height. Negative margins keep the status column rhythm unchanged. */
+  .status__help a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--tap);
+    padding: 0 2px;
+    margin: -13px -2px;
+  }
+
+  .dialog__close {
+    width: var(--tap);
+    height: var(--tap);
+    margin: -15px;
+  }
+
+  .drawer__close {
+    margin-right: -10px;
+  }
+
+  .toast__close {
+    width: var(--tap);
+    height: var(--tap);
+  }
+
+  .combo__toggle {
+    width: var(--tap);
+    height: var(--tap);
+    margin-right: -8px;
+  }
+}
+
+/* Forced colours: keep focus and boundaries visible when colours are
+   replaced by the operating system. */
+@media (forced-colors: active) {
+  .btn.main {
+    clip-path: none;
+  }
+
+  .tag.sel,
+  .btn,
+  .input,
+  .textarea {
+    border: 1px solid CanvasText;
+  }
+}
+
+/* ------------------------------------- Phase 05: landing, footer, policies */
+
+/* Landing footer (reference 01 `.footer.between`): 98px tall, 76px side
+   insets, mono 13px muted; the online count on the left, then How it works,
+   Games, Guidelines and Feedback on the right. */
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  height: 98px;
+  padding: 0 76px;
+  color: var(--m);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: -0.2px;
+}
+
+.footer__online {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex: none;
+  color: var(--m);
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.footer__links {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+/* Shared by the three dialog buttons and the staged Feedback link. */
+.footer__item {
+  display: inline-flex;
+  align-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.footer__item:hover {
+  color: var(--txt);
+}
+
+/* Footer explanation dialogs (How it works, Games, Guidelines). */
+.info-tabs .tabs {
+  margin-top: -2px;
+}
+
+.info-sections {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.info-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.info-section > h3 {
+  font-size: 22px;
+  color: var(--txt);
+}
+
+.info-section p {
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.info-points {
+  margin: 0;
+  padding-left: 18px;
+  color: var(--m);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.info-hint {
+  margin-right: auto;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.legal-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.legal-list__link {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 12px 14px;
+  border-radius: 8px;
+  background: var(--box);
+  box-shadow: 0 0 0 1px var(--line);
+}
+
+.legal-list__link:hover {
+  background: var(--soft);
+}
+
+.legal-list__label {
+  font-weight: 550;
+  color: var(--txt);
+}
+
+.legal-list__summary {
+  font-size: 14px;
+  color: var(--m);
+}
+
+/* Policy pages (references 28-30): 690px single column, 52px top / 60px
+   bottom padding, 36px between blocks, 9px between heading and paragraph. */
+.policy {
+  position: relative;
+}
+
+.policy__col {
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+  width: 690px;
+  max-width: calc(100% - 40px);
+  margin: 0 auto;
+  padding: 52px 0 60px;
+}
+
+.policy__back {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: fit-content;
+  border-radius: 4px;
+  color: var(--m);
+  font-size: 14px;
+}
+
+.policy__back:hover {
+  color: var(--txt);
+}
+
+.policy__back:focus-visible {
+  outline-offset: 4px;
+}
+
+.policy__section {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.policy__note {
+  font-size: 14px;
+  color: var(--m);
+}
+
+/* Legal-documents navigation. On the pages that have an approved reference
+   (28-30) the resting composition must stay identical, so the strip sits
+   off-screen until a keyboard user tabs into it; screen readers always read
+   it in document order. The footer "Guidelines" dialog lists the same links
+   visibly on every page. */
+.policy__legal {
+  position: fixed;
+  top: 10px;
+  left: 10px;
+  z-index: 100;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 16px;
+  max-width: calc(100vw - 20px);
+  padding: 12px 18px;
+  border-radius: var(--radius-control);
+  background: var(--bg);
+  box-shadow:
+    0 0 0 1px var(--line),
+    0 8px 24px #0006;
+  color: var(--m);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  letter-spacing: -0.2px;
+  opacity: 0;
+  transform: translateY(-200%);
+  pointer-events: none;
+}
+
+.policy__legal:focus-within {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+
+.policy__legal-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  border-radius: 4px;
+  color: var(--txt);
+}
+
+.policy__legal-link:hover,
+.policy__legal-link[aria-current='page'] {
+  color: var(--accent);
+}
+
+/* /safety has no reference PNG: its legal links are shown in the column. */
+.policy__legal[data-legal-style='inline'] {
+  position: static;
+  max-width: none;
+  margin-top: 6px;
+  padding: 20px 0 0;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  row-gap: 10px;
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+
+.policy__legal[data-legal-style='inline'] .policy__legal-label {
+  width: 100%;
+}
+
+.policy__legal[data-legal-style='inline'] .policy__legal-link {
+  min-height: var(--tap);
+  font-size: 14px;
+  color: var(--txt);
+}
+
+.policy__legal[data-legal-style='inline'] .policy__legal-link:hover,
+.policy__legal[data-legal-style='inline'] .policy__legal-link[aria-current='page'] {
+  color: var(--accent);
+}
+
+/* Landing and policy pages on tablets and phones. These come after the
+   shared responsive blocks above, so the landing hero rules replace the
+   generic `.hero` phone sizing. */
+@media (max-width: 900px) {
+  .footer {
+    flex-wrap: wrap;
+    gap: 14px 24px;
+    height: auto;
+    padding: 24px 20px 28px;
+  }
+
+  .footer__links {
+    flex-wrap: wrap;
+    gap: 12px 24px;
+  }
+
+  .hero--landing {
+    height: auto;
+    min-height: calc(100dvh - var(--head-h) - 140px);
+    padding: 44px 20px 64px;
+  }
+
+  .hero--landing .hero__title {
+    max-width: 100%;
+    font-size: clamp(38px, 8.6vw, 92px);
+  }
+
+  .hero--landing .hero__lede {
+    max-width: 30em;
+    margin: 16px 0 30px;
+    font-size: 17px;
+  }
+
+  .policy__col {
+    gap: 28px;
+    padding: 36px 0 48px;
+  }
+}
+
+@media (max-width: 640px) {
+  .footer {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 22px 20px 24px;
+  }
+
+  .footer__links {
+    gap: 0 22px;
+  }
+
+  .footer__item {
+    min-height: var(--tap);
+  }
+
+  .hero--landing {
+    min-height: 0;
+    padding: 36px 16px 52px;
+  }
+
+  .hero--landing .hero__title {
+    font-size: clamp(30px, 9.6vw, 60px);
+    letter-spacing: -0.8px;
+  }
+
+  .hero--landing .hero__lede {
+    font-size: 16px;
+  }
+}
+
+@media (pointer: coarse) {
+  .footer__item {
+    min-height: var(--tap);
+  }
+
+  .policy__back {
+    min-height: var(--tap);
+    margin: -12px 0;
+  }
+}
+
+/* ------------------------------------- Phase 05: studio-glass effects
+ * Motion, light and texture vocabulary adapted from the studio-lit glass
+ * reference: warm paper grain on the backdrop, a pointer-following accent
+ * glow, glassy blurred dialog backdrops, spring pops, staggered rises and
+ * underline sweeps. Everything here is either below the resting layer or
+ * activation-gated, so the resting reference captures stay pixel-identical,
+ * and the reduced-motion rule in base.css collapses all durations.
+ */
+
+/* Paper texture + studio light. Fully transparent at rest; fades in on the
+   first pointer / key / scroll interaction (AmbientLayer sets
+   html[data-ambient] and writes --ambient-x / --ambient-y). The grain tile
+   is an inline SVG turbulence, so this layer costs no network request. */
+.ambient {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0;
+  background-image:
+    radial-gradient(
+      46vmax 46vmax at var(--ambient-x, 50%) var(--ambient-y, 40%),
+      var(--ambient-glow),
+      transparent 68%
+    ),
+    radial-gradient(130% 70% at 50% -10%, var(--ambient-wash), transparent 62%),
+    radial-gradient(110% 70% at 50% 110%, var(--ambient-wash), transparent 66%);
+  transition: opacity 1.1s var(--ease-soft);
+}
+
+.ambient::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: var(--grain);
+  background-size: 180px 180px;
+  opacity: var(--grain-opacity);
+}
+
+html[data-ambient='on'] .ambient {
+  opacity: 1;
+}
+
+/* Glass dialogs: translucent frame over a subtly blurred backdrop, a theme
+   accent sheen in the top-left corner and the same paper grain as the page. */
+.dialog::backdrop,
+.drawer::backdrop {
+  -webkit-backdrop-filter: blur(8px) saturate(1.2);
+  backdrop-filter: blur(8px) saturate(1.2);
+}
+
+.dialog__frame {
+  position: relative;
+  isolation: isolate;
+  background: color-mix(in srgb, var(--bg) 90%, transparent);
+}
+
+.dialog__body {
+  background: transparent;
+}
+
+.dialog__frame::before,
+.dialog__frame::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.dialog__frame::before {
+  background: radial-gradient(
+    120% 80% at 0% 0%,
+    color-mix(in srgb, var(--accent) 17%, transparent),
+    transparent 58%
+  );
+}
+
+.dialog__frame::after {
+  background-image: var(--grain);
+  background-size: 160px 160px;
+  opacity: calc(var(--grain-opacity) * 1.4);
+}
+
+@keyframes gc-backdrop-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes gc-dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.955);
+  }
+}
+
+@keyframes gc-rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .dialog[open]::backdrop,
+  .drawer[open]::backdrop {
+    animation: gc-backdrop-in 0.26s ease both;
+  }
+
+  .dialog[open] .dialog__frame {
+    animation: gc-dialog-in 0.36s var(--spring) both;
+  }
+
+  .dialog[open] .info-section,
+  .dialog[open] .legal-list > li,
+  .dialog[open] .dialog__body > .u-stack {
+    animation: gc-rise 0.42s var(--ease-soft) both;
+  }
+
+  .dialog[open] .info-section:nth-child(2),
+  .dialog[open] .legal-list > li:nth-child(2) {
+    animation-delay: 0.05s;
+  }
+
+  .dialog[open] .info-section:nth-child(3),
+  .dialog[open] .legal-list > li:nth-child(3) {
+    animation-delay: 0.1s;
+  }
+
+  .dialog[open] .info-section:nth-child(4),
+  .dialog[open] .legal-list > li:nth-child(4) {
+    animation-delay: 0.15s;
+  }
+}
+
+/* Footer links: an underline sweeps in from the left on hover and focus. */
+.footer__item {
+  position: relative;
+}
+
+.footer__item::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  bottom: 1px;
+  left: 0;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.65;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.32s var(--ease-soft);
+}
+
+.footer__item:hover::after,
+.footer__item:focus-visible::after {
+  transform: scaleX(1);
+}
+
+/* Primary call to action: spring lift with a soft accent shadow. */
+.hero__cta {
+  transition:
+    transform 0.34s var(--spring),
+    box-shadow 0.34s var(--ease-soft),
+    background-color 0.2s ease;
+}
+
+.hero__cta:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 12px 28px -12px color-mix(in srgb, var(--hot) 80%, transparent),
+    0 0 0 1px color-mix(in srgb, var(--accent) 40%, transparent);
+}
+
+.hero__cta:active {
+  transform: translateY(0) scale(0.965);
+}
+
+/* Legal document cards in the Guidelines dialog: spring lift on hover. */
+.legal-list__link {
+  transition:
+    transform 0.3s var(--spring),
+    background-color 0.2s ease,
+    box-shadow 0.25s var(--ease-soft);
+}
+
+.legal-list__link:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 0 0 1px var(--line),
+    0 12px 26px -16px #000c;
+}
+
+/* /safety (no reference PNG): the inline legal documents become glass pills
+   with the same spring lift as the other controls. */
+.policy__legal[data-legal-style='inline'] .policy__legal-link {
+  padding: 0 14px;
+  border-radius: 999px;
+  background: var(--box);
+  box-shadow: 0 0 0 1px var(--line);
+  transition:
+    transform 0.3s var(--spring),
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.policy__legal[data-legal-style='inline'] .policy__legal-link:hover {
+  transform: translateY(-1px);
+  background: var(--soft);
+}
+
+/* ==========================================================================
+   Phase 06 - signup journey (references 02 and 40-44)
+   ==========================================================================
+   The six screens share one 422px column centred in a 792px stage under the
+   92px header. Sizes and gaps below mirror the reference markup for these
+   screens exactly (progress segments 4px/6px gap, heading group 9px, body
+   group 18px, chips row 9px, field label->input 8px). Everything is prefixed
+   `signup` so nothing here changes any earlier screen. */
+
+.signup__home {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--m);
+}
+
+.signup__home svg {
+  color: var(--m);
+}
+
+.signup {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 792px;
+  padding: 25px 0 56px;
+}
+
+.signup__col {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  width: 422px;
+  min-width: 0;
+}
+
+.signup__progress {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.signup__meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.signup__segments {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.signup__segment {
+  height: 4px;
+  border-radius: 5px;
+  background: var(--line);
+}
+
+.signup__segment[data-on='true'] {
+  background: var(--hot);
+}
+
+.signup__heading {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.signup__body {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  min-width: 0;
+}
+
+.signup__group {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  min-width: 0;
+}
+
+/* Inputs on the signup screens carry the reference text weight: filled text
+   sits at 550 (the reference marks it up as <b> inside .grow), placeholder
+   text at the .input weight of 500. */
+.signup .input__field {
+  font-weight: 550;
+  /* Chromium centres text in an <input> about 1.3px lower than the same text
+     in a block line box. The reference screens show a static line box, so the
+     bottom padding pulls the input line box up to the reference baseline. */
+  padding-bottom: 1.25px;
+  /* The field's text begins on a half-device-pixel boundary, so the first
+     glyph's leftmost anti-aliased column sits just left of the text origin.
+     An input paints its text inside its content box, which shaves that
+     column. Start the content box 2px further left and indent the text back
+     by the same amount, so the glyphs stay put and keep their full edge. */
+  width: calc(100% + 2px);
+  margin-left: -2px;
+  padding-left: 0;
+  text-indent: 2px;
+}
+
+.signup .input__field::placeholder {
+  font-weight: 500;
+  color: var(--m);
+  opacity: 1;
+}
+
+/* Screen 04 rests at a slightly different half-pixel offset than the signup
+   step 5 reference, where Chromium snaps the placeholder line 1px lower.
+   Pulling the bottom padding in for this single field keeps "Your answer" on
+   the reference baseline. */
+.auth__answer-field .input__field {
+  padding-bottom: 0.75px;
+}
+
+.signup__eye,
+.signup__chevron {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 19px;
+  height: 19px;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--m);
+  flex: none;
+  cursor: pointer;
+}
+
+/* Expand the hit area to a comfortable target without moving the glyph. */
+.signup__eye::after,
+.signup__chevron::after,
+.signup__copy::after,
+.signup__check::after {
+  content: '';
+  position: absolute;
+  inset: -11px;
+}
+
+.signup .signup__eye:hover svg,
+.signup .signup__chevron:hover svg {
+  color: var(--txt);
+}
+
+.signup__eye:focus-visible,
+.signup__chevron:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+
+.signup__strength {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.signup__strength-bars {
+  display: inline-flex;
+  gap: 3px;
+}
+
+.signup__strength-bars > span {
+  width: 20px;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--line);
+}
+
+.signup__strength-bars > span[data-on='true'] {
+  background: var(--hot);
+}
+
+.signup__strength[data-score='4'] .signup__strength-bars > span[data-on='true'] {
+  background: var(--green);
+}
+
+/* Step 2: gender choice. Selected = reference `.btn.sel.wide` (accent tint,
+   square corners); unselected = `.btn.ghost.wide` (outlined pill). */
+.signup__gender {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.signup__gender-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.btn.sel {
+  color: var(--accent);
+  background: var(--tint);
+  border: 1px solid #c3808a4a;
+}
+
+.btn.sel:hover {
+  background: var(--tint);
+}
+
+.signup__dob-line--error {
+  color: var(--danger);
+}
+
+/* Step 3: missing-university request link and the search panels. */
+.signup__request-link {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--accent);
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.signup__request-link svg {
+  color: var(--accent);
+}
+
+.signup__request-link:hover {
+  text-decoration: underline;
+}
+
+.signup__request-link:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+
+.signup__combo-panel {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 12px;
+}
+
+.signup__combo-panel .combo__status {
+  padding: 0;
+}
+
+.signup__textlink {
+  display: inline-flex;
+  align-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  font: inherit;
+  letter-spacing: inherit;
+  cursor: pointer;
+}
+
+.signup__textlink:hover small {
+  text-decoration: underline;
+}
+
+.signup__textlink:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+/* Step 3 (post-handoff owner feature): Google student-email verification card.
+   Sits between the University and Department comboboxes inside the step-3
+   group (same 18px gap). Deliberately differs from the kit's reference 41,
+   which predates mandatory verification. */
+.signup__verify {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--box);
+}
+
+.signup__verify:focus {
+  outline: none;
+}
+
+.signup__verify:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+
+.signup__verify[data-state='done'] {
+  border-color: color-mix(in srgb, var(--green) 45%, var(--line));
+}
+
+.signup__verify-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.signup__verify-head > svg {
+  flex: none;
+  color: var(--accent);
+}
+
+.signup__verify[data-state='done'] .signup__verify-head > svg {
+  color: var(--green);
+}
+
+.signup__verify-head > b {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.signup__verify-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--green) 16%, transparent);
+  color: var(--green);
+}
+
+.signup__verify-hint,
+.signup__verify-status {
+  color: var(--m);
+}
+
+.signup__verify-done {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-width: 0;
+}
+
+.signup__verify-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.signup__verify-copy small {
+  color: var(--m);
+  overflow-wrap: anywhere;
+}
+
+.signup__verify-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  min-height: 44px;
+}
+
+.signup__verify-button[data-hidden='true'] {
+  display: none;
+}
+
+.signup__verify-placeholder {
+  display: flex;
+  justify-content: center;
+}
+
+.signup__verify-placeholder > .btn {
+  pointer-events: none;
+}
+
+.signup__verify-change,
+.signup__verify-retry {
+  flex: none;
+}
+
+.signup__verify-error {
+  overflow-wrap: anywhere;
+}
+
+/* Step 4: chips rows and typed hobbies. A selected hobby renders as
+   "#Gardening x" where the trailing " x" is the remove control. */
+.signup__chips {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+/* Selected chips on the signup screens keep the reference rest fill (--soft)
+   with the accent text and accent border; the accent tint stays for buttons. */
+.signup .tag.sel {
+  background: var(--soft);
+}
+
+/* The reference renders the back arrow in its monospace small with no
+   fallback list, so the arrow glyph comes from the browser's default serif
+   face. Naming it keeps that glyph identical instead of falling to Arial. */
+.signup__back-btn small > .signup__arrow {
+  font-family: 'Times New Roman', serif;
+}
+
+.signup__hobby {
+  gap: 0;
+}
+
+.signup__hobby-remove {
+  position: relative;
+  display: inline;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 3px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  line-height: inherit;
+  white-space: pre;
+  cursor: pointer;
+}
+
+.signup__hobby-remove::after {
+  content: '';
+  position: absolute;
+  inset: -8px -4px;
+}
+
+.signup__hobby-remove:hover {
+  text-decoration: underline;
+}
+
+.signup__hobby-remove:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.signup__hobby-remove:disabled {
+  cursor: not-allowed;
+}
+
+.signup-editor__interests {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.signup-editor__status {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+}
+
+/* Steps 1 and 5: quiet rows under the primary action. */
+.signup__login-row,
+.signup__back {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.signup__login,
+.signup__back-btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  cursor: pointer;
+}
+
+.signup__login {
+  color: var(--accent);
+}
+
+.signup__login:hover {
+  text-decoration: underline;
+}
+
+.signup__back-btn:hover small {
+  color: var(--txt);
+}
+
+.signup__login:focus-visible,
+.signup__back-btn:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+
+.signup__terms {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.signup__check {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 19px;
+  height: 19px;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--txt);
+  flex: none;
+  cursor: pointer;
+}
+
+.signup__check:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+
+.signup__terms > small {
+  cursor: pointer;
+}
+
+.signup__terms-text {
+  position: relative;
+  display: block;
+  min-width: 0;
+  cursor: pointer;
+}
+
+/* The consent sentence is one text run so its glyph positions match the
+   reference exactly. "terms" and "privacy policy" are real links layered over
+   the words they name: the overlay text is transparent, so the sentence stays
+   visible while the links keep their hit areas, names and focus rings. The
+   offsets are measured in character cells of the 13px monospace small, where
+   each cell advances 1ch minus the 0.2px letter-spacing. */
+.signup__terms-link {
+  position: absolute;
+  top: 0;
+  display: inline-flex;
+  align-items: center;
+  height: 100%;
+  border-radius: 3px;
+  color: transparent;
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.signup__terms-link--terms {
+  left: calc(15ch - 3px);
+  width: calc(5ch - 1px);
+}
+
+.signup__terms-link--privacy {
+  left: calc(25ch - 5px);
+  width: calc(14ch - 2.8px);
+}
+
+.signup__terms-link:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.signup__alert {
+  padding: 10px 12px;
+  border: 1px solid var(--danger);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--danger) 9%, transparent);
+}
+
+.signup__alert small {
+  color: var(--danger);
+}
+
+/* Step 6: handle panel, copy control and the revealed codes block. */
+.signup__between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.signup__copy {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 19px;
+  height: 19px;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--txt);
+  flex: none;
+  cursor: pointer;
+}
+
+.signup__copy:hover {
+  color: var(--accent);
+}
+
+.signup__copy:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+
+.signup__codes {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--box);
+}
+
+.signup__codes-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--font-mono);
+  font-size: 14px;
+  letter-spacing: 0.3px;
+  color: var(--txt);
+}
+
+.signup__codes-list code {
+  font: inherit;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .signup__segment {
+    transition: background-color 0.35s var(--ease-soft);
+  }
+}
+
+@media (max-width: 900px) {
+  .signup {
+    min-height: 0;
+    padding: 24px 0 56px;
+  }
+}
+
+@media (max-width: 640px) {
+  .signup {
+    align-items: flex-start;
+    padding: 18px 16px 48px;
+  }
+
+  .signup__col {
+    width: 100%;
+    max-width: 422px;
+  }
+}
+
+@media (max-width: 380px) {
+  .signup__gender-grid {
+    gap: 8px;
+  }
+
+  .signup__codes-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (forced-colors: active) {
+  .signup__segment[data-on='true'],
+  .signup__strength-bars > span[data-on='true'] {
+    background: Highlight;
+  }
+}
+
+/* ==========================================================================
+   Phase 07 - login, recovery, guest entry and the guest prompt (03-06, 49)
+   ==========================================================================
+   Screens 03-06 reuse the signup shell and its 422px column (.signup, .col,
+   heading 9px, body 18px, fields, primary button). Only the pieces that are
+   new here live below: the remember-me row, accent text links, the protection
+   notes, the guest tile, the flat 49 prompt, the interim account view and the
+   isolated room fixture used to capture reference 49. */
+
+.auth__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.auth__remember {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  cursor: pointer;
+}
+
+.auth__remember:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.auth__remember:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+
+.auth__tick {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  color: var(--hot);
+  flex: none;
+}
+
+.auth__remember[aria-checked='false'] .auth__tick {
+  color: var(--txt);
+}
+
+.auth__accent {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 4px;
+  color: var(--accent);
+}
+
+.auth__accent:hover {
+  text-decoration: underline;
+}
+
+.auth__accent:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+
+/* Centred quiet line under the primary action, matching reference `.center`. */
+.auth__footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.auth__footer-link {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 4px;
+  color: var(--accent);
+}
+
+.auth__footer-link:hover {
+  text-decoration: underline;
+}
+
+.auth__footer-link:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+
+/* Explanations of the recovery-code protection. They are always attached to
+   their control through aria-describedby and become visible when the visitor
+   reaches the control or after a failed attempt, so the resting reference
+   composition is unchanged while the protection is still explained on screen. */
+.auth__note {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: -0.2px;
+  color: var(--m);
+}
+
+.auth__field-block {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.auth__tile {
+  width: 45px;
+  height: 45px;
+}
+
+.auth__guest-note {
+  gap: 12px;
+}
+
+.auth__guest-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+/* Outcome notices on /login (reset complete, logged out). */
+.auth__notice small {
+  color: var(--green);
+}
+
+/* --------------------------------------------------- 49 guest signup prompt
+   Reference 49 is the flat frame: retro title bar over a solid --bg panel,
+   no glass, no sheen, no grain, and no backdrop tint of its own (the page
+   behind it is the blurred room fixture). */
+
+/* The prompt is a short fixed composition (about 406px tall), so its surface
+   does not scroll: a scroll container makes Chromium rasterise the dialog
+   text on its own grid, one device pixel off the page around it. Short
+   viewports fall back to a scrollable surface below. */
+.dialog.guest-prompt {
+  overflow: visible;
+}
+
+@media (max-height: 520px) {
+  .dialog.guest-prompt {
+    max-height: calc(100dvh - 16px);
+    overflow: auto;
+  }
+}
+
+.dialog.guest-prompt::backdrop {
+  background: transparent;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  animation: none;
+}
+
+.dialog.guest-prompt .dialog__frame {
+  background: var(--bg);
+  box-shadow: 0 0 0 1px var(--line);
+  animation: none;
+}
+
+.dialog.guest-prompt .dialog__frame::before,
+.dialog.guest-prompt .dialog__frame::after {
+  display: none;
+}
+
+.dialog.guest-prompt .dialog__body {
+  gap: 18px;
+  padding: 32px 34px;
+  background: var(--bg);
+}
+
+.dialog.guest-prompt .dialog__body > .u-stack {
+  gap: 7px;
+  animation: none;
+}
+
+.guest-prompt__avatars {
+  align-self: center;
+}
+
+.guest-prompt__stay {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  cursor: pointer;
+}
+
+.guest-prompt__stay:hover small {
+  color: var(--txt);
+}
+
+.guest-prompt__stay:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+
+/* ------------------------------------------------- interim /account status */
+
+.account__col {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  width: 100%;
+  max-width: 640px;
+  min-width: 0;
+}
+
+.account__card {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.account__who {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.account__who b {
+  font-size: 20px;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.account__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.account__section {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+.account__form {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+  width: 100%;
+  max-width: 422px;
+}
+
+.account__form .field {
+  width: 100%;
+}
+
+/* ------------------------------------------- isolated room fixture (ref 49)
+   Only rendered when window.__GC_QA__.room is installed in a capture or the
+   Phase 07 E2E spec. It reproduces the blurred room behind dialog 49 so the
+   prompt can be reviewed in its real context until Phase 14 ships rooms. */
+
+/* Only the overlays that sit on top of the room scene (references 48 and 49)
+   dim and blur it; the resting references 09 (Duo) and 10 (Squad) are crisp. */
+.room-fixture__page[data-blur='true'] {
+  filter: blur(8px) brightness(0.25);
+}
+
+.room-fixture__duo-title {
+  gap: 12px;
+}
+
+.room-fixture__tag {
+  font-size: 0.86em;
+  font-weight: 550;
+}
+
+.room-fixture__nav {
+  gap: 26px;
+}
+
+.room-fixture__sound {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--m);
+  font-size: 14px;
+}
+
+.room-fixture__wrap {
+  width: 754px;
+  max-width: 100%;
+  margin: auto;
+  padding: 40px 0 60px;
+}
+
+.room-fixture__chat {
+  display: flex;
+  flex-direction: column;
+  gap: 21px;
+  height: 731px;
+}
+
+.room-fixture__head {
+  min-height: 0;
+}
+
+.room-fixture__title {
+  gap: 15px;
+}
+
+.room-fixture__name {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.room-fixture__messages {
+  display: flex;
+  flex-direction: column;
+  gap: 21px;
+}
+
+.room-fixture__msg[data-side='in'] {
+  gap: 12px;
+  align-items: flex-end;
+  justify-content: flex-start;
+}
+
+.room-fixture__msg[data-side='out'] {
+  gap: 12px;
+  align-items: flex-end;
+  justify-content: flex-end;
+}
+
+.room-fixture__person {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 31px;
+  height: 31px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  flex: none;
+  cursor: pointer;
+}
+
+.room-fixture__person:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.room-fixture__col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  min-width: 0;
+}
+
+.room-fixture__bubble {
+  padding: 12px 19px;
+  border-radius: 10px;
+  background: var(--soft);
+  font-size: 16px;
+}
+
+.room-fixture__bubble--self {
+  background: #66353f;
+}
+
+.room-fixture__composer {
+  height: 59px;
+  padding: 0 22px;
+  border-radius: 8px;
+}
+
+.room-fixture__composer .room-fixture__send {
+  color: var(--accent);
+}
+
+@media (max-width: 800px) {
+  .room-fixture__wrap {
+    width: 100%;
+    padding: 24px 16px 48px;
+  }
+
+  .room-fixture__chat {
+    height: auto;
+    min-height: 640px;
+  }
+}
+
+@media (max-width: 640px) {
+  .account__col {
+    max-width: 422px;
+  }
+
+  .account__actions .btn {
+    flex: 1 1 auto;
+  }
+}
+
+/* ==========================================================================
+   Phase 08 - dashboard, member profile, settings (13, 15, 20-24, 54)
+   ==========================================================================
+   Reference values come from the final cascade of design/html/reference.css
+   plus the inline exceptions of the approved screens. Reference markup uses
+   `.item`, `.grid`, `.center`, `.grow`, `.row`, `.col`; the app keeps the
+   `u-` prefixed helpers and defines the reference names only where Phase 08
+   markup relies on them. */
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Wrapping chip row (interest and hobby tags). */
+.row-tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 9px;
+}
+
+/* Reference `.item`: a single settings row with a hairline underneath. */
+.item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 17px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.item:last-child {
+  border-bottom: 0;
+}
+
+/* Screens 21-24 use the roomier 22px row padding. */
+.settings-item {
+  padding: 22px 0;
+}
+
+.settings-item > small,
+.settings-item .u-col > small {
+  overflow-wrap: anywhere;
+}
+
+.settings-badge-active {
+  background: #89cbb016;
+  color: #89cbb0;
+  line-height: 1.52;
+}
+
+/* ------------------------------------------------------- rail account menu */
+
+.rail__account {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex: none;
+}
+
+.rail__account .rail__avatar {
+  cursor: pointer;
+}
+
+.rail__account .rail__avatar[aria-expanded='true'] .av {
+  box-shadow:
+    0 0 0 2px var(--bg),
+    0 0 0 4px var(--accent);
+}
+
+.account-menu {
+  position: absolute;
+  top: calc(100% + 16px);
+  right: -10px;
+  z-index: 70;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 264px;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--bg);
+  box-shadow: 0 20px 44px #00000066;
+}
+
+.account-menu__who {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+  padding: 6px 8px 12px;
+  border-bottom: 1px solid var(--line);
+}
+
+.account-menu__who b {
+  font-size: 15px;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.account-menu__who small {
+  overflow-wrap: anywhere;
+}
+
+.account-menu__group {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  padding-top: 4px;
+  border-top: 1px solid var(--line);
+}
+
+.account-menu__who + .account-menu__group {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.account-menu__item {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  width: 100%;
+  min-height: 38px;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--txt);
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: -0.2px;
+  line-height: 1.2;
+  text-align: left;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.account-menu__item svg {
+  flex: none;
+  color: var(--m);
+}
+
+.account-menu__item:hover {
+  background: var(--soft);
+}
+
+.account-menu__item:hover svg {
+  color: var(--accent);
+}
+
+.account-menu__item:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: -2px;
+}
+
+.account-menu__item:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* ------------------------------------------------------------- dashboard 13 */
+
+.dash {
+  min-width: 0;
+}
+
+.dash__edit {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 0;
+  border-radius: 6px;
+  color: var(--m);
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.dash__edit:hover {
+  color: var(--txt);
+}
+
+.dash__edit:focus-visible,
+.dash__viewall:focus-visible,
+.dash__chat:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+
+.dash__plate {
+  min-width: 0;
+}
+
+/* A ProfileScenePreview (static, no WebGL) whose gradient/crop background is
+   passed inline from the member's collection, so reference 13's banner pixels
+   stay identical to the previous stylesheet background. */
+.dash__plate-art {
+  position: absolute;
+  inset: 0;
+  filter: saturate(0.38);
+  pointer-events: none;
+}
+
+.dash__plate-body {
+  position: relative;
+  z-index: 1;
+  padding: 60px 44px;
+  min-width: 0;
+}
+
+.dash__chats {
+  min-width: 0;
+}
+
+.dash__viewall {
+  display: inline-flex;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+}
+
+.dash__viewall:hover small {
+  color: var(--txt);
+}
+
+/* Rendered by StagedLink as a <button> until messages ship (Phase 16), so the
+   browser's button box is reset here; as a link it changes nothing. */
+.dash__chat {
+  width: 100%;
+  padding: 9px 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--txt);
+  text-align: left;
+}
+
+.dash__chat:hover b {
+  color: var(--accent);
+}
+
+.dash__chat > .u-row {
+  min-width: 0;
+}
+
+.dash__chat b {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dash__chat > small {
+  flex: none;
+  white-space: nowrap;
+}
+
+.dash__empty {
+  color: var(--m);
+}
+
+/* --------------------------------------------------- avatar gallery 54/15 */
+
+.shell-wrap.shell-wrap--gallery {
+  padding: 58px 0 60px;
+}
+
+.gallery {
+  min-width: 0;
+}
+
+.gallery__grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 32px;
+  padding: 10px 0;
+}
+
+.gallery__grid > .center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.gallery__pick {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+}
+
+/* Reference 54 puts the ring on the 93px avatar itself (box-shadow on .av), so
+   the avatar's saturation filter also applies to the ring colour. */
+.gallery__pick--selected .av {
+  box-shadow:
+    0 0 0 5px var(--bg),
+    0 0 0 7px var(--accent);
+}
+
+.gallery__pick:hover:not(.gallery__pick--selected) .av {
+  filter: saturate(0.55) brightness(1.08) drop-shadow(0 0 0.5px var(--accent));
+}
+
+.gallery__pick:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 8px;
+}
+
+.gallery__pick:disabled {
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+/* ------------------------------------------------------ settings form 15 */
+
+.settings-form {
+  display: flex;
+  flex-direction: column;
+  gap: 23px;
+  min-width: 0;
+  width: 100%;
+}
+
+.settings-form__two {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.settings-form .field {
+  min-width: 0;
+}
+
+/* Read-only unique tag stays focusable and selectable but never editable. */
+.settings-form .input:has(> .sr-only) {
+  cursor: default;
+}
+
+.settings-form .input b {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.settings-select {
+  width: 100%;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--txt);
+  font: inherit;
+  font-weight: 550;
+  letter-spacing: inherit;
+  appearance: none;
+  cursor: pointer;
+}
+
+.settings-select:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.settings-select option {
+  background: var(--bg);
+  color: var(--txt);
+}
+
+.settings-form .input:focus-within {
+  border-color: var(--focus-ring);
+}
+
+/* Reference 15 / 20: values are weight 550 (marked up as <b>), placeholders
+   500 in the muted colour. Same input line-box and half-pixel corrections as
+   the signup fields (see `.signup .input__field`). */
+.settings-section .input__field {
+  font-weight: 550;
+  padding-bottom: 1.25px;
+  width: calc(100% + 2px);
+  margin-left: -2px;
+  padding-left: 0;
+  text-indent: 2px;
+}
+
+.settings-section .input__field::placeholder {
+  color: var(--m);
+  font-weight: 500;
+  opacity: 1;
+}
+
+/* The University combobox (reference 15) and the hobby field (reference 20)
+   sit at a fractional offset that puts an input's centred line 2 device px
+   above the reference's static text; dropping the bottom padding there lands
+   it on the reference baseline (the Department combobox keeps the 1.25px). */
+.settings-section #profile-university,
+.settings-section #settings-hobby-input {
+  padding-bottom: 0;
+}
+
+/* Interest and hobby chips in settings (reference 20): chosen chips keep the
+   same --soft fill as the rest, with accent text and border. */
+.settings-section .tag.sel {
+  background: var(--soft);
+}
+
+/* ------------------------------------------------- appearance tiles 21 */
+
+.theme-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.theme-grid > .u-col {
+  min-width: 0;
+}
+
+.theme-tile {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 75px;
+  padding: 0;
+  border: 2px solid #444;
+  border-radius: 13px;
+  cursor: pointer;
+}
+
+.theme-tile--selected {
+  border-color: var(--hot);
+}
+
+.theme-tile:hover:not(.theme-tile--selected) {
+  border-color: #666;
+}
+
+.theme-tile:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+
+.theme-tile:disabled {
+  cursor: not-allowed;
+  opacity: 0.65;
+}
+
+.collection-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px;
+}
+
+.collection-panel {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 9px;
+  border: 0;
+  border-radius: 15px;
+  background: transparent;
+}
+
+/* The selected collection is marked by its accent tick and effects switch
+   (reference 21 panels have no border of their own). */
+
+.collection-panel__art {
+  display: block;
+  width: 100%;
+  height: 106px;
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
+  /* Transparent, not a fill colour: the reference art is a bare image over
+     the page, and Chromium samples the cover image differently over a fill
+     (buttons would otherwise show the browser's grey default here). */
+  background-color: transparent;
+  background-position: center;
+  background-size: cover;
+  /* The reference writes `background: url(...) center/cover`, which leaves
+     repeat on; Chromium samples the tiled cover image slightly differently
+     from a no-repeat one, so keep repeat to match the approved render. */
+  background-repeat: repeat;
+  filter: saturate(0.5);
+  cursor: pointer;
+}
+
+.collection-panel__art:focus-visible,
+.collection-panel__name:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+
+.collection-panel__art:disabled,
+.collection-panel__name:disabled {
+  cursor: not-allowed;
+}
+
+.collection-panel__head {
+  padding: 12px 5px 4px;
+  gap: 8px;
+}
+
+.collection-panel__name {
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  line-height: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.collection-panel__meta {
+  flex: none;
+  min-width: 0;
+}
+
+.collection-panel__effects {
+  flex: none;
+}
+
+.collection-panel__effects small {
+  white-space: nowrap;
+}
+
+.collection-panel__effects .switch::after {
+  inset: -10px -4px;
+}
+
+/* ------------------------------------------- loading, errors, member gate */
+
+.settings-error {
+  gap: 14px;
+  align-items: flex-start;
+  padding: 28px 0;
+}
+
+.settings-error p {
+  color: var(--m);
+}
+
+.member-status {
+  display: flex;
+  justify-content: center;
+}
+
+.member-status[data-ready='true'] {
+  padding-top: 96px;
+}
+
+.member-status__panel {
+  align-items: flex-start;
+  gap: 18px;
+  max-width: 560px;
+  min-width: 0;
+}
+
+.member-status__panel p {
+  color: var(--m);
+}
+
+.settings-dialog {
+  max-width: none;
+  width: 100%;
+  align-items: stretch;
+  gap: 16px;
+}
+
+.settings-dialog > .u-row {
+  padding-top: 4px;
+}
+
+.settings-danger {
+  background: var(--danger);
+}
+
+/* ----------------------------------------------------------- profile view */
+
+.profile-page {
+  position: relative;
+}
+
+.profile-head__side {
+  display: flex;
+  align-items: center;
+  gap: 23px;
+  flex: none;
+}
+
+.profile-head__bell {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--m);
+  cursor: pointer;
+}
+
+.profile-head__bell:hover {
+  color: var(--txt);
+}
+
+.profile-head__bell:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+
+/* Profile header account avatar (references 14/45-47): 33px art in a 44px
+   hit area that gives the extra size back through negative margins. */
+.rail__account--profile .rail__avatar {
+  width: 44px;
+  height: 44px;
+  margin: -5.5px;
+}
+
+.profile-stack {
+  gap: 19px;
+  min-width: 0;
+}
+
+.profileCard {
+  width: 100%;
+  min-width: 0;
+  margin: auto;
+  overflow: hidden;
+  border: 1px solid #ffffff06;
+  border-radius: 10px;
+  background: linear-gradient(180deg, var(--box), var(--bg) 114%);
+}
+
+.profileCard h2 {
+  font-size: 49px;
+}
+
+.profileCard.profile-state {
+  padding: 28px 30px;
+}
+
+.profileCard.profile-state h2 {
+  font-size: 32px;
+}
+
+.profile-card__bar-title {
+  color: var(--m);
+}
+
+.profile-card__bar-controls {
+  color: var(--m);
+}
+
+.profile-cover {
+  position: relative;
+  width: 100%;
+  height: 205px;
+  overflow: hidden;
+}
+
+/* Static banner: the artwork is the background of `.profile-cover` itself (set
+   inline) and the saturation filter sits on the same element, exactly like the
+   approved renders. PURE_LIGHT shows the cover fully desaturated. */
+.profile-cover[data-scene='static'] {
+  filter: saturate(0.33);
+}
+
+html[data-theme='PURE_LIGHT'] .profile-cover[data-scene='static'] {
+  filter: saturate(0);
+}
+
+/* Live banner: the artwork stays beneath the transparent canvas as a
+   fallback layer while the scene loads. */
+.profile-cover__art {
+  position: absolute;
+  inset: 0;
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  filter: saturate(0.33);
+}
+
+html[data-theme='PURE_LIGHT'] .profile-cover__art {
+  filter: saturate(0);
+}
+
+.tape {
+  position: relative;
+}
+
+.tape::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(0deg, #0002 0 1px, transparent 1px 4px);
+  opacity: 0.47;
+}
+
+/* Live WebGL host: one transparent canvas exactly over the banner, beneath
+   the scanline overlay, never capturing pointer input. */
+.profile-cover > canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  pointer-events: none;
+}
+
+.scene-preview {
+  display: block;
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+
+.profileCard__body {
+  gap: 27px;
+  min-width: 0;
+  padding: 0 35px 34px;
+}
+
+.profileCard__identity {
+  min-width: 0;
+}
+
+.profileCard__avatar {
+  margin-top: -55px;
+  box-shadow: 0 0 0 5px var(--box);
+}
+
+.profileCard__badge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  gap: 12px;
+  width: 35px;
+  height: 35px;
+  margin-top: -12px;
+  border-radius: 50%;
+  background: var(--box);
+  box-shadow: 0 2px 10px #0001;
+  color: var(--accent);
+}
+
+.profile-dots {
+  position: relative;
+  flex: none;
+}
+
+/* 22px resting glyph; the 44px hit area is given back with negative margins. */
+.profile-dots__trigger {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin: -11px;
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--m);
+  cursor: pointer;
+}
+
+.profile-dots__trigger:hover {
+  color: var(--txt);
+}
+
+.profile-dots__trigger:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.profile-dots__menu {
+  position: absolute;
+  top: calc(100% + 14px);
+  right: -8px;
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 200px;
+  padding: 6px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--bg);
+  box-shadow: 0 18px 40px #00000059;
+}
+
+.profile-dots__item {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  min-height: 38px;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--txt);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: -0.2px;
+  line-height: 1.2;
+  text-align: left;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.profile-dots__item svg {
+  flex: none;
+  color: var(--m);
+}
+
+.profile-dots__item:hover {
+  background: var(--soft);
+}
+
+.profile-dots__item:hover svg {
+  color: var(--accent);
+}
+
+.profile-dots__item:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: -2px;
+}
+
+.profileCard__main {
+  gap: 25px;
+  min-width: 0;
+}
+
+.profileCard__heading {
+  min-width: 0;
+}
+
+.profileCard__name {
+  min-width: 0;
+}
+
+.profileCard__name h2 {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.profileCard__tag {
+  flex: none;
+}
+
+/* Copy glyph: 15px icon in a 24px hit area that keeps the 15px layout box. */
+.profile-copy {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 24px;
+  height: 24px;
+  margin: -4.5px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--m);
+  cursor: pointer;
+}
+
+.profile-copy:hover {
+  color: var(--txt);
+}
+
+.profile-copy:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.profileCard__about {
+  min-width: 0;
+}
+
+.profile-bio {
+  color: var(--txt);
+  font-size: 17px;
+  line-height: 1.52;
+  overflow-wrap: anywhere;
+}
+
+.profile-interests {
+  flex-wrap: wrap;
+  gap: 24px;
+}
+
+.profile-interest {
+  gap: 9px;
+  color: var(--m);
+  font-size: 14px;
+}
+
+.profile-actions {
+  gap: 13px;
+  min-width: 0;
+}
+
+.profile-actions__primary {
+  height: 48px;
+}
+
+.profile-actions__chat {
+  flex: none;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+}
+
+.profile-actions__edit {
+  height: 46px;
+}
+
+.profile-footer {
+  color: var(--m);
+  font-size: 14px;
+}
+
+.profile-footer__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--m);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: inherit;
+  letter-spacing: inherit;
+  line-height: inherit;
+  cursor: pointer;
+}
+
+.profile-footer__link:hover {
+  color: var(--txt);
+}
+
+.profile-footer__link:focus-visible,
+.profile-extra__row:focus-visible,
+.profile-bottom__link:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+
+/* Phone-only rows between the window and the bottom bar (references 52/53). */
+.profile-extra {
+  display: none;
+}
+
+.profile-extra__row {
+  width: 100%;
+  gap: 12px;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--txt);
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.profile-extra__row > svg {
+  color: var(--txt);
+}
+
+.profile-mutual-avatars {
+  gap: 0;
+}
+
+.profile-mobile-bottom {
+  display: none;
+}
+
+.profile-bottom__link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--m);
+  cursor: pointer;
+}
+
+.profile-bottom__link:hover {
+  color: var(--txt);
+}
+
+.profile-more {
+  min-width: 0;
+  padding: 24px 28px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--box);
+  outline: none;
+}
+
+.profile-more:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.profile-more p {
+  color: var(--m);
+}
+
+.profile-more__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 24px;
+  margin: 0;
+}
+
+.profile-more__row {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.profile-more__row dt {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  letter-spacing: -0.2px;
+  color: var(--m);
+}
+
+.profile-more__row dd {
+  margin: 0;
+  font-size: 16px;
+  overflow-wrap: anywhere;
+}
+
+/* Small screens: full-bleed window, no title bar, 146px cover, 102px avatar,
+   the mutual-friends block and the bottom bar pinned to the viewport's foot
+   (references 52/53). */
+@media (max-width: 640px) {
+  .profile-page {
+    min-height: 100dvh;
+  }
+
+  .profile-mobile-bar {
+    color: var(--txt);
+  }
+
+  .profile-mobile-bar .icon-btn {
+    color: inherit;
+  }
+
+  .profile-main {
+    width: 100%;
+    max-width: none;
+    padding: 0;
+  }
+
+  .profile-stack {
+    gap: 0;
+  }
+
+  .profileCard {
+    border: 0;
+    border-radius: 0;
+    background: var(--bg);
+  }
+
+  .profileCard.profile-state {
+    width: auto;
+    margin: 24px 25px 0;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--box);
+  }
+
+  .profileCard .retrobar {
+    display: none;
+  }
+
+  .profile-cover {
+    height: 146px;
+  }
+
+  .profileCard__body {
+    gap: 27px;
+    padding: 0 25px 34px;
+  }
+
+  .profileCard .profileCard__avatar {
+    width: 102px !important;
+    height: 102px !important;
+  }
+
+  .profileCard__main {
+    gap: 29px;
+  }
+
+  .profile-extra {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    margin: 0 25px;
+  }
+
+  .profile-footer {
+    display: none;
+  }
+
+  .profile-more {
+    margin: 24px 25px 34px;
+    padding: 20px;
+    background: var(--box);
+  }
+
+  .profile-more__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .profile-mobile-bottom {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    width: 100%;
+    padding: 20px 34px 25px;
+    color: var(--m);
+  }
+}
+
+/* ------------------------------------------------------------- responsive */
+
+@media (max-width: 900px) {
+  .shell-wrap--settings {
+    padding: 40px 0 56px;
+  }
+
+  .shell-wrap--gallery {
+    padding: 36px 0 56px;
+  }
+
+  .settings-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
+
+  .settings-side {
+    gap: 14px;
+  }
+
+  .settings-side__nav {
+    flex-direction: row;
+    gap: 4px;
+    margin-left: 0;
+    overflow-x: auto;
+    padding-bottom: 4px;
+  }
+
+  .settings-side__nav .tab {
+    flex: none;
+  }
+
+  .dash__plate-body {
+    padding: 44px 32px;
+  }
+
+  .gallery__grid {
+    gap: 24px;
+  }
+}
+
+@media (max-width: 640px) {
+  .settings-form__two,
+  .collection-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .theme-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .settings-item {
+    flex-wrap: wrap;
+    row-gap: 12px;
+  }
+
+  .settings-item > .u-grow {
+    display: none;
+  }
+
+  .settings-item .btn.sm {
+    margin-left: auto;
+  }
+
+  .dash__head h3 {
+    font-size: 26px;
+  }
+
+  .dash__plate-body {
+    padding: 34px 22px;
+  }
+
+  .dash__plate-art {
+    background-size: 110% auto;
+  }
+
+  .dash__chat,
+  .dash__head {
+    flex-wrap: wrap;
+  }
+
+  .gallery__grid {
+    gap: 18px 12px;
+  }
+
+  .gallery__grid .av {
+    width: 68px !important;
+    height: 68px !important;
+  }
+
+  .gallery__grid > .center {
+    gap: 0;
+  }
+
+  .account-menu {
+    right: -56px;
+    width: 250px;
+  }
+}
+
+@media (max-width: 380px) {
+  .gallery__grid .av {
+    width: 58px !important;
+    height: 58px !important;
+  }
+
+  .collection-panel__effects small {
+    display: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .gallery__pick--selected {
+    outline: 3px solid Highlight;
+    outline-offset: 4px;
+  }
+
+  .theme-tile--selected,
+  .collection-panel--selected {
+    border-color: Highlight;
+  }
+}
+
+/* ---------------------------------------------------------------- friends (Phase 10, UI10) */
+
+/* References 16 and 17: 736px column, 62px above the heading, 60px below. */
+.shell-wrap.shell-wrap--friends {
+  padding: 62px 0 60px;
+}
+
+.friends-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 31px;
+  min-width: 0;
+}
+
+.friends-head {
+  gap: 18px;
+  min-width: 0;
+}
+
+.friends-head > .btn {
+  flex: none;
+}
+
+.friends-tabsrow {
+  gap: 18px;
+  min-width: 0;
+}
+
+.friends-tabs {
+  display: flex;
+  align-items: center;
+  gap: 29px;
+  min-width: 0;
+}
+
+/* Tabs are plain text lines like the reference; the hit area grows through a
+   pseudo-element so the row keeps its text line height and 29px rhythm. */
+.friends-tab {
+  position: relative;
+  flex: none;
+  white-space: nowrap;
+  color: var(--txt);
+  border-radius: 4px;
+}
+
+.friends-tab.mut {
+  color: var(--m);
+}
+
+.friends-tab:hover {
+  color: var(--txt);
+}
+
+.friends-tab::after {
+  content: '';
+  position: absolute;
+  inset: -11px -8px;
+}
+
+.friends-tab:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 4px;
+}
+
+/* 20px glyph buttons (search, chat, overflow): the resting box is the glyph
+   so the row rhythm matches the reference; the 44px target is a pseudo-element. */
+.friends-iconbtn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--m);
+}
+
+.friends-iconbtn--chat {
+  color: var(--txt);
+}
+
+.friends-iconbtn:hover {
+  color: var(--accent);
+}
+
+.friends-iconbtn::after {
+  content: '';
+  position: absolute;
+  inset: -12px;
+}
+
+.friends-iconbtn:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 4px;
+}
+
+.friends-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  min-width: 0;
+}
+
+/* One list line per member (reference .item with inline padding 20px 0 and
+   gap 18px): never a card, never a grid cell. */
+.friends-row {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  min-width: 0;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.friends-row:last-child {
+  border-bottom: 0;
+}
+
+.friends-row__who {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.friends-row__who b {
+  display: block;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.friends-row__tag {
+  font-size: 0.86em;
+  font-weight: 550;
+}
+
+.friends-row__meta {
+  display: block;
+  min-width: 0;
+}
+
+.friends-row__actions {
+  display: flex;
+  align-items: center;
+  flex: none;
+  gap: 24px;
+}
+
+.friends-row > .btn {
+  flex: none;
+}
+
+/* "Decline" is plain <small> copy in the reference; as a button it keeps the
+   exact mono-font metrics with a larger invisible hit area. */
+.friends-textbtn {
+  position: relative;
+  flex: none;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: -0.2px;
+  line-height: 1.52;
+  color: var(--m);
+}
+
+.friends-textbtn:hover {
+  color: var(--txt);
+}
+
+.friends-textbtn::after {
+  content: '';
+  position: absolute;
+  inset: -12px -8px;
+}
+
+.friends-textbtn:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 4px;
+}
+
+.friends-menu {
+  position: relative;
+  display: flex;
+  flex: none;
+}
+
+.friends-menu__panel {
+  position: absolute;
+  top: calc(100% + 14px);
+  right: -12px;
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 204px;
+  padding: 6px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--bg);
+  box-shadow: 0 18px 40px #00000059;
+}
+
+.friends-menu__item {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  min-height: 38px;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--txt);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: -0.2px;
+  line-height: 1.2;
+  text-align: left;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.friends-menu__item svg {
+  flex: none;
+  color: var(--m);
+}
+
+.friends-menu__item:hover:not(:disabled) {
+  background: var(--soft);
+}
+
+.friends-menu__item:hover:not(:disabled) svg {
+  color: var(--accent);
+}
+
+.friends-menu__item:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: -2px;
+}
+
+.friends-menu__item:disabled {
+  color: var(--m);
+  opacity: 0.6;
+}
+
+.friends-status {
+  padding: 6px 0;
+}
+
+.friends-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  max-width: 560px;
+  min-width: 0;
+  padding: 10px 0;
+}
+
+.friends-empty p {
+  color: var(--m);
+}
+
+.friends-requests {
+  display: flex;
+  flex-direction: column;
+  gap: 31px;
+  min-width: 0;
+}
+
+.friends-outgoing {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+/* Compact full-handle panel opened by "Add friend" and the search glyph. */
+.friends-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--box);
+}
+
+.friends-panel__form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.friends-panel__field {
+  width: 100%;
+  min-width: 0;
+}
+
+.friends-panel__buttons {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.friends-preview {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+
+.friends-preview__note {
+  font-size: 14px;
+  color: var(--m);
+}
+
+.friends-preview__row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-width: 0;
+}
+
+@media (max-width: 900px) {
+  .shell-wrap.shell-wrap--friends {
+    padding: 36px 0 56px;
+  }
+}
+
+@media (max-width: 640px) {
+  .shell-wrap.shell-wrap--friends {
+    padding: 24px 0 44px;
+  }
+
+  .friends-stack {
+    gap: 24px;
+  }
+
+  .friends-tabs {
+    gap: 22px;
+  }
+
+  .friends-row {
+    gap: 14px;
+  }
+
+  .friends-row__actions {
+    gap: 20px;
+  }
+
+  .friends-menu__panel {
+    right: -6px;
+  }
+}
+
+@media (max-width: 420px) {
+  .friends-row {
+    gap: 12px;
+  }
+
+  .friends-tabsrow {
+    flex-wrap: wrap;
+  }
+
+  .friends-tab::after {
+    inset: -11px -4px;
+  }
+}
+
+/* ------------------------------------------- Phase 11: realtime state
+ * The realtime boundary keeps the route content mounted so in-memory drafts
+ * survive a service interruption. `display: contents` adds no box at all
+ * while connected; the away state removes the subtree from layout and the
+ * accessibility tree while screen 50 is shown instead.
+ */
+.realtime-children {
+  display: contents;
+}
+
+.realtime-children--away {
+  display: none;
+}
+
+/* Last-known count while the live channel is down: dimmed, with a suffix. */
+.footer__online[data-stale='true'] > svg {
+  opacity: 0.45;
+}
+
+.footer__stale {
+  opacity: 0.85;
+}
+
+/* Short drops stay on the page: an unobtrusive pill announces reconnecting. */
+.conn-pill {
+  position: fixed;
+  left: 50%;
+  bottom: 18px;
+  z-index: 70;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  max-width: calc(100vw - 32px);
+  padding: 7px 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--box);
+  color: var(--txt);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: -0.2px;
+  box-shadow: 0 6px 18px rgb(0 0 0 / 35%);
+  pointer-events: none;
+}
+
+/* Typing indicator consumed from `typing:update` (chat phases mount it). */
+.typing {
+  color: var(--m);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: -0.2px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .conn-pill {
+    transition:
+      opacity 0.2s var(--ease-soft),
+      transform 0.2s var(--ease-soft);
+  }
+}
+
+/* ------------------------------------- 26 report window / 27 feedback form
+   Both screens use the same flat 508px frame: retro title bar over a solid
+   --bg body, no glass, no sheen, no grain and no backdrop tint of its own
+   (the Report window sits over the blurred room scene). Geometry follows the
+   reference CSS: body padding 32px 34px, column gap 18px, heading stack gap
+   7px, labels at 14px / 520, boxes 51px tall with 6px radius on --box. */
+
+.dialog.safety-dialog {
+  overflow: visible;
+}
+
+.dialog.safety-dialog[open] {
+  animation: none;
+}
+
+@media (max-height: 760px) {
+  .dialog.safety-dialog {
+    max-height: calc(100dvh - 16px);
+    overflow: auto;
+  }
+}
+
+.dialog.safety-dialog::backdrop {
+  background: transparent;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  animation: none;
+}
+
+.dialog.safety-dialog .dialog__frame {
+  position: static;
+  isolation: auto;
+  background: var(--bg);
+  box-shadow: 0 0 0 1px var(--line);
+  animation: none;
+}
+
+.dialog.safety-dialog .dialog__frame::before,
+.dialog.safety-dialog .dialog__frame::after {
+  display: none;
+}
+
+.dialog.safety-dialog .dialog__body {
+  gap: 18px;
+  padding: 32px 34px;
+  background: var(--bg);
+}
+
+.dialog.safety-dialog .dialog__body > .u-stack {
+  gap: 7px;
+  animation: none;
+}
+
+/* In-page frame of reference 27: centred in the 785px stage under the header. */
+.safety-stage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 785px;
+  padding: 0 16px;
+}
+
+.safety-frame {
+  flex: none;
+  width: 508px;
+  max-width: 100%;
+  min-width: 0;
+}
+
+.safety-body {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 32px 34px;
+  background: var(--bg);
+}
+
+/* ------------------------------------------------------------- the form */
+
+.safety-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  min-width: 0;
+}
+
+.safety-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.safety-field > label {
+  font-size: 14px;
+  font-weight: 520;
+  line-height: 1.52;
+  color: var(--txt);
+}
+
+/* "What happened?" (26) and "Feedback" (27) are 16px bold labels. In 26 the
+   label sits directly in the 18px form rhythm; in 27 it sits 8px above its
+   textarea inside the field. */
+.safety-form > .safety-label--strong,
+.safety-field > .safety-label--strong {
+  font-size: 16px;
+  font-weight: 520;
+  line-height: 1.52;
+  color: var(--txt);
+}
+
+.safety-input {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  height: 51px;
+  padding: 0 16px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--box);
+  color: var(--m);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.52;
+}
+
+.safety-input svg {
+  color: var(--m);
+}
+
+.safety-input b {
+  font-weight: 550;
+  color: var(--txt);
+}
+
+.safety-input:focus-within {
+  border-color: var(--accent);
+}
+
+.safety-input:has(:focus-visible) {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.safety-input[data-invalid='true'] {
+  border-color: var(--danger);
+}
+
+.safety-input__field {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--m);
+  font-size: 15px;
+  font-weight: 500;
+  outline: none;
+}
+
+.safety-input__field::placeholder {
+  color: var(--m);
+  opacity: 0.7;
+  font-weight: 450;
+}
+
+.safety-select {
+  cursor: pointer;
+}
+
+/* Native select laid over the visual box: keeps keyboard, screen-reader and
+   mobile pickers while the resting pixels stay the reference box. */
+.safety-select__native {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  opacity: 0;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.safety-textarea {
+  display: block;
+  align-items: initial;
+  height: 115px;
+  padding: 16px;
+  resize: none;
+  font-family: inherit;
+  letter-spacing: inherit;
+}
+
+.safety-textarea--report {
+  height: 95px;
+  padding-top: 15px;
+}
+
+.safety-textarea:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+  border-color: var(--accent);
+}
+
+.safety-textarea::placeholder {
+  color: var(--m);
+  opacity: 0.7;
+  font-weight: 450;
+}
+
+/* Target row (26): 42px live avatar + "Rafi#R81X" / "BUET  .  M". */
+.safety-target {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.safety-target__col {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.safety-target__col b {
+  line-height: 1.52;
+  overflow-wrap: anywhere;
+}
+
+.safety-target__tag {
+  font-size: 0.86em;
+  font-weight: 550;
+}
+
+.safety-target__col small {
+  line-height: 1.52;
+}
+
+/* Rating (27): five 20px stars, gap 4px, #deb474 filled / #696978 empty. */
+.safety-stars {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 20px;
+}
+
+.safety-star {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border: 0;
+  border-radius: 3px;
+  background: transparent;
+  color: #696978;
+  cursor: pointer;
+}
+
+.safety-star[data-filled='true'] {
+  color: #deb474;
+}
+
+.safety-star:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+
+.safety-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  min-width: 0;
+}
+
+/* Check rows (26): 19px pixel box + 16px label, gap 12px. */
+.safety-checks {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  min-width: 0;
+}
+
+.safety-check {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 24px;
+  color: var(--txt);
+  font-size: 16px;
+  font-weight: 450;
+  line-height: 1.52;
+  cursor: pointer;
+}
+
+.safety-check__box {
+  display: inline-flex;
+  flex: none;
+  color: var(--txt);
+}
+
+.safety-check[data-checked='true'] .safety-check__box {
+  color: var(--accent);
+}
+
+.safety-check__text {
+  flex: 1;
+  min-width: 0;
+}
+
+.safety-check__input:focus-visible + .safety-check__box {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+  border-radius: 3px;
+}
+
+/* Inline validation / transport errors: visible, announced, never a
+   permanent notice (cleared on edit or on the next submit). */
+.safety-error {
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 450;
+  line-height: 1.45;
+}
+
+.safety-cancel-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.safety-cancel {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  cursor: pointer;
+}
+
+.safety-cancel:hover:not(:disabled) small {
+  color: var(--txt);
+}
+
+.safety-cancel:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+
+.safety-cancel:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Confirmation after a stored report or feedback note. */
+.safety-done {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  min-width: 0;
+  outline: none;
+}
+
+.safety-done__mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 58px;
+  height: 58px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--green) 16%, transparent);
+  color: var(--green);
+}
+
+.safety-done__head {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+}
+
+.safety-done__head h3 {
+  font-size: 30px;
+}
+
+.safety-done__ref {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.52;
+  color: var(--m);
+  overflow-wrap: anywhere;
+}
+
+.safety-done__note {
+  color: var(--green);
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+@keyframes gc-safety-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes gc-safety-rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .safety-done__mark {
+    animation: gc-safety-pop 0.46s var(--spring) both;
+  }
+
+  .safety-done__head {
+    animation: gc-safety-rise 0.4s var(--ease-soft) 0.08s both;
+  }
+
+  .safety-done > :not(.safety-done__mark):not(.safety-done__head) {
+    animation: gc-safety-rise 0.36s var(--ease-soft) 0.16s both;
+  }
+}
+
+@media (max-width: 520px) {
+  .dialog.safety-dialog .dialog__body,
+  .safety-body {
+    padding: 22px 20px 24px;
+  }
+
+  .safety-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .safety-stage {
+    padding: 0 16px;
+  }
+}
+
+/* ------------------------------------------- messages, notifications, invites (Phase 16, UI16) */
+
+.shell-wrap.shell-wrap--messages {
+  padding: 40px 0 60px;
+}
+
+.shell-wrap.shell-wrap--notifications {
+  padding: 62px 0 60px;
+}
+
+/* Rail unread marker: rendered only when the server reports a count > 0, so
+   zero-unread pages keep the untouched reference pixels. */
+.rail__link {
+  position: relative;
+}
+
+.rail__badge {
+  position: absolute;
+  top: 6px;
+  right: 5px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 2px var(--bg);
+  pointer-events: none;
+}
+
+/* ------------------------------------------------------------- messages (18) */
+
+.messages-view {
+  min-width: 0;
+}
+
+.messages-grid {
+  display: grid;
+  grid-template-columns: 219px minmax(0, 1fr);
+  gap: 50px;
+  align-items: stretch;
+}
+
+.messages-side {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+  padding: 8px 20px 0 0;
+  border-right: 1px solid var(--line);
+}
+
+.messages-side h3 {
+  margin: 0;
+}
+
+.messages-side__row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+  padding: 10px 0;
+  border-radius: 4px;
+  color: var(--txt);
+  text-decoration: none;
+}
+
+.messages-side__row .av {
+  flex: none;
+}
+
+.messages-side__row:hover .messages-side__name,
+.messages-side__row:focus-visible .messages-side__name {
+  color: var(--txt);
+}
+
+.messages-side__row:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+/* Long nicknames wrap inside the row; no `overflow: hidden` here, because
+   clipping a span changes the subpixel antialiasing of its last glyph. */
+.messages-side__name {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.messages-side__badge {
+  flex: none;
+  margin-left: auto;
+  min-width: 20px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 11px;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.messages-side__status {
+  margin: 4px 0 0;
+}
+
+.messages-side__more {
+  margin-top: 2px;
+}
+
+.messages-search {
+  height: 42px;
+  padding: 0 12px;
+}
+
+.messages-search__field {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--txt);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.messages-search__field::placeholder {
+  color: var(--m);
+  opacity: 1;
+}
+
+.messages-side__morebtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  align-self: flex-start;
+  padding: 6px 0;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--m);
+  font-size: 13px;
+  font-weight: 550;
+  text-align: left;
+}
+
+.messages-side__morebtn:hover {
+  color: var(--txt);
+}
+
+.messages-side__morebtn:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.messages-thread {
+  display: flex;
+  flex-direction: column;
+  gap: 21px;
+  height: 731px;
+  min-width: 0;
+}
+
+.messages-head {
+  gap: 12px;
+  min-width: 0;
+  flex: none;
+}
+
+.messages-head__tag {
+  font-size: 0.86em;
+  font-weight: 550;
+}
+
+.messages-head__actions {
+  display: flex;
+  align-items: center;
+  gap: 27px;
+  flex: none;
+  color: var(--m);
+}
+
+/* Negative margin + matching padding keeps the glyph exactly where the
+   reference puts it while the hit area grows around it. */
+.messages-head__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: -10px;
+  padding: 10px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--m);
+}
+
+.messages-head__icon:hover {
+  color: var(--txt);
+}
+
+.messages-head__icon:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.messages-menu {
+  position: relative;
+  display: flex;
+}
+
+.messages-menu__panel {
+  top: calc(100% + 14px);
+  right: -10px;
+}
+
+.messages-stream {
+  display: flex;
+  flex-direction: column;
+  gap: 21px;
+  flex: 0 1 auto;
+  min-height: 0;
+  border-radius: 4px;
+}
+
+/* A short thread stays in plain flow (full LCD text antialiasing, as in the
+   reference); the scroll container only switches on once bubbles overflow. */
+.messages-stream[data-scroll='true'] {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.messages-stream:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 4px;
+}
+
+.messages-stream__empty {
+  padding: 18px 0;
+}
+
+.messages-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  flex: none;
+}
+
+.messages-row--in {
+  justify-content: flex-start;
+}
+
+.messages-row--out {
+  justify-content: flex-end;
+}
+
+.messages-row__col {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-items: flex-start;
+  max-width: 82%;
+  min-width: 0;
+}
+
+.messages-bubble {
+  padding: 12px 19px;
+  border-radius: 10px;
+  background: var(--soft);
+  font-size: 16px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.messages-row--out .messages-bubble {
+  background: #66353f;
+}
+
+.messages-row[data-pending='true'] .messages-bubble {
+  opacity: 0.72;
+}
+
+.messages-older {
+  align-self: center;
+  padding: 4px 8px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--m);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  letter-spacing: -0.2px;
+}
+
+.messages-older:hover:not(:disabled) {
+  color: var(--txt);
+}
+
+.messages-older:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.messages-typing {
+  flex: none;
+  min-height: 0;
+}
+
+.messages-error {
+  flex: none;
+  color: var(--danger);
+}
+
+.messages-composer {
+  flex: none;
+  height: 59px;
+  padding: 0 22px;
+  border-radius: 8px;
+}
+
+.messages-composer__entry {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+}
+
+.messages-composer__field {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--txt);
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.messages-composer__placeholder {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  color: var(--m);
+  white-space: nowrap;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.messages-send {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  margin: -11px;
+  padding: 11px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--accent);
+}
+
+/* The shared `.input svg` rule mutes every glyph; the send arrow stays
+   accented like the reference. */
+.messages-composer .messages-send svg {
+  color: var(--accent);
+}
+
+.messages-send:disabled {
+  cursor: default;
+}
+
+.messages-send:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.messages-composer--off {
+  color: var(--m);
+}
+
+.messages-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 28px 0;
+}
+
+.messages-thread__status {
+  padding: 24px 0;
+}
+
+/* -------------------------------------------------------- notifications (19) */
+
+.notifications-view {
+  display: flex;
+  flex-direction: column;
+  gap: 31px;
+  min-width: 0;
+}
+
+.notifications-head {
+  gap: 18px;
+  min-width: 0;
+}
+
+.notifications-markall {
+  flex: none;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--m);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: -0.2px;
+  line-height: inherit;
+  white-space: nowrap;
+}
+
+button.notifications-markall:hover:not(:disabled) {
+  color: var(--txt);
+}
+
+button.notifications-markall:disabled {
+  cursor: default;
+}
+
+.notifications-markall:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 4px;
+}
+
+.notifications-tabs {
+  display: flex;
+  align-items: center;
+  gap: 29px;
+  min-width: 0;
+}
+
+.notifications-tab {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  line-height: inherit;
+}
+
+.notifications-tab__count {
+  margin-left: 6px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0;
+  line-height: 1.6;
+  vertical-align: 1px;
+}
+
+.notifications-list {
+  gap: 0;
+  min-width: 0;
+}
+
+.notifications-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.notifications-row:last-of-type {
+  border-bottom: 0;
+}
+
+.notifications-row__main {
+  flex: 1;
+  min-width: 0;
+  gap: 18px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+}
+
+.notifications-row__main:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 4px;
+}
+
+.notifications-row__glyph {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  background: var(--soft);
+  color: var(--m);
+}
+
+.notifications-row__text {
+  gap: 2px;
+  align-items: flex-start;
+  min-width: 0;
+}
+
+.notifications-row__title {
+  color: var(--txt);
+}
+
+.notifications-row__chev {
+  flex: none;
+  color: var(--m);
+}
+
+.notifications-row__dot {
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.notifications-row--unread .notifications-row__title,
+.notifications-row--unread b {
+  color: var(--txt);
+}
+
+/* Dismiss stays out of the resting layout (the reference row has no close
+   glyph); it appears at the row's top-right on hover or keyboard focus. */
+.notifications-row__dismiss {
+  position: absolute;
+  top: 4px;
+  right: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--box);
+  color: var(--m);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.notifications-row:hover .notifications-row__dismiss,
+.notifications-row:focus-within .notifications-row__dismiss {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.notifications-row__dismiss:hover {
+  color: var(--txt);
+}
+
+.notifications-row__dismiss:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.notifications-status {
+  padding: 12px 0;
+}
+
+.notifications-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 36px 0;
+  text-align: center;
+  color: var(--m);
+}
+
+.notifications-empty p {
+  max-width: 340px;
+}
+
+.notifications-more {
+  align-self: center;
+  margin-top: 16px;
+}
+
+/* ---------------------------------------------------- invites (P16.04/P16.05) */
+
+.invite-dialog__row {
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.invite-dialog__row:last-child {
+  border-bottom: 0;
+}
+
+.invite-dialog__tag {
+  margin-left: 6px;
+  font-size: 0.86em;
+  font-weight: 550;
+}
+
+.invite-dialog__state {
+  flex: none;
+  white-space: nowrap;
+  color: var(--m);
+}
+
+.invite-dialog__state[data-state='ACCEPTED'] {
+  color: var(--green);
+}
+
+.invite-dialog__state[data-state='DECLINED'] {
+  color: var(--danger);
+}
+
+.invite-dialog__meta {
+  color: var(--m);
+}
+
+.invite-builder__kinds {
+  gap: 8px;
+}
+
+.invite-builder__kind {
+  cursor: pointer;
+}
+
+button.invite-builder__kind:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.invite-builder__kind:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.invite-builder__list {
+  gap: 0;
+  max-height: 264px;
+  overflow-y: auto;
+}
+
+.invite-builder__friend {
+  width: 100%;
+  gap: 12px;
+  padding: 9px 8px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--txt);
+  text-align: left;
+}
+
+.invite-builder__friend:hover:not(:disabled) {
+  background: var(--soft);
+}
+
+.invite-builder__friend[data-checked='true'] {
+  background: var(--tint);
+}
+
+.invite-builder__friend:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.invite-builder__friend:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+/* -------------------------------------------------- responsive (<= 900px) */
+
+@media (max-width: 900px) {
+  .shell-wrap.shell-wrap--messages {
+    padding: 28px 0 48px;
+  }
+
+  .shell-wrap.shell-wrap--notifications {
+    padding: 40px 0 48px;
+  }
+
+  .messages-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+
+  /* On narrow screens the inbox becomes a horizontal chip row above the
+     conversation, so the chat stays full width. */
+  .messages-side {
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+    padding: 0 0 14px;
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .messages-side h3,
+  .messages-side__status,
+  .messages-side__more {
+    display: none;
+  }
+
+  .messages-side__row {
+    flex: none;
+    gap: 10px;
+    padding: 6px 12px 6px 6px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--box);
+  }
+
+  .messages-side__row[aria-current='page'] {
+    border-color: color-mix(in srgb, var(--accent) 40%, transparent);
+    background: var(--tint);
+  }
+
+  .messages-thread {
+    height: min(731px, calc(100dvh - 210px));
+    min-height: 460px;
+  }
+}
+
+@media (max-width: 640px) {
+  .notifications-head {
+    gap: 12px;
+  }
+
+  .notifications-tabs {
+    gap: 22px;
+  }
+
+  .notifications-row__main {
+    gap: 14px;
+  }
+
+  .messages-bubble {
+    font-size: 15px;
+  }
+
+  .messages-composer__field {
+    /* 16px keeps iOS from zooming when the composer receives focus. */
+    font-size: 16px;
+  }
+}
+
+/* ------------------------------------------------------- owner console (Phase 20)
+   Screens 33, 34, 36 and 37: restrained queues built from the shared .panel,
+   .line, .item, .badge, .av, .input and .btn pieces. Only layout helpers that
+   the reference markup writes inline live here. */
+
+.admin-view {
+  min-width: 0;
+}
+
+.admin-toolbar {
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.admin-search {
+  width: 320px;
+  height: 45px;
+  flex: none;
+  max-width: 100%;
+}
+
+.admin-search .input__field {
+  height: 43px;
+  /* The reference writes the idle hint as container text (centred like a
+     flex item); a real placeholder sits 2/3px lower unless nudged. */
+  padding-bottom: 2px;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.admin-search .input__field::placeholder {
+  color: var(--m);
+  font-weight: 500;
+  opacity: 1;
+}
+
+.admin-tabbar {
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+.admin-tab--staged {
+  cursor: default;
+}
+
+/* The reference pager buttons are plain .btn sm controls with no dimmed
+   state on page 1; keep the ARIA disabled semantics without the fade. */
+.admin-pager .btn[aria-disabled='true'] {
+  opacity: 1;
+}
+
+/* Queue tables: the reference grid is 1.35fr 1fr 1fr .95fr .6fr with a
+   12px gutter, 20px/14px head padding and 15px row padding. */
+.admin-cols {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 0.95fr) minmax(
+      0,
+      0.6fr
+    );
+  gap: 12px;
+  align-items: center;
+}
+
+.admin-cols--head {
+  padding: 20px 0 14px;
+}
+
+.admin-cols--row {
+  padding: 15px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.admin-cols--row > div {
+  min-width: 0;
+}
+
+/* No overflow container at desktop width: a scroll container changes how the
+   browser rasterises the filtered avatar edges inside the rows (references
+   33, 34, 37). Narrow screens scroll the table instead (see the media query
+   at the end of this block). */
+.admin-table {
+  min-width: 620px;
+}
+
+/* Row actions: accent label plus the 16px external-link glyph. */
+.admin-rowlink,
+.admin-name-button,
+.admin-inline-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.admin-rowlink {
+  color: var(--accent);
+}
+
+.admin-inline-action {
+  color: var(--accent);
+  font-size: 13px;
+}
+
+.admin-rowlink:hover b,
+.admin-inline-action:hover b,
+.admin-name-button:hover b {
+  text-decoration: underline;
+}
+
+.admin-rowlink:focus-visible,
+.admin-name-button:focus-visible,
+.admin-inline-action:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+
+.admin-rowlink svg,
+.admin-name-button svg {
+  flex: none;
+}
+
+/* Filter menus (University, Status, rating, category). */
+.admin-filter {
+  position: relative;
+}
+
+.admin-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 210px;
+  max-height: 320px;
+  overflow-y: auto;
+  padding: 6px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--bg);
+  box-shadow: 0 18px 40px #00000066;
+}
+
+.admin-menu__item {
+  padding: 9px 10px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--txt);
+  font-size: 14px;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+}
+
+.admin-menu__item:hover {
+  background: var(--soft);
+}
+
+.admin-menu__item[data-selected='true'] {
+  color: var(--accent);
+  font-weight: 550;
+}
+
+.admin-menu__item:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 1px;
+}
+
+/* Loading / empty / error states inside a queue. */
+.admin-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 36px 20px;
+  text-align: center;
+}
+
+.admin-state small {
+  max-width: 380px;
+  line-height: 1.6;
+}
+
+/* Feedback list rows reuse .item with the reference column. */
+.admin-feedback-list .item {
+  align-items: stretch;
+}
+
+.admin-stars {
+  flex: none;
+}
+
+.admin-star {
+  display: inline-flex;
+  color: #deb474;
+}
+
+.admin-star--empty {
+  color: #696978;
+}
+
+.admin-star svg {
+  display: block;
+}
+
+.admin-notice {
+  padding: 10px 12px;
+  border: 1px solid color-mix(in srgb, var(--green) 55%, transparent);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--green) 9%, transparent);
+}
+
+.admin-notice small {
+  color: var(--green);
+}
+
+/* Detail drawer: wider than the navigation sheet, sectioned. */
+.admin-drawer.drawer--right {
+  width: min(520px, 94vw);
+}
+
+.admin-drawer .drawer__body {
+  gap: 22px;
+  padding: 20px 22px 28px;
+}
+
+.admin-section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.admin-section__title {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  color: var(--m);
+}
+
+.admin-note {
+  margin: 0;
+}
+
+.admin-note small,
+.admin-state small {
+  overflow-wrap: anywhere;
+}
+
+.admin-facts {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+}
+
+.admin-facts__row {
+  display: grid;
+  grid-template-columns: 118px minmax(0, 1fr);
+  gap: 12px;
+  align-items: baseline;
+}
+
+.admin-facts dt,
+.admin-facts dd {
+  margin: 0;
+  min-width: 0;
+}
+
+.admin-facts dd {
+  font-size: 14px;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.admin-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.admin-list li {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  font-size: 14px;
+}
+
+.admin-list li small {
+  overflow-wrap: anywhere;
+}
+
+.admin-report-reason,
+.admin-evidence {
+  color: var(--txt);
+  font-size: 14px;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.admin-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.admin-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+.admin-form__error {
+  color: var(--danger);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: -0.2px;
+}
+
+.admin-select {
+  width: 100%;
+  height: 46px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-control);
+  background: var(--box);
+  color: var(--txt);
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.admin-select:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.admin-badge-muted {
+  background: var(--soft);
+  color: var(--m);
+}
+
+.admin-badge-danger {
+  background: #e18a9216;
+  color: #e18a92;
+}
+
+.admin-badge-pending {
+  background: #d9ad7716;
+  color: #d9ad77;
+}
+
+/* ------------------------------------------- live statistics (Phase 21)
+   Screens 32 (/admin) and 35 (/admin/analytics): four headline tiles, the
+   restrained area chart and draft bar lists. The headline layout follows the
+   reference geometry exactly (tile padding 14px 20px, grids 1.95fr/1fr with a
+   54px gutter, bars on a #292931 track with #c68591 fill). Every supporting
+   measure lives in a drill-down drawer, so nothing is added to page height at
+   rest. */
+
+.admin-toolbar__actions {
+  flex: none;
+  justify-content: flex-end;
+  min-width: 0;
+}
+
+.admin-tiles {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 15px;
+}
+
+.admin-tile.panel {
+  position: relative;
+  min-width: 0;
+  padding: 14px 20px;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+}
+
+.admin-tile h3,
+.admin-tile small {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.admin-clickable {
+  position: relative;
+  min-width: 0;
+}
+
+/* Transparent hit layer over a headline card or panel: paints nothing (the
+   reference card underneath stays untouched) but is a real tabbable button
+   that opens the drill-down drawer on click, tap, Enter or Space. */
+.admin-hit {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  padding: 0;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  cursor: pointer;
+}
+
+.admin-hit:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.admin-overview-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.95fr) minmax(0, 1fr);
+  gap: 54px;
+  align-items: start;
+}
+
+.admin-analytics-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.85fr) minmax(0, 1fr);
+  gap: 50px;
+  align-items: start;
+}
+
+.admin-lower-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 42px;
+  align-items: start;
+}
+
+/* Latest reports on the dashboard (reference 32): a 15px vertical pad panel. */
+.admin-reports-panel {
+  padding: 15px 0;
+  min-width: 0;
+}
+
+.admin-reports-panel .admin-cols--row > div {
+  min-width: 0;
+}
+
+/* Draft bar lists (Top interests, Universities, Games played, Room
+   preference): 20px between bars, 8px between a label row and its track. */
+.admin-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+}
+
+.admin-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.admin-bar .u-between {
+  gap: 10px;
+  min-width: 0;
+}
+
+.admin-bar b {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* Reference 35 writes the track as a radius-10 pill wrapping the 5px fill
+   (no clipping), so the rounded end keeps its soft edge. */
+.admin-bar__track {
+  border-radius: 10px;
+  background: #292931;
+}
+
+.admin-bar__fill {
+  height: 5px;
+  border-radius: 10px;
+  background: #c68591;
+}
+
+/* Drill-down drawer contents: toggles, tables, forms, sources. */
+.admin-drilltabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.admin-range {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 10px;
+}
+
+.admin-range__field {
+  display: flex;
+  flex: 1 1 130px;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.admin-range .admin-select {
+  height: 38px;
+  font-size: 14px;
+}
+
+.admin-formerror {
+  margin: 0;
+}
+
+.admin-formerror small {
+  color: var(--danger);
+}
+
+.admin-dtable-wrap {
+  max-width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-control);
+}
+
+.admin-dtable-wrap:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.admin-dtable {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.admin-dtable caption {
+  padding: 10px 12px 6px;
+  color: var(--m);
+  font-size: 12px;
+  text-align: left;
+}
+
+.admin-dtable th,
+.admin-dtable td {
+  padding: 8px 12px;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.admin-dtable thead th {
+  border-bottom: 1px solid var(--line);
+  color: var(--m);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.admin-dtable tbody tr + tr th,
+.admin-dtable tbody tr + tr td {
+  border-top: 1px solid var(--line);
+}
+
+.admin-dtable tbody th {
+  font-weight: 550;
+}
+
+.admin-dtable .is-num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.admin-dtable__empty {
+  color: var(--m);
+  text-align: left;
+}
+
+.admin-source-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.admin-source-list b {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.admin-source-list .u-between {
+  gap: 10px;
+}
+
+/* Quiet text button under the owner sign-in button (real visitors only). */
+.auth__switch {
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  font: inherit;
+  letter-spacing: inherit;
+  cursor: pointer;
+}
+
+.auth__switch:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+@media (max-width: 900px) {
+  .admin-toolbar h2 {
+    width: 100%;
+  }
+
+  .admin-search {
+    width: 100%;
+  }
+
+  .admin-table-scroll {
+    overflow-x: auto;
+  }
+
+  /* Phase 21 statistics (screens 32 and 35): stack the two-column chart and
+     report grids, keep the latest-reports table scrollable instead of
+     squeezing its five columns, and let the drawer use the full width. */
+  .admin-tiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .admin-overview-grid,
+  .admin-analytics-grid,
+  .admin-lower-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
+
+  .admin-reports-panel {
+    overflow-x: auto;
+  }
+
+  .admin-reports-panel .admin-cols {
+    min-width: 560px;
+  }
+
+  .admin-drawer.drawer--right {
+    width: min(520px, 100vw);
+  }
+
+  .admin-drawer .drawer__body {
+    padding: 16px 16px 24px;
+  }
+}
+
+@media (max-width: 640px) {
+  .admin-tiles {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .admin-overview-grid,
+  .admin-analytics-grid,
+  .admin-lower-grid {
+    gap: 22px;
+  }
+
+  /* Fact rows and compact tables (accessibility fix: readable on phones). */
+  .admin-facts__row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
+  }
+
+  .admin-dtable th,
+  .admin-dtable td {
+    padding: 8px 10px;
+  }
+
+  .admin-range__field {
+    flex-basis: 100%;
+  }
+}
+
+@media (forced-colors: active) {
+  .admin-hit:focus-visible {
+    outline: 2px solid Highlight;
+  }
+}

@@ -1,0 +1,245 @@
+/*
+ * Base typography and document defaults (Phase 04, P04.01/P04.02).
+ * Final computed values of design/html/reference.css lines 5-10, 30-45, 55-75.
+ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* The background lives on <body> only, exactly like the reference: the body
+   background then becomes the canvas background, and text blends against the
+   same surface as in design/html (no extra composited <html> layer). */
+html {
+  -webkit-text-size-adjust: 100%;
+  color-scheme: inherit;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background: var(--bg);
+  color: var(--txt);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  font-weight: 450;
+  line-height: 1.52;
+  letter-spacing: -0.28px;
+}
+
+h1,
+h2,
+h3,
+h4,
+p {
+  margin: 0;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1;
+}
+
+h1 {
+  font-size: 61px;
+}
+
+h2 {
+  font-size: 49px;
+}
+
+h3 {
+  font-size: 30px;
+}
+
+h4 {
+  font-size: 17px;
+  font-weight: 550;
+  letter-spacing: -0.02em;
+  line-height: 1.19;
+}
+
+p,
+.mut {
+  color: var(--m);
+}
+
+p {
+  line-height: 1.7;
+}
+
+strong,
+b {
+  font-weight: 520;
+}
+
+i {
+  font: inherit;
+  letter-spacing: inherit;
+  color: var(--accent);
+}
+
+small,
+.caption {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: -0.2px;
+  color: var(--m);
+}
+
+label {
+  font-size: 14px;
+  font-weight: 520;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled,
+[aria-disabled='true'] {
+  cursor: not-allowed;
+}
+
+svg {
+  flex: none;
+  vertical-align: middle;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+::selection {
+  background: var(--tint);
+}
+
+/* Visible, consistent keyboard focus. Pointer users never see it. */
+:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+/* Programmatic focus targets (dialog surface, main) should not draw a ring. */
+[tabindex='-1']:focus {
+  outline: none;
+}
+
+/* Screen-reader-only text. */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Parked above the viewport with `top` rather than a transform: a transformed
+   fixed layer changed Chromium's compositing rounding for two pixels of the
+   landing hero gradient in the reference capture (Phase 05). */
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 10px;
+  z-index: 100;
+  padding: 12px 18px;
+  border-radius: var(--radius-control);
+  background: var(--hot);
+  color: var(--main-text);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  box-shadow: 0 8px 24px #0006;
+}
+
+.skip-link:focus-visible {
+  top: 10px;
+  outline-offset: 3px;
+}
+
+html[data-theme='MONOCHROME'] .main,
+html[data-theme='MONOCHROME'] .btn.main {
+  color: #16161a;
+}
+
+html[data-theme='MONOCHROME'] .btn.main {
+  background: var(--hot);
+}
+
+/* --- Motion policy (P04.05) ---------------------------------------------
+ * Baseline: no decorative animation. Short opacity/position transitions are
+ * allowed for hover, focus, dialogs and toasts when the visitor has not
+ * asked for reduced motion. Decorative looping motion (liquid artwork,
+ * profile covers, `.motion-art`) is opt-in via `data-motion="on"` on <html>.
+ * The reduced-motion media query always wins.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  a,
+  button,
+  .btn,
+  .tag,
+  .tab,
+  .input,
+  .combo__option,
+  .switch {
+    transition:
+      background-color 0.12s ease,
+      border-color 0.12s ease,
+      color 0.12s ease,
+      opacity 0.12s ease,
+      box-shadow 0.12s ease;
+  }
+
+  html[data-motion='on'] .motion-art {
+    animation: gc-drift 9s ease-in-out infinite alternate;
+  }
+
+  @keyframes gc-drift {
+    from {
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+    to {
+      transform: translate3d(0, -1.5%, 0) scale(1.02);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

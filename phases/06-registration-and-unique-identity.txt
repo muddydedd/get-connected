@@ -1,0 +1,57 @@
+GETCONNECTED  /  MINIMAL RETRO  /  PHASE 06 OF 24
+Registration and unique identity
+
+You are the implementation engineer for getconnected, a university social platform in Bangladesh. Execute ONLY the numbered phase below, then stop. Use the existing project as the source of truth. This prompt is for DeepSeek Flash V4.1 and does not require any earlier chat history when the checkout is available.
+
+Objective
+Build the complete six-step signup journey and server-side account creation.
+
+Prerequisites
+02–05 data model, catalog endpoints, design system and landing.
+
+Screen ownership
+• 02-sign-up.png  |  /signup  |  Step 1, nickname Muddy, masked password and confirmation.
+• 40-signup-personal-details.png  |  /signup  |  Step 2, gender and date-only DOB with calculated age.
+• 41-signup-university.png  |  /signup  |  Step 3, North South University and CSE.
+• 42-signup-interests.png  |  /signup  |  Step 4, optional interests and hobby hashtags.
+• 43-signup-recovery.png  |  /signup  |  Step 5, security question and terms consent.
+• 44-signup-complete.png  |  /signup  |  Step 6, full handle, copy and recovery codes.
+Related references for continuity only • 03 login, 20 interests and hobbies
+
+Design contract · Minimal Retro v2
+Use design/screens.json to resolve IDs to design/png/ and design/html/. Read design/README.md and the shared design/html/reference.css. Inspect the listed PNGs at native resolution and their same-stem HTML before editing UI. Only this approved Minimal Retro set governs visuals. Prioritize the PNG for appearance, the supplied DOM and computed styles for measurements, and phase requirements for behavior, privacy, authorization and accessibility. Keep older approved features in menus, sheets or detail views if absent from a screenshot. Do not restore the older dense layouts.
+Rebuild with responsive semantic components, real state and the exact supplied assets, font files and SVGs. Never use whole-screen PNGs, static HTML injection, screenshot-specific style switches, iframes or fixed overlays to simulate the app. Preserve profile pictures and board art. Keep the default state understated. For missing references, ask for the named files together, do independent engineering and leave fidelity UNVERIFIED.
+
+UI06  Render one 422px centered form column with six thin progress segments, back navigation and the exact 02 → 40 → 41 → 42 → 43 → 44 sequence. Step 4 accepts empty selections via Continue. Wire terms and privacy before acceptance. Step 6 exposes the recovery download once. Keep code contents out of screenshots. Preserve exact success layout and route Open dashboard to 13 when available.
+
+Working rules
+- Inspect the checkout, git status, docs/BUILD.md, docs/CONTRACTS.md and PROJECT_PROGRESS.md where present. Locate relevant files, existing versions, tests and open gates before editing. Use a separate scaffold directory if the generator requires an empty folder. Preserve user changes, established interfaces and completed behavior. Never reset the workspace or overwrite unrelated files.
+- If you cannot see the project, request the smallest missing handoff and files needed for this phase in one message. Phase 01 may start from a project containing only the design kit. Do not pretend to read or execute unavailable files.
+- State the plan in up to five bullets, then implement now. With tools, edit files and run commands. In chat-only mode, provide exact paths and complete new files or directly applicable unified diffs, dependencies and commands. Leave checks UNVERIFIED until run. No pseudocode, omitted bodies, fake users or fake counters. Use fixtures only in isolated tests.
+- Keep TypeScript strict, validate on the server, use real persistence where required and protect private fields. Ship usable mobile and desktop states. Keep future dependencies gated with an owner phase. Never silently remove scope, expose credentials, publish or perform destructive actions on live data.
+- If interrupted, stop at a complete file or patch boundary. Record the next path, task ID and verification command. Do not continue to the next phase automatically.
+
+Implementation requirements
+P06.01  Implement /signup with animated progress, inline errors, safe back navigation, password visibility and strength meter. Keep unfinished sensitive input in memory only. Steps are 1 nickname or real name plus password and confirmation, 2 Male/Female and DOB with automatic age, 3 searchable university and major or validated custom major, 4 optional interests and hobbies, 5 “What is your favorite food?”, 6 success with copyable full identity.
+
+P06.02  Compute age on client and server using calendar dates in Asia/Dhaka. Handle leap days, birthdays and invalid/future dates. Make age eligibility configurable and document the owner decision required before public use. Never expose DOB publicly.
+
+P06.03  Use animated multi-select interest chips with icons. Hobbies are typed hashtags with autocomplete suggestions, paste, enter, removal and Unicode-aware duplicate prevention. Allow empty interest and hobby sets. Reuse this editor in 08.
+
+P06.04  Implement POST /api/auth/register. Validate all fields server-side, reject ambiguous # or control characters in names, preserve display spelling and allow repeated nicknames. Use Argon2id with distinct salts for passwords and normalized food answers. Do not log secrets, store confirmation or return hashes.
+
+P06.05  Generate uniformly random four-character tags from uppercase letters and digits using cryptographic randomness, preserving leading zeros. A tag can be numeric, alphabetic or mixed. Enforce global tag uniqueness in SQL, retry only tag conflicts with a bounded limit and handle exhaustion. Complete user, profile, settings and joins atomically. Use a separate internal ID.
+
+P06.06  Show identities such as Muddy#4Y22, Muddy#9280 or Muddy#Y2US. Generate high-entropy single-use recovery codes, store only hashes and display once with copy/download and a clear save reminder. Wire landing signup actions. Until 07, keep completion on a working success view.
+
+Acceptance checks
+• Test two identical nicknames, numeric and leading-zero tags, forced concurrent collisions, partial transaction failure, skipped hobbies, Bangla input, invalid form data, answer normalization, birthday edge cases, clipboard fallback and one-time code visibility. Inspect logs and response DTOs for secret leakage.
+• Capture all six steps from isolated fixtures. Test backward navigation without password persistence, service errors, age recalculation, copy, recovery download and duplicate submits.
+
+Visual check
+For completed states use isolated fixtures matching the reference copy, avatar, theme, time and data. Test live behavior separately. Desktop uses 1440×960 CSS px at DPR 1.5. Only 52 and 53 use 430×900 at DPR 3, without mobile emulation. Capture full pages at device scale after fonts/assets and settled motion. Save real app captures in artifacts/actual/ under the PNG filenames. Run node design/qa/compare.cjs artifacts/actual with the relevant two-digit IDs, or omit IDs for the full set. Inspect differences, correct the underlying components, repeat, and log results in docs/UI-COVERAGE.md. Reserve EXACT for zero differing pixels. Never overwrite the references. For backend-only work verify related contracts and leave future captures pending.
+
+Completion contract
+1. Run the phase checks above, affected regression tests, lint, typecheck and build where applicable. Fix failures you can reproduce. Record exact commands, observed outcomes and unchecked items. Never infer PASS from code inspection alone.
+2. Update docs/CONTRACTS.md for API, socket, schema or permission changes. Update PROJECT_PROGRESS.md with each requirement ID and its full text, acceptance checks, PASS / FAIL / PARTIAL / UNVERIFIED, changed paths, gates, evidence, unresolved decisions and exact resume step. In chat-only mode supply this as a copyable patch.
+3. Reply with a concise handoff containing implemented behavior, files, run/test commands, observed results, outstanding risks and readiness for the next phase. Stop. If any required check is incomplete, identify the blocker and provide a focused repair or verification step.

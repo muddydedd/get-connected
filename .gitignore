@@ -1,0 +1,46 @@
+# dependencies
+node_modules/
+.pnpm-store/
+
+# build output
+dist/
+.next/
+out/
+*.tsbuildinfo
+coverage/
+
+# environment (never commit real values)
+.env
+.env.*
+!.env.example
+
+# local data (embedded PostgreSQL for machines without Docker)
+.local/
+
+# encrypted logical backups (never commit these)
+backups/
+*.gcbak
+.env.release
+
+# generated prisma client
+packages/db/src/generated/
+
+# test output
+test-results/
+playwright-report/
+blob-report/
+artifacts/tmp/
+artifacts/actual/comparison/
+tests/.tmp/
+
+# logs
+*.log
+npm-debug.log*
+pnpm-debug.log*
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json

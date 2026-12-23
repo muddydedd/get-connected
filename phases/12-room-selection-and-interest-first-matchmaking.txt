@@ -1,0 +1,51 @@
+GETCONNECTED  /  MINIMAL RETRO  /  PHASE 12 OF 24
+Room selection and interest-first matchmaking
+
+You are the implementation engineer for getconnected, a university social platform in Bangladesh. Execute ONLY the numbered phase below, then stop. Use the existing project as the source of truth. This prompt is for DeepSeek Flash V4.1 and does not require any earlier chat history when the checkout is available.
+
+Objective
+Pair real users quickly while making interest priority and random fallback measurable.
+
+Prerequisites
+03 normalized interests, 10 block policy and 11 presence/transport.
+
+Screen ownership
+• 07-room-selection.png  |  /rooms  |  Member, two unselected rows, Duo then Squad.
+• 08-matchmaking.png  |  /matchmaking  |  Duo queue, elapsed 00:08, frozen motif.
+Related references for continuity only • 01 landing page, 06 guest nickname entry, 13 user dashboard
+
+Design contract · Minimal Retro v2
+Use design/screens.json to resolve IDs to design/png/ and design/html/. Read design/README.md and the shared design/html/reference.css. Inspect the listed PNGs at native resolution and their same-stem HTML before editing UI. Only this approved Minimal Retro set governs visuals. Prioritize the PNG for appearance, the supplied DOM and computed styles for measurements, and phase requirements for behavior, privacy, authorization and accessibility. Keep older approved features in menus, sheets or detail views if absent from a screenshot. Do not restore the older dense layouts.
+Rebuild with responsive semantic components, real state and the exact supplied assets, font files and SVGs. Never use whole-screen PNGs, static HTML injection, screenshot-specific style switches, iframes or fixed overlays to simulate the app. Preserve profile pictures and board art. Keep the default state understated. For missing references, ask for the named files together, do independent engineering and leave fidelity UNVERIFIED.
+
+UI12  Use the original 640px chooser with two list rows. Preserve the order, crops and group sizes of the illustrated avatars. Decorative examples never claim specific real students are waiting. Scope effects to the original search ring and keep canceled searches immediately dismissible.
+
+Working rules
+- Inspect the checkout, git status, docs/BUILD.md, docs/CONTRACTS.md and PROJECT_PROGRESS.md where present. Locate relevant files, existing versions, tests and open gates before editing. Use a separate scaffold directory if the generator requires an empty folder. Preserve user changes, established interfaces and completed behavior. Never reset the workspace or overwrite unrelated files.
+- If you cannot see the project, request the smallest missing handoff and files needed for this phase in one message. Phase 01 may start from a project containing only the design kit. Do not pretend to read or execute unavailable files.
+- State the plan in up to five bullets, then implement now. With tools, edit files and run commands. In chat-only mode, provide exact paths and complete new files or directly applicable unified diffs, dependencies and commands. Leave checks UNVERIFIED until run. No pseudocode, omitted bodies, fake users or fake counters. Use fixtures only in isolated tests.
+- Keep TypeScript strict, validate on the server, use real persistence where required and protect private fields. Ship usable mobile and desktop states. Keep future dependencies gated with an owner phase. Never silently remove scope, expose credentials, publish or perform destructive actions on live data.
+- If interrupted, stop at a complete file or patch boundary. Record the next path, task ID and verification command. Do not continue to the next phase automatically.
+
+Implementation requirements
+P12.01  Reproduce 07 as two clean selectable rows with approved avatar groups and arrows. Duo means exactly two total participants with chat, Chess and Ludo. Squad means exactly four with chat and Ludo. Wire dashboard and guest paths. In 08 show room type, ring, motif, current avatar, search status, elapsed time and Cancel. Keep any 3D/liquid motion and connection waves inside the illustrated ring. Do not add a second illustration or delay matching.
+
+P12.02  Define idle → queued → reserved → in_room → idle with explicit cancel, timeout, disconnect and recovery paths. Implement queue:join, queue:cancel, match:found and room:snapshot with typed acks. Use separate Redis queues, one entry per principal and atomic reservation/commit via Lua or an equivalent transaction. Do not allow simultaneous queues, games or rooms.
+
+P12.03  Use server-side normalized sets. J(A,B) = intersection size / union size. Use 0.60 J(interests) + 0.40 J(hobbies) when both fields are comparable. Omit fields missing on either side and renormalize remaining weights. No comparable fields means random eligibility, not exclusion. Randomize ties fairly. For Squad, score the mean of comparable pairs and check every pair for blocks.
+
+P12.04  Anchor on longest waiting users, prioritize higher similarity, widen the eligible pool on a configurable short schedule and avoid recent repeats when alternatives exist. Sample fairly when inputs are missing. Never relax safety, block, eligibility, room-size or penalty constraints. Prefer a prompt valid room over waiting indefinitely. Do not add artificial animation delays or fake participants.
+
+P12.05  Use bounded candidate scans and expiring reservations. Recheck presence, room exclusivity, sanctions and blocks before commit. Release reservations on races or failure. If too few people exist, show honest waiting and allow immediate cancellation. Store minimal member history and aggregate wait durations. No durable guest identity.
+
+Acceptance checks
+• Use seeded RNG and a fake clock for deterministic scoring tests. Gaming/Music/Anime must rank Gaming/Anime/Movies above Business/Finance/History. Test missing data, ties, fairness, starvation, 2 and 4 distinct participants, all-pairs blocks, concurrent workers, cancel versus match, crash recovery and stale sockets. Measure queue-to-match latency separately from insufficient supply.
+• Capture 07 and 08 at the fixed test elapsed time. Test real joining, cancellation, insufficient supply and leaving a queue from another tab.
+
+Visual check
+For completed states use isolated fixtures matching the reference copy, avatar, theme, time and data. Test live behavior separately. Desktop uses 1440×960 CSS px at DPR 1.5. Only 52 and 53 use 430×900 at DPR 3, without mobile emulation. Capture full pages at device scale after fonts/assets and settled motion. Save real app captures in artifacts/actual/ under the PNG filenames. Run node design/qa/compare.cjs artifacts/actual with the relevant two-digit IDs, or omit IDs for the full set. Inspect differences, correct the underlying components, repeat, and log results in docs/UI-COVERAGE.md. Reserve EXACT for zero differing pixels. Never overwrite the references. For backend-only work verify related contracts and leave future captures pending.
+
+Completion contract
+1. Run the phase checks above, affected regression tests, lint, typecheck and build where applicable. Fix failures you can reproduce. Record exact commands, observed outcomes and unchecked items. Never infer PASS from code inspection alone.
+2. Update docs/CONTRACTS.md for API, socket, schema or permission changes. Update PROJECT_PROGRESS.md with each requirement ID and its full text, acceptance checks, PASS / FAIL / PARTIAL / UNVERIFIED, changed paths, gates, evidence, unresolved decisions and exact resume step. In chat-only mode supply this as a copyable patch.
+3. Reply with a concise handoff containing implemented behavior, files, run/test commands, observed results, outstanding risks and readiness for the next phase. Stop. If any required check is incomplete, identify the blocker and provide a focused repair or verification step.

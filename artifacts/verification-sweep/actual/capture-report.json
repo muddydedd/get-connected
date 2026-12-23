@@ -1,0 +1,86 @@
+{
+  "harness": "tests/visual/capture.mjs",
+  "startedAt": "2026-12-22T04:51:01.555Z",
+  "finishedAt": "2026-12-22T04:51:12.793Z",
+  "baseUrl": "http://127.0.0.1:3100",
+  "browserChannel": "msedge",
+  "outDir": "artifacts/verification-sweep/actual",
+  "registeredScenarios": 4,
+  "captured": 4,
+  "failed": 0,
+  "notice": "Screens marked registered=false or scenarioStatus!==\"ready\" are exploratory captures of the current app, not verified product states.",
+  "results": [
+    {
+      "id": "28",
+      "file": "28-community-guidelines.png",
+      "status": "captured",
+      "registered": true,
+      "scenarioStatus": "ready",
+      "ownerPhase": "05",
+      "url": "http://127.0.0.1:3100/guidelines",
+      "viewport": {
+        "width": 1440,
+        "height": 960
+      },
+      "dpr": 1.5,
+      "capturedAt": "2026-12-22T04:51:04.283Z",
+      "note": "Community guidelines (app/guidelines/page.tsx). Draft copy pending policy review; legal-documents links are reachable by keyboard/screen reader and from the footer Guidelines dialog without changing the reference composition.",
+      "httpStatus": 200,
+      "bytes": 136754
+    },
+    {
+      "id": "29",
+      "file": "29-privacy-policy.png",
+      "status": "captured",
+      "registered": true,
+      "scenarioStatus": "ready",
+      "ownerPhase": "05",
+      "url": "http://127.0.0.1:3100/privacy",
+      "viewport": {
+        "width": 1440,
+        "height": 960
+      },
+      "dpr": 1.5,
+      "capturedAt": "2026-12-22T04:51:07.121Z",
+      "note": "Privacy policy (app/privacy/page.tsx). Draft copy pending policy review.",
+      "httpStatus": 200,
+      "bytes": 292017
+    },
+    {
+      "id": "30",
+      "file": "30-terms-and-conditions.png",
+      "status": "captured",
+      "registered": true,
+      "scenarioStatus": "ready",
+      "ownerPhase": "05",
+      "url": "http://127.0.0.1:3100/terms",
+      "viewport": {
+        "width": 1440,
+        "height": 960
+      },
+      "dpr": 1.5,
+      "capturedAt": "2026-12-22T04:51:09.925Z",
+      "note": "Terms and conditions (app/terms/page.tsx). Draft copy pending policy review.",
+      "httpStatus": 200,
+      "bytes": 252327
+    },
+    {
+      "id": "41",
+      "file": "41-signup-university.png",
+      "status": "captured",
+      "registered": true,
+      "scenarioStatus": "ready",
+      "ownerPhase": "06",
+      "url": "http://127.0.0.1:3100/signup",
+      "viewport": {
+        "width": 1440,
+        "height": 960
+      },
+      "dpr": 1.5,
+      "capturedAt": "2026-12-22T04:51:12.605Z",
+      "note": "Signup step 3 of 6 (app/signup/page.tsx, components/signup/SignupFlow.tsx) opened from the shared isolated visual-QA fixture (window.__GC_QA__.signup).",
+      "httpStatus": 200,
+      "bytes": 69460
+    }
+  ]
+}

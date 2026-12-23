@@ -1,0 +1,974 @@
+[
+  {
+    "id": "01",
+    "file": "01-landing-page.png",
+    "reference": "html/01-landing-page.html",
+    "viewport": {
+      "width": 1440,
+      "height": 960
+    },
+    "dpr": 1.5,
+    "fullPage": true,
+    "pngPixels": [
+      2160,
+      1440
+    ],
+    "owner": "05",
+    "route": "/",
+    "state": "Anonymous, desktop, subdued hero, 1,284 online only in test."
+  },
+  {
+    "id": "02",
+    "file": "02-sign-up.png",
+    "reference": "html/02-sign-up.html",
+    "viewport": {
+      "width": 1440,
+      "height": 960
+    },
+    "dpr": 1.5,
+    "fullPage": true,
+    "pngPixels": [
+      2160,
+      1440
+    ],
+    "owner": "06",
+    "route": "/signup",
+    "state": "Step 1, nickname Muddy, masked password and confirmation."
+  },
+  {
+    "id": "03",
+    "file": "03-login.png",
+    "reference": "html/03-login.html",
+    "viewport": {
+      "width": 1440,
+      "height": 960
+    },
+    "dpr": 1.5,
+    "fullPage": true,
+    "pngPixels": [
+      2160,
+      1440
+    ],
+    "owner": "07",
+    "route": "/login",
+    "state": "Known full ID and masked password, remember-me selected."
+  },
+  {
+    "id": "04",
+    "file": "04-forgot-password.png",
+    "reference": "html/04-forgot-password.html",
+    "viewport": {
+      "width": 1440,
+      "height": 960
+    },
+    "dpr": 1.5,
+    "fullPage": true,
+    "pngPixels": [
+      2160,
+      1440
+    ],
+    "owner": "07",
+    "route": "/forgot-password",
+    "state": "Saved ID, DOB and university, answer field empty."
+  },
+  {
+    "id": "05",
+    "file": "05-reset-password.png",
+    "reference": "html/05-reset-password.html",
+    "viewport": {
+      "width": 1440,
+      "height": 960
+    },
+    "dpr": 1.5,
+    "fullPage": true,
+    "pngPixels": [
+      2160,
+      1440
+    ],
+    "owner": "07",
+    "route": "/reset-password",
+    "state": "After identity check, single-use code and new password form."
+  },
+  {
+    "id": "06",
+    "file": "06-guest-nickname-entry.png",
+    "reference": "html/06-guest-nickname-entry.html",
+    "viewport": {
+      "width": 1440,
+      "height": 960
+    },
+    "dpr": 1.5,
+    "fullPage": true,
+    "pngPixels": [
+      2160,
+      1440
+    ],
+    "owner": "07",
+    "route": "/guest",
+    "state": "Nickname NightOwl, no other personal fields."
+  },
+  {
+    "id": "07",
+    "file": "07-room-selection.png",
+    "reference": "html/07-room-selection.html",
+    "viewport": {
+      "width": 1440,
+      "height": 960
+    },
+    "dpr": 1.5,
+    "fullPage": true,
+    "pngPixels": [
+      2160,
+      1440
+    ],
+    "owner": "12",
+    "route": "/rooms",
+    "state": "Member, two unselected rows, Duo then Squad."
+  },
+  {
+    "id": "08",
+    "file": "08-matchmaking.png",
+    "reference": "html/08-matchmaking.html",
+    "viewport": {
+      "width": 1440,
+      "height": 960
+    },
+    "dpr": 1.5,
+    "fullPage": true,
+    "pngPixels": [
+      2160,
+      1440
+    ],
+    "owner": "12",
+    "route": "/matchmaking",
+    "state": "Duo queue, elapsed 00:08, frozen motif."
+  },
+  {
+    "id": "09",
+    "file": "09-duo-chat.png",
+    "reference": "html/09-duo-chat.html",
+    "viewport": {
+      "width": 1440,
+      "height": 960
+    },
+    "dpr": 1.5,
+    "fullPage": true,
+    "pngPixels": [
+      2160,
+      1440
+    ],
+    "owner": "14",
+    "route": "/room/:id",
+    "state": "Duo with Nadia, shared music and gaming, typing visible."
+  },
+  {
+    "id": "10",
+    "file": "10-squad-chat.png",
+    "reference": "html/10-squad-chat.html",
+    "viewport": {
+      "width": 1440,
+      "height": 960
+    },
+    "dpr": 1.5,
+    "fullPage": true,
+    "pngPixels": [
+      2160,
+      1440
+    ],
+    "owner": "14",
+    "route": "/room/:id",
+    "state": "Squad of four, named incoming messages and Rafi typing."
+  },
+  {
+    "id": "11",
+    "file": "11-multiplayer-ludo.png",
+    "reference": "html/11-multiplayer-ludo.html",
+    "viewport": {
+      "width": 1440,
+      "height": 960
+    },
+    "dpr": 1.5,
+    "fullPage": true,
+    "pngPixels": [
+      2160,
+      1440
+    ],
+    "owner": "18",
+    "route": "/room/:id/ludo",
+    "state": "Squad, in progress, local turn and chat open."
+  },
+  {
+    "id": "12",
+    "file": "12-multiplayer-chess.png",
+    "reference": "html/12-multiplayer-chess.html",
+    "viewport": {
+      "width": 1440,
+      "height": 960
+    },
+    "dpr": 1.5,
+    "fullPage": true,
+    "pngPixels": [
+      2160,
+      1440
+    ],
+    "owner": "19",
+    "route": "/room/:id/chess",
+    "state": "Blitz after 1.e4 e5 2.Nf3 Nc6 3.Bc4 Nf6, White to play."
+  },
+  {
+    "id": "13",
+    "file": "13-user-dashboard.png",
+    "reference": "html/13-user-dashboard.html",
+    "viewport": {
+      "width": 1440,
+      "height": 960
+    },
+    "dpr": 1.5,
+    "fullPage": true,
+    "pngPixels": [
+      2160,
+      1440
+    ],
+    "owner": "08",
+    "route": "/dashboard",
+    "state": "Muddy home, katana strip and three recent chats."
+  },
+  {
+    "id": "14",
+    "file": "14-user-profile.png",
+    "reference": "html/14-user-profile.html",
+    "viewport": {
+      "width": 1440,
+      "height": 960
+    },
+    "dpr": 1.5,
+    "fullPage": true,
+    "pngPixels": [
+      2160,
+      1440
+    ],
+    "owner": "09",
+    "route": "/profile/:id",
+    "state": "Viewing Muddy, nonfriend, Crimson Night, desktop."
+  },
+  {
+    "id": "15",
+    "file": "15-edit-profile.png",
+    "reference": "html/15-edit-profile.html",
+    "viewport": {
+      "width": 1440,
+      "height": 960
+    },
+    "dpr": 1.5,
+    "fullPage": true,
+    "pngPixels": [
+      2160,
+      1440
+    ],
+    "owner": "08",
+    "route": "/settings/profile",
+    "state": "Own editable profile with stable account tag."
+  },
+  {
+    "id": "16",
+    "file": "16-friends.png",
+    "reference": "html/16-friends.html",
+    "viewport": {
+      "width": 1440,
+      "height": 960
+    },
+    "dpr": 1.5,
+    "fullPage": true,
+    "pngPixels": [
+      2160,
+      1440
+    ],
+    "owner": "10",
+    "route": "/friends",
+    "state": "Six visible entries, three pending requests in the tab."
+  },
+  {
+    "id": "17",
+    "file": "17-friend-requests.png",
+    "reference": "html/17-friend-requests.html",
+    "viewport": {
+      "width": 1440,
+      "height": 960
+    },
+    "dpr": 1.5,
+    "fullPage": true,
+    "pngPixels": [
+      2160,
+      1440
+    ],
+    "owner": "10",
+    "route": "/friends/requests",
+    "state": "Three incoming requests and decision actions."
+  },
+  {
+    "id": "18",
+    "file": "18-private-messages.png",
+    "reference": "html/18-private-messages.html",
+    "viewport": {
+      "width": 1440,
+      "height": 960
+    },
+    "dpr": 1.5,
+    "fullPage": true,
+    "pngPixels": [
+      2160,
+      1440
+    ],
+    "owner": "16",
+    "route": "/messages/:id",
+    "state": "Friend DM with Nadia, chat list and typing."
+  },
+  {
+    "id": "19",
+    "file": "19-notifications.png",
+    "reference": "html/19-notifications.html",
+    "viewport": {
+      "width": 1440,
+      "height": 960
+    },
+    "dpr": 1.5,
+    "fullPage": true,
+    "pngPixels": [
+      2160,
+      1440
+    ],
+    "owner": "16",
+    "route": "/notifications",
+    "state": "Mixed events in All activity, unread tab available."
+  },
+  {
+    "id": "20",
+    "file": "20-interests-and-hobbies.png",
+    "reference": "html/20-interests-and-hobbies.html",
+    "viewport": {
+      "width": 1440,
+      "height": 960
+    },
+    "dpr": 1.5,
+    "fullPage": true,
+    "pngPixels": [
+      2160,
+      1440
+    ],
+    "owner": "08",
+    "route": "/settings/interests",
+    "state": "Interests and typed hobby tags."
+  },
+  {
+    "id": "21",
+    "file": "21-appearance-settings.png",
+    "reference": "html/21-appearance-settings.html",
+    "viewport": {
+      "width": 1440,
+      "height": 960
+    },
+    "dpr": 1.5,
+    "fullPage": true,
+    "pngPixels": [
+      2160,
+      1440
+    ],
+    "owner": "08",
+    "route": "/settings/appearance",
+    "state": "Crimson Night selected, profile effects and motion setting."
+  },
+  {
+    "id": "22",
+    "file": "22-account-settings.png",
+    "reference": "html/22-account-settings.html",
+    "viewport": {
+      "width": 1440,
+      "height": 960
+    },
+    "dpr": 1.5,
+    "fullPage": true,
+    "pngPixels": [
+      2160,
+      1440
+    ],
+    "owner": "08",
+    "route": "/settings/account",
+    "state": "ID, DOB, sessions and account deletion."
+  },
+  {
+    "id": "23",
+    "file": "23-privacy-settings.png",
+    "reference": "html/23-privacy-settings.html",
+    "viewport": {
+      "width": 1440,
+      "height": 960
+    },
+    "dpr": 1.5,
+    "fullPage": true,
+    "pngPixels": [
+      2160,
+      1440
+    ],
+    "owner": "08",
+    "route": "/settings/privacy",
+    "state": "Age hidden, discovery, presence and common interests on."
+  },
+  {
+    "id": "24",
+    "file": "24-security-settings.png",
+    "reference": "html/24-security-settings.html",
+    "viewport": {
+      "width": 1440,
+      "height": 960
+    },
+    "dpr": 1.5,
+    "fullPage": true,
+    "pngPixels": [
+      2160,
+      1440
+    ],
+    "owner": "08",
+    "route": "/settings/security",
+    "state": "Password, answer, backup codes and two sessions."
+  },
+  {
+    "id": "25",
+    "file": "25-penalty-countdown.png",
+    "reference": "html/25-penalty-countdown.html",
+    "viewport": {
+      "width": 1440,
+      "height": 960
+    },
+    "dpr": 1.5,
+    "fullPage": true,
+    "pngPixels": [
+      2160,
+      1440
+    ],
+    "owner": "13",
+    "route": "/penalty",
+    "state": "Restriction active, 09:42 remaining, appeal link."
+  },
+  {
+    "id": "26",
+    "file": "26-report-user.png",
+    "reference": "html/26-report-user.html",
+    "viewport": {
+      "width": 1440,
+      "height": 960
+    },
+    "dpr": 1.5,
+    "fullPage": true,
+    "pngPixels": [
+      2160,
+      1440
+    ],
+    "owner": "15",
+    "route": "/room/:id",
+    "state": "Report Rafi from Squad, category selected, evidence checked."
+  },
+  {
+    "id": "27",
+    "file": "27-feedback.png",
+    "reference": "html/27-feedback.html",
+    "viewport": {
+      "width": 1440,
+      "height": 960
+    },
+    "dpr": 1.5,
+    "fullPage": true,
+    "pngPixels": [
+      2160,
+      1440
+    ],
+    "owner": "15",
+    "route": "/feedback",
+    "state": "Member review, four stars, Matchmaking, unsent."
+  },
+  {
+    "id": "28",
+    "file": "28-community-guidelines.png",
+    "reference": "html/28-community-guidelines.html",
+    "viewport": {
+      "width": 1440,
+      "height": 960
+    },
+    "dpr": 1.5,
+    "fullPage": true,
+    "pngPixels": [
+      2160,
+      1454
+    ],
+    "owner": "05",
+    "route": "/guidelines",
+    "state": "Five community rules, back navigation."
+  },
+  {
+    "id": "29",
+    "file": "29-privacy-policy.png",
+    "reference": "html/29-privacy-policy.html",
+    "viewport": {
+      "width": 1440,
+      "height": 960
+    },
+    "dpr": 1.5,
+    "fullPage": true,
+    "pngPixels": [
+      2160,
+      1454
+    ],
+    "owner": "05",
+    "route": "/privacy",
+    "state": "Privacy policy draft with five sections."
+  },
+  {
+    "id": "30",
+    "file": "30-terms-and-conditions.png",
+    "reference": "html/30-terms-and-conditions.html",
+    "viewport": {
+      "width": 1440,
+      "height": 960
+    },
+    "dpr": 1.5,
+    "fullPage": true,
+    "pngPixels": [
+      2160,
+      1454
+    ],
+    "owner": "05",
+    "route": "/terms",
+    "state": "Terms draft with five sections."
+  },
+  {
+    "id": "31",
+    "file": "31-admin-login.png",
+    "reference": "html/31-admin-login.html",
+    "viewport": {
+      "width": 1440,
+      "height": 960
+    },
+    "dpr": 1.5,
+    "fullPage": true,
+    "pngPixels": [
+      2160,
+      1440
+    ],
+    "owner": "20",
+    "route": "/admin/login",
+    "state": "Owner credentials and authenticator challenge."
+  },
+  {
+    "id": "32",
+    "file": "32-admin-dashboard.png",
+    "reference": "html/32-admin-dashboard.html",
+    "viewport": {
+      "width": 1440,
+      "height": 960
+    },
+    "dpr": 1.5,
+    "fullPage": true,
+    "pngPixels": [
+      2160,
+      1565
+    ],
+    "owner": "21",
+    "route": "/admin",
+    "state": "Owner authorized, active users chart and reports."
+  },
+  {
+    "id": "33",
+    "file": "33-admin-user-management.png",
+    "reference": "html/33-admin-user-management.html",
+    "viewport": {
+      "width": 1440,
+      "height": 960
+    },
+    "dpr": 1.5,
+    "fullPage": true,
+    "pngPixels": [
+      2160,
+      1662
+    ],
+    "owner": "20",
+    "route": "/admin/users",
+    "state": "Owner user directory, first page."
+  },
+  {
+    "id": "34",
+    "file": "34-admin-report-management.png",
+    "reference": "html/34-admin-report-management.html",
+    "viewport": {
+      "width": 1440,
+      "height": 960
+    },
+    "dpr": 1.5,
+    "fullPage": true,
+    "pngPixels": [
+      2160,
+      1440
+    ],
+    "owner": "20",
+    "route": "/admin/reports",
+    "state": "Owner report queue with status tabs."
+  },
+  {
+    "id": "35",
+    "file": "35-admin-analytics.png",
+    "reference": "html/35-admin-analytics.html",
+    "viewport": {
+      "width": 1440,
+      "height": 960
+    },
+    "dpr": 1.5,
+    "fullPage": true,
+    "pngPixels": [
+      2160,
+      1440
+    ],
+    "owner": "21",
+    "route": "/admin/analytics",
+    "state": "30-day owner analytics, rollups and breakdowns."
+  },
+  {
+    "id": "36",
+    "file": "36-admin-feedback-management.png",
+    "reference": "html/36-admin-feedback-management.html",
+    "viewport": {
+      "width": 1440,
+      "height": 960
+    },
+    "dpr": 1.5,
+    "fullPage": true,
+    "pngPixels": [
+      2160,
+      1440
+    ],
+    "owner": "20",
+    "route": "/admin/feedback",
+    "state": "Owner inbox with reviews and rating filter."
+  },
+  {
+    "id": "37",
+    "file": "37-admin-penalty-management.png",
+    "reference": "html/37-admin-penalty-management.html",
+    "viewport": {
+      "width": 1440,
+      "height": 960
+    },
+    "dpr": 1.5,
+    "fullPage": true,
+    "pngPixels": [
+      2160,
+      1548
+    ],
+    "owner": "20",
+    "route": "/admin/penalties",
+    "state": "Active sanctions and appeals."
+  },
+  {
+    "id": "38",
+    "file": "38-custom-404.png",
+    "reference": "html/38-custom-404.html",
+    "viewport": {
+      "width": 1440,
+      "height": 960
+    },
+    "dpr": 1.5,
+    "fullPage": true,
+    "pngPixels": [
+      2160,
+      1449
+    ],
+    "owner": "04",
+    "route": "/missing",
+    "state": "Custom 404 via unknown route."
+  },
+  {
+    "id": "39",
+    "file": "39-error-and-offline-states.png",
+    "reference": "html/39-error-and-offline-states.html",
+    "viewport": {
+      "width": 1440,
+      "height": 960
+    },
+    "dpr": 1.5,
+    "fullPage": true,
+    "pngPixels": [
+      2160,
+      1449
+    ],
+    "owner": "04",
+    "route": "offline boundary",
+    "state": "Network offline, try again."
+  },
+  {
+    "id": "40",
+    "file": "40-signup-personal-details.png",
+    "reference": "html/40-signup-personal-details.html",
+    "viewport": {
+      "width": 1440,
+      "height": 960
+    },
+    "dpr": 1.5,
+    "fullPage": true,
+    "pngPixels": [
+      2160,
+      1440
+    ],
+    "owner": "06",
+    "route": "/signup",
+    "state": "Step 2, gender and date-only DOB with calculated age."
+  },
+  {
+    "id": "41",
+    "file": "41-signup-university.png",
+    "reference": "html/41-signup-university.html",
+    "viewport": {
+      "width": 1440,
+      "height": 960
+    },
+    "dpr": 1.5,
+    "fullPage": true,
+    "pngPixels": [
+      2160,
+      1440
+    ],
+    "owner": "06",
+    "route": "/signup",
+    "state": "Step 3, North South University and CSE."
+  },
+  {
+    "id": "42",
+    "file": "42-signup-interests.png",
+    "reference": "html/42-signup-interests.html",
+    "viewport": {
+      "width": 1440,
+      "height": 960
+    },
+    "dpr": 1.5,
+    "fullPage": true,
+    "pngPixels": [
+      2160,
+      1440
+    ],
+    "owner": "06",
+    "route": "/signup",
+    "state": "Step 4, optional interests and hobby hashtags."
+  },
+  {
+    "id": "43",
+    "file": "43-signup-recovery.png",
+    "reference": "html/43-signup-recovery.html",
+    "viewport": {
+      "width": 1440,
+      "height": 960
+    },
+    "dpr": 1.5,
+    "fullPage": true,
+    "pngPixels": [
+      2160,
+      1440
+    ],
+    "owner": "06",
+    "route": "/signup",
+    "state": "Step 5, security question and terms consent."
+  },
+  {
+    "id": "44",
+    "file": "44-signup-complete.png",
+    "reference": "html/44-signup-complete.html",
+    "viewport": {
+      "width": 1440,
+      "height": 960
+    },
+    "dpr": 1.5,
+    "fullPage": true,
+    "pngPixels": [
+      2160,
+      1440
+    ],
+    "owner": "06",
+    "route": "/signup",
+    "state": "Step 6, full handle, copy and recovery codes."
+  },
+  {
+    "id": "45",
+    "file": "45-sakura-profile.png",
+    "reference": "html/45-sakura-profile.html",
+    "viewport": {
+      "width": 1440,
+      "height": 960
+    },
+    "dpr": 1.5,
+    "fullPage": true,
+    "pngPixels": [
+      2160,
+      1440
+    ],
+    "owner": "09",
+    "route": "/profile/:id",
+    "state": "Viewing Nadia, Sakura Pink cassette profile, desktop."
+  },
+  {
+    "id": "46",
+    "file": "46-monochrome-profile.png",
+    "reference": "html/46-monochrome-profile.html",
+    "viewport": {
+      "width": 1440,
+      "height": 960
+    },
+    "dpr": 1.5,
+    "fullPage": true,
+    "pngPixels": [
+      2160,
+      1440
+    ],
+    "owner": "09",
+    "route": "/profile/:id",
+    "state": "Muddy self-view, Monochrome, Edit profile."
+  },
+  {
+    "id": "47",
+    "file": "47-pure-light-profile.png",
+    "reference": "html/47-pure-light-profile.html",
+    "viewport": {
+      "width": 1440,
+      "height": 960
+    },
+    "dpr": 1.5,
+    "fullPage": true,
+    "pngPixels": [
+      2160,
+      1440
+    ],
+    "owner": "09",
+    "route": "/profile/:id",
+    "state": "Muddy self-view, Pure Light, Edit profile."
+  },
+  {
+    "id": "48",
+    "file": "48-final-warning.png",
+    "reference": "html/48-final-warning.html",
+    "viewport": {
+      "width": 1440,
+      "height": 960
+    },
+    "dpr": 1.5,
+    "fullPage": true,
+    "pngPixels": [
+      2160,
+      1440
+    ],
+    "owner": "13",
+    "route": "/room/:id",
+    "state": "Final warning after fourth violation, zero lives."
+  },
+  {
+    "id": "49",
+    "file": "49-guest-signup-prompt.png",
+    "reference": "html/49-guest-signup-prompt.html",
+    "viewport": {
+      "width": 1440,
+      "height": 960
+    },
+    "dpr": 1.5,
+    "fullPage": true,
+    "pngPixels": [
+      2160,
+      1440
+    ],
+    "owner": "07",
+    "route": "/room/:id",
+    "state": "Guest tries adding a friend, signup dialog."
+  },
+  {
+    "id": "50",
+    "file": "50-connection-error.png",
+    "reference": "html/50-connection-error.html",
+    "viewport": {
+      "width": 1440,
+      "height": 960
+    },
+    "dpr": 1.5,
+    "fullPage": true,
+    "pngPixels": [
+      2160,
+      1449
+    ],
+    "owner": "11",
+    "route": "connection boundary",
+    "state": "Server unavailable with reconnect action."
+  },
+  {
+    "id": "51",
+    "file": "51-game-invitation.png",
+    "reference": "html/51-game-invitation.html",
+    "viewport": {
+      "width": 1440,
+      "height": 960
+    },
+    "dpr": 1.5,
+    "fullPage": true,
+    "pngPixels": [
+      2160,
+      1440
+    ],
+    "owner": "17",
+    "route": "/room/:id",
+    "state": "Chess invitation from Nadia with accept and decline."
+  },
+  {
+    "id": "52",
+    "file": "52-sakura-mobile.png",
+    "reference": "html/52-sakura-mobile.html",
+    "viewport": {
+      "width": 430,
+      "height": 900
+    },
+    "dpr": 3,
+    "fullPage": true,
+    "pngPixels": [
+      1290,
+      2700
+    ],
+    "owner": "09",
+    "route": "/profile/:id",
+    "state": "Nadia’s Sakura profile on phone, mutual friends."
+  },
+  {
+    "id": "53",
+    "file": "53-samurai-mobile.png",
+    "reference": "html/53-samurai-mobile.html",
+    "viewport": {
+      "width": 430,
+      "height": 900
+    },
+    "dpr": 3,
+    "fullPage": true,
+    "pngPixels": [
+      1290,
+      2700
+    ],
+    "owner": "09",
+    "route": "/profile/:id",
+    "state": "Muddy’s anime and katana profile on phone."
+  },
+  {
+    "id": "54",
+    "file": "54-avatar-gallery.png",
+    "reference": "html/54-avatar-gallery.html",
+    "viewport": {
+      "width": 1440,
+      "height": 960
+    },
+    "dpr": 1.5,
+    "fullPage": true,
+    "pngPixels": [
+      2160,
+      1440
+    ],
+    "owner": "08",
+    "route": "/settings/profile",
+    "state": "Avatar picker showing the approved 16 entries."
+  }
+]

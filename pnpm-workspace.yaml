@@ -1,0 +1,30 @@
+packages:
+  - 'apps/*'
+  - 'packages/*'
+
+# pnpm 12: install scripts are denied unless explicitly allowed here.
+# Each entry below was reviewed for this project (Prisma engines, esbuild,
+# Next.js native tooling, image/font resolvers). Everything else stays denied.
+allowBuilds:
+  '@embedded-postgres/windows-x64': true
+  '@prisma/engines': true
+  '@tailwindcss/oxide': true
+  esbuild: true
+  prisma: true
+  sharp: true
+  unrs-resolver: true
+
+# Phase 23 dependency review: prisma@7.10.1 (the latest 7.x CLI, dev tooling only)
+# pins effect@3.20.0 and mysql2@3.24.4, which `pnpm audit` flags as high
+# (GHSA-7589-6fvf-x4pw ReDoS in effect; GHSA-f763-mv98-7rv9 mysql2 SQL injection
+# under NO_BACKSLASH_ESCAPES). Production dependencies audit clean; these pins move
+# the two transitive CLI packages to their patched releases in the same major.
+overrides:
+  effect: 3.22.6
+  mysql2: 3.27.0
+
+# Versions published inside the release-age window when this lockfile was created.
+minimumReleaseAgeExclude:
+  - '@playwright/test@1.66.1'
+  - playwright-core@1.66.1
+  - playwright@1.66.1

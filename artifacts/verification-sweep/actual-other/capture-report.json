@@ -1,0 +1,104 @@
+{
+  "harness": "tests/visual/capture.mjs",
+  "startedAt": "2026-12-22T04:51:45.197Z",
+  "finishedAt": "2026-12-22T04:51:58.092Z",
+  "baseUrl": "http://127.0.0.1:3100",
+  "browserChannel": "msedge",
+  "outDir": "artifacts/verification-sweep/actual-other",
+  "registeredScenarios": 5,
+  "captured": 5,
+  "failed": 0,
+  "notice": "Screens marked registered=false or scenarioStatus!==\"ready\" are exploratory captures of the current app, not verified product states.",
+  "results": [
+    {
+      "id": "02",
+      "file": "02-sign-up.png",
+      "status": "captured",
+      "registered": true,
+      "scenarioStatus": "ready",
+      "ownerPhase": "06",
+      "url": "http://127.0.0.1:3100/signup",
+      "viewport": {
+        "width": 1440,
+        "height": 960
+      },
+      "dpr": 1.5,
+      "capturedAt": "2026-12-22T04:51:47.900Z",
+      "note": "Signup step 1 of 6 (app/signup/page.tsx, components/signup/SignupFlow.tsx) opened from the shared isolated visual-QA fixture (window.__GC_QA__.signup).",
+      "httpStatus": 200,
+      "bytes": 48809
+    },
+    {
+      "id": "40",
+      "file": "40-signup-personal-details.png",
+      "status": "captured",
+      "registered": true,
+      "scenarioStatus": "ready",
+      "ownerPhase": "06",
+      "url": "http://127.0.0.1:3100/signup",
+      "viewport": {
+        "width": 1440,
+        "height": 960
+      },
+      "dpr": 1.5,
+      "capturedAt": "2026-12-22T04:51:50.413Z",
+      "note": "Signup step 2 of 6 (app/signup/page.tsx, components/signup/SignupFlow.tsx) opened from the shared isolated visual-QA fixture (window.__GC_QA__.signup).",
+      "httpStatus": 200,
+      "bytes": 47061
+    },
+    {
+      "id": "42",
+      "file": "42-signup-interests.png",
+      "status": "captured",
+      "registered": true,
+      "scenarioStatus": "ready",
+      "ownerPhase": "06",
+      "url": "http://127.0.0.1:3100/signup",
+      "viewport": {
+        "width": 1440,
+        "height": 960
+      },
+      "dpr": 1.5,
+      "capturedAt": "2026-12-22T04:51:52.938Z",
+      "note": "Signup step 4 of 6 (app/signup/page.tsx, components/signup/SignupFlow.tsx) opened from the shared isolated visual-QA fixture (window.__GC_QA__.signup).",
+      "httpStatus": 200,
+      "bytes": 61975
+    },
+    {
+      "id": "43",
+      "file": "43-signup-recovery.png",
+      "status": "captured",
+      "registered": true,
+      "scenarioStatus": "ready",
+      "ownerPhase": "06",
+      "url": "http://127.0.0.1:3100/signup",
+      "viewport": {
+        "width": 1440,
+        "height": 960
+      },
+      "dpr": 1.5,
+      "capturedAt": "2026-12-22T04:51:55.429Z",
+      "note": "Signup step 5 of 6 (app/signup/page.tsx, components/signup/SignupFlow.tsx) opened from the shared isolated visual-QA fixture (window.__GC_QA__.signup).",
+      "httpStatus": 200,
+      "bytes": 47469
+    },
+    {
+      "id": "44",
+      "file": "44-signup-complete.png",
+      "status": "captured",
+      "registered": true,
+      "scenarioStatus": "ready",
+      "ownerPhase": "06",
+      "url": "http://127.0.0.1:3100/signup",
+      "viewport": {
+        "width": 1440,
+        "height": 960
+      },
+      "dpr": 1.5,
+      "capturedAt": "2026-12-22T04:51:57.960Z",
+      "note": "Signup step 6 of 6 (app/signup/page.tsx, components/signup/SignupFlow.tsx) opened from the shared isolated visual-QA fixture (window.__GC_QA__.signup).",
+      "httpStatus": 200,
+      "bytes": 51837
+    }
+  ]
+}

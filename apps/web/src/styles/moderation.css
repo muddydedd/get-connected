@@ -1,0 +1,301 @@
+/*
+ * Moderation and penalties (Phase 13, UI13; references 25 and 48).
+ *
+ * 25: the 508px "room rules" frame centred in a 785px stage - heading, copy,
+ *     the 190px conic countdown ring, "Minutes remaining", the main review
+ *     action and the small appeal action.
+ * 48: the same 508px frame layered over the blurred room - "Final warning",
+ *     copy, four 29px broken-heart glyphs at zero lives, the remaining count,
+ *     "I understand" and "Read the guidelines". Strikes 1-3 reuse the same
+ *     geometry with whole hearts for the lifelines that are still available.
+ */
+
+.room-fixture {
+  position: relative;
+  min-height: 960px;
+}
+
+/* -------------------------------------------------------------- 25 penalty */
+
+.shell-wrap.shell-wrap--penalty {
+  padding: 0;
+}
+
+.penalty-stage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 785px;
+}
+
+.penalty-frame,
+.mod-frame {
+  width: 508px;
+  max-width: 100%;
+}
+
+.mod-body {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 32px 34px;
+  background: var(--bg);
+}
+
+.mod-body__head {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+}
+
+.penalty-ring {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 190px;
+  height: 190px;
+  margin: 0 auto;
+  border-radius: 50%;
+  background:
+    radial-gradient(closest-side, var(--box) 93%, transparent 94%),
+    conic-gradient(var(--hot) var(--pen-pct, 97%), var(--soft) 0);
+}
+
+.penalty-ring h1 {
+  margin: 0;
+}
+
+/* ----------------------------------------------------------- bars and links */
+
+.mod-bar__title {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.mod-bar__chrome {
+  display: inline-flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.mod-bar__close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  line-height: 0;
+  cursor: pointer;
+}
+
+.mod-bar__close:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 3px;
+}
+
+.mod-link-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.mod-link {
+  display: inline;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--m);
+  font-family: var(--font-mono);
+  /* Both "Request a review" (25) and "Read the guidelines" (48) sit on the
+     reference small scale: 13px / 19.76px, so the frame height matches. */
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.52;
+  letter-spacing: -0.2px;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.mod-link:hover,
+.mod-link:focus-visible {
+  color: var(--txt);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ------------------------------------------------------- warning overlay 48 */
+
+.mod-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 960px;
+  padding: 16px;
+}
+
+/* Live warning: layers over the real room, dimming and softening the page
+   behind without removing it from the accessibility tree or the DOM. */
+.mod-overlay--live {
+  position: fixed;
+  z-index: 120;
+  min-height: 0;
+  background: color-mix(in srgb, var(--bg) 55%, transparent);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+.mod-lives {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.mod-lives__glyph {
+  flex: none;
+}
+
+.mod-lives-text {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  text-align: center;
+}
+
+/* ---------------------------------------------------------------- appeal */
+
+.penalty-status {
+  text-align: center;
+  color: var(--accent);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.penalty-appeal-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.penalty-appeal-form label {
+  font-size: 14px;
+}
+
+.input.penalty-appeal-input {
+  width: 100%;
+  height: auto;
+  min-height: 96px;
+  padding: 12px 16px;
+  color: var(--txt);
+  font: inherit;
+  line-height: 1.5;
+  resize: vertical;
+}
+
+.penalty-appeal-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.penalty-appeal-error {
+  color: var(--accent);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.penalty-appeal-note {
+  text-align: center;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+/* ---------------------------------------------------------- room rules lives */
+
+.room-rules-wrap {
+  padding-top: 0;
+}
+
+.room-rules {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.room-rules__list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.room-rules-lifelines {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  padding: 14px 18px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--box);
+}
+
+.room-rules-lifelines__hearts {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.room-rules-lifelines__text {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  letter-spacing: -0.2px;
+  color: var(--txt);
+}
+
+.room-rules-lifelines__note {
+  flex-basis: 100%;
+  font-size: 13px;
+}
+
+/* ------------------------------------------------------------- responsive */
+
+@media (max-width: 640px) {
+  .penalty-stage {
+    min-height: 70vh;
+    padding: 24px 0;
+  }
+
+  .mod-body {
+    padding: 26px 22px;
+  }
+
+  .mod-overlay {
+    min-height: 100vh;
+  }
+
+  .mod-frame {
+    max-height: calc(100vh - 32px);
+    overflow-y: auto;
+  }
+}

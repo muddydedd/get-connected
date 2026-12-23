@@ -1,0 +1,310 @@
+{
+  "tool": "tools/measure-db-plans.mjs",
+  "measuredAt": "2026-12-21T21:51:39.340Z",
+  "database": "local PostgreSQL (development database)",
+  "counts": {
+    "users": 466,
+    "sessions": 478,
+    "conversations": 56,
+    "messages": 82,
+    "notifications": 240,
+    "reports": 33,
+    "evidence": 33,
+    "moderation_events": 0,
+    "penalties": 0,
+    "room_invites": 56,
+    "admin_audit_logs": 158
+  },
+  "plans": [
+    {
+      "name": "sign-in: account lookup by nickname + tag",
+      "note": "Lookup columns for the account handle (nickname#TAG).",
+      "kind": "read",
+      "executionMs": 0.335,
+      "planningMs": 0.096,
+      "scanNodes": [
+        "Index Scan using users_nickname_lookup_idx on users  (cost=0.27..8.29 rows=1 width=20) (actual time=0.320..0.320 rows=1.00 loops=1)",
+        "Planning Time: 0.096 ms",
+        "Execution Time: 0.335 ms"
+      ],
+      "plan": [
+        "Index Scan using users_nickname_lookup_idx on users  (cost=0.27..8.29 rows=1 width=20) (actual time=0.320..0.320 rows=1.00 loops=1)",
+        "  Index Cond: ((nickname_lookup)::text = 'nadia3541'::text)",
+        "  Filter: ((tag)::text = 'DC9B'::text)",
+        "  Index Searches: 1",
+        "  Buffers: shared hit=3",
+        "Planning Time: 0.096 ms",
+        "Execution Time: 0.335 ms"
+      ]
+    },
+    {
+      "name": "profile route: account by public ref",
+      "note": "Unique index on users.public_ref.",
+      "kind": "read",
+      "executionMs": 0.213,
+      "planningMs": 0.048,
+      "scanNodes": [
+        "Index Scan using users_public_ref_key on users  (cost=0.27..8.29 rows=1 width=16) (actual time=0.207..0.207 rows=1.00 loops=1)",
+        "Planning Time: 0.048 ms",
+        "Execution Time: 0.213 ms"
+      ],
+      "plan": [
+        "Index Scan using users_public_ref_key on users  (cost=0.27..8.29 rows=1 width=16) (actual time=0.207..0.207 rows=1.00 loops=1)",
+        "  Index Cond: (public_ref = 'fdfbd2b6-1034-49fd-aebd-0a8bb81c4d5d'::uuid)",
+        "  Index Searches: 1",
+        "  Buffers: shared hit=3",
+        "Planning Time: 0.048 ms",
+        "Execution Time: 0.213 ms"
+      ]
+    },
+    {
+      "name": "dashboard: recent conversations for a member",
+      "note": "",
+      "kind": "read",
+      "executionMs": 0.199,
+      "planningMs": 0.151,
+      "scanNodes": [
+        "->  Seq Scan on conversations c  (cost=0.00..11.70 rows=170 width=16) (actual time=0.006..0.006 rows=1.00 loops=1)",
+        "->  Bitmap Heap Scan on conversation_participants p  (cost=4.20..13.67 rows=6 width=16) (actual time=0.160..0.160 rows=0.00 loops=1)",
+        "->  Bitmap Index Scan on conversation_participants_user_id_idx  (cost=0.00..4.20 rows=6 width=0) (actual time=0.144..0.144 rows=0.00 loops=1)",
+        "Planning Time: 0.151 ms",
+        "Execution Time: 0.199 ms"
+      ],
+      "plan": [
+        "Limit  (cost=13.74..25.90 rows=6 width=16) (actual time=0.171..0.173 rows=0.00 loops=1)",
+        "  Buffers: shared hit=3",
+        "  ->  Hash Join  (cost=13.74..25.90 rows=6 width=16) (actual time=0.171..0.172 rows=0.00 loops=1)",
+        "        Hash Cond: (c.id = p.conversation_id)",
+        "        Buffers: shared hit=3",
+        "        ->  Seq Scan on conversations c  (cost=0.00..11.70 rows=170 width=16) (actual time=0.006..0.006 rows=1.00 loops=1)",
+        "              Buffers: shared hit=2",
+        "        ->  Hash  (cost=13.67..13.67 rows=6 width=16) (actual time=0.160..0.160 rows=0.00 loops=1)",
+        "              Buckets: 1024  Batches: 1  Memory Usage: 8kB",
+        "              Buffers: shared hit=1",
+        "              ->  Bitmap Heap Scan on conversation_participants p  (cost=4.20..13.67 rows=6 width=16) (actual time=0.160..0.160 rows=0.00 loops=1)",
+        "                    Recheck Cond: (user_id = 'b504c626-87a1-44f3-b431-a6b5f6ccba83'::uuid)",
+        "                    Buffers: shared hit=1",
+        "                    ->  Bitmap Index Scan on conversation_participants_user_id_idx  (cost=0.00..4.20 rows=6 width=0) (actual time=0.144..0.144 rows=0.00 loops=1)",
+        "                          Index Cond: (user_id = 'b504c626-87a1-44f3-b431-a6b5f6ccba83'::uuid)",
+        "                          Index Searches: 1",
+        "                          Buffers: shared hit=1",
+        "Planning:",
+        "  Buffers: shared hit=20",
+        "Planning Time: 0.151 ms",
+        "Execution Time: 0.199 ms"
+      ]
+    },
+    {
+      "name": "messages: a page of a conversation ordered by time",
+      "note": "Uses messages(conversation_id, created_at, id).",
+      "kind": "read",
+      "executionMs": 0.491,
+      "planningMs": 0.079,
+      "scanNodes": [
+        "->  Index Only Scan using messages_conversation_id_created_at_id_idx on messages  (cost=0.14..8.16 rows=1 width=24) (actual time=0.478..0.480 rows=2.00 loops=1)",
+        "Planning Time: 0.079 ms",
+        "Execution Time: 0.491 ms"
+      ],
+      "plan": [
+        "Limit  (cost=0.14..8.16 rows=1 width=24) (actual time=0.479..0.480 rows=2.00 loops=1)",
+        "  Buffers: shared hit=2",
+        "  ->  Index Only Scan using messages_conversation_id_created_at_id_idx on messages  (cost=0.14..8.16 rows=1 width=24) (actual time=0.478..0.480 rows=2.00 loops=1)",
+        "        Index Cond: (conversation_id = 'ffebbefe-9f44-4a3c-b617-595bef7a1108'::uuid)",
+        "        Heap Fetches: 0",
+        "        Index Searches: 1",
+        "        Buffers: shared hit=2",
+        "Planning:",
+        "  Buffers: shared hit=4",
+        "Planning Time: 0.079 ms",
+        "Execution Time: 0.491 ms"
+      ]
+    },
+    {
+      "name": "notifications: inbox for a member",
+      "note": "",
+      "kind": "read",
+      "executionMs": 0.025,
+      "planningMs": 0.073,
+      "scanNodes": [
+        "Sort Method: quicksort  Memory: 25kB",
+        "->  Bitmap Heap Scan on notifications  (cost=4.29..10.97 rows=2 width=24) (actual time=0.014..0.014 rows=0.00 loops=1)",
+        "->  Bitmap Index Scan on notifications_user_id_dismissed_at_idx  (cost=0.00..4.29 rows=2 width=0) (actual time=0.010..0.010 rows=0.00 loops=1)",
+        "Planning Time: 0.073 ms",
+        "Execution Time: 0.025 ms"
+      ],
+      "plan": [
+        "Limit  (cost=10.98..10.99 rows=2 width=24) (actual time=0.017..0.018 rows=0.00 loops=1)",
+        "  Buffers: shared hit=2",
+        "  ->  Sort  (cost=10.98..10.99 rows=2 width=24) (actual time=0.017..0.017 rows=0.00 loops=1)",
+        "        Sort Key: created_at DESC",
+        "        Sort Method: quicksort  Memory: 25kB",
+        "        Buffers: shared hit=2",
+        "        ->  Bitmap Heap Scan on notifications  (cost=4.29..10.97 rows=2 width=24) (actual time=0.014..0.014 rows=0.00 loops=1)",
+        "              Recheck Cond: (user_id = 'b504c626-87a1-44f3-b431-a6b5f6ccba83'::uuid)",
+        "              Buffers: shared hit=2",
+        "              ->  Bitmap Index Scan on notifications_user_id_dismissed_at_idx  (cost=0.00..4.29 rows=2 width=0) (actual time=0.010..0.010 rows=0.00 loops=1)",
+        "                    Index Cond: (user_id = 'b504c626-87a1-44f3-b431-a6b5f6ccba83'::uuid)",
+        "                    Index Searches: 1",
+        "                    Buffers: shared hit=2",
+        "Planning:",
+        "  Buffers: shared hit=7",
+        "Planning Time: 0.073 ms",
+        "Execution Time: 0.025 ms"
+      ]
+    },
+    {
+      "name": "owner console: pending report queue",
+      "note": "Uses reports(status, created_at).",
+      "kind": "read",
+      "executionMs": 0.031,
+      "planningMs": 0.072,
+      "scanNodes": [
+        "->  Index Scan using reports_status_created_at_idx on reports  (cost=0.14..8.15 rows=1 width=24) (actual time=0.010..0.021 rows=33.00 loops=1)",
+        "Planning Time: 0.072 ms",
+        "Execution Time: 0.031 ms"
+      ],
+      "plan": [
+        "Limit  (cost=0.14..8.15 rows=1 width=24) (actual time=0.010..0.024 rows=33.00 loops=1)",
+        "  Buffers: shared hit=3",
+        "  ->  Index Scan using reports_status_created_at_idx on reports  (cost=0.14..8.15 rows=1 width=24) (actual time=0.010..0.021 rows=33.00 loops=1)",
+        "        Index Cond: (status = 'PENDING'::\"ReportStatus\")",
+        "        Index Searches: 1",
+        "        Buffers: shared hit=3",
+        "Planning Time: 0.072 ms",
+        "Execution Time: 0.031 ms"
+      ]
+    },
+    {
+      "name": "retention: prune read / old notifications",
+      "note": "Mirrors runRetentionCleanup notification prune (read 90 d, any 180 d).",
+      "kind": "write (rolled back)",
+      "executionMs": 0.207,
+      "planningMs": 0.097,
+      "scanNodes": [
+        "->  Seq Scan on notifications  (cost=0.00..49.00 rows=200 width=6) (actual time=0.089..0.089 rows=0.00 loops=1)",
+        "Planning Time: 0.097 ms",
+        "Execution Time: 0.207 ms"
+      ],
+      "plan": [
+        "Delete on notifications  (cost=0.00..49.00 rows=0 width=0) (actual time=0.093..0.094 rows=0.00 loops=1)",
+        "  Buffers: shared hit=40",
+        "  ->  Seq Scan on notifications  (cost=0.00..49.00 rows=200 width=6) (actual time=0.089..0.089 rows=0.00 loops=1)",
+        "        Filter: (((read_at IS NOT NULL) AND (read_at < (now() - '90 days'::interval))) OR (created_at < (now() - '180 days'::interval)))",
+        "        Rows Removed by Filter: 240",
+        "        Buffers: shared hit=40",
+        "Planning:",
+        "  Buffers: shared hit=2",
+        "Planning Time: 0.097 ms",
+        "Execution Time: 0.207 ms"
+      ]
+    },
+    {
+      "name": "retention: prune ended sessions",
+      "note": "Mirrors endedSessions 30 d.",
+      "kind": "write (rolled back)",
+      "executionMs": 0.152,
+      "planningMs": 0.051,
+      "scanNodes": [
+        "->  Seq Scan on sessions  (cost=0.00..35.25 rows=116 width=6) (actual time=0.133..0.133 rows=0.00 loops=1)",
+        "Planning Time: 0.051 ms",
+        "Execution Time: 0.152 ms"
+      ],
+      "plan": [
+        "Delete on sessions  (cost=0.00..35.25 rows=0 width=0) (actual time=0.133..0.133 rows=0.00 loops=1)",
+        "  Buffers: shared hit=30",
+        "  ->  Seq Scan on sessions  (cost=0.00..35.25 rows=116 width=6) (actual time=0.133..0.133 rows=0.00 loops=1)",
+        "        Filter: ((expires_at < (now() - '30 days'::interval)) OR ((revoked_at IS NOT NULL) AND (revoked_at < (now() - '30 days'::interval))))",
+        "        Rows Removed by Filter: 478",
+        "        Buffers: shared hit=30",
+        "Planning Time: 0.051 ms",
+        "Execution Time: 0.152 ms"
+      ]
+    },
+    {
+      "name": "retention: prune evidence of closed reports",
+      "note": "Mirrors closedReportEvidence 180 d.",
+      "kind": "write (rolled back)",
+      "executionMs": 0.034,
+      "planningMs": 0.229,
+      "scanNodes": [
+        "->  Bitmap Heap Scan on reports  (cost=4.15..9.51 rows=1 width=22) (actual time=0.009..0.009 rows=0.00 loops=1)",
+        "->  Bitmap Index Scan on reports_status_created_at_idx  (cost=0.00..4.15 rows=2 width=0) (actual time=0.004..0.004 rows=1.00 loops=1)",
+        "->  Index Scan using evidence_report_id_idx on evidence  (cost=0.14..8.16 rows=1 width=22) (never executed)",
+        "Planning Time: 0.229 ms",
+        "Execution Time: 0.034 ms"
+      ],
+      "plan": [
+        "Delete on evidence  (cost=4.30..17.68 rows=0 width=0) (actual time=0.009..0.009 rows=0.00 loops=1)",
+        "  Buffers: shared hit=2",
+        "  ->  Nested Loop  (cost=4.30..17.68 rows=3 width=12) (actual time=0.009..0.009 rows=0.00 loops=1)",
+        "        Buffers: shared hit=2",
+        "        ->  Bitmap Heap Scan on reports  (cost=4.15..9.51 rows=1 width=22) (actual time=0.009..0.009 rows=0.00 loops=1)",
+        "              Recheck Cond: (status = ANY ('{RESOLVED,DISMISSED}'::\"ReportStatus\"[]))",
+        "              Filter: ((resolved_at IS NOT NULL) AND (resolved_at < (now() - '180 days'::interval)))",
+        "              Heap Blocks: exact=1",
+        "              Buffers: shared hit=2",
+        "              ->  Bitmap Index Scan on reports_status_created_at_idx  (cost=0.00..4.15 rows=2 width=0) (actual time=0.004..0.004 rows=1.00 loops=1)",
+        "                    Index Cond: (status = ANY ('{RESOLVED,DISMISSED}'::\"ReportStatus\"[]))",
+        "                    Index Searches: 1",
+        "                    Buffers: shared hit=1",
+        "        ->  Index Scan using evidence_report_id_idx on evidence  (cost=0.14..8.16 rows=1 width=22) (never executed)",
+        "              Index Cond: (report_id = reports.id)",
+        "              Index Searches: 0",
+        "Planning:",
+        "  Buffers: shared hit=50",
+        "Planning Time: 0.229 ms",
+        "Execution Time: 0.034 ms"
+      ]
+    },
+    {
+      "name": "retention: prune closed reports",
+      "note": "Mirrors closedReports 730 d.",
+      "kind": "write (rolled back)",
+      "executionMs": 0.03,
+      "planningMs": 0.072,
+      "scanNodes": [
+        "->  Bitmap Heap Scan on reports  (cost=4.15..9.51 rows=1 width=6) (actual time=0.008..0.008 rows=0.00 loops=1)",
+        "->  Bitmap Index Scan on reports_status_created_at_idx  (cost=0.00..4.15 rows=2 width=0) (actual time=0.003..0.003 rows=1.00 loops=1)",
+        "Planning Time: 0.072 ms",
+        "Execution Time: 0.030 ms"
+      ],
+      "plan": [
+        "Delete on reports  (cost=4.15..9.51 rows=0 width=0) (actual time=0.008..0.008 rows=0.00 loops=1)",
+        "  Buffers: shared hit=2",
+        "  ->  Bitmap Heap Scan on reports  (cost=4.15..9.51 rows=1 width=6) (actual time=0.008..0.008 rows=0.00 loops=1)",
+        "        Recheck Cond: (status = ANY ('{RESOLVED,DISMISSED}'::\"ReportStatus\"[]))",
+        "        Filter: ((resolved_at IS NOT NULL) AND (resolved_at < (now() - '720 days'::interval)))",
+        "        Heap Blocks: exact=1",
+        "        Buffers: shared hit=2",
+        "        ->  Bitmap Index Scan on reports_status_created_at_idx  (cost=0.00..4.15 rows=2 width=0) (actual time=0.003..0.003 rows=1.00 loops=1)",
+        "              Index Cond: (status = ANY ('{RESOLVED,DISMISSED}'::\"ReportStatus\"[]))",
+        "              Index Searches: 1",
+        "              Buffers: shared hit=1",
+        "Planning Time: 0.072 ms",
+        "Execution Time: 0.030 ms"
+      ]
+    },
+    {
+      "name": "retention: expire pending room invites",
+      "note": "Uses room_invites(status, expires_at).",
+      "kind": "write (rolled back)",
+      "executionMs": 0.022,
+      "planningMs": 0.055,
+      "scanNodes": [
+        "->  Index Scan using room_invites_status_expires_at_idx on room_invites  (cost=0.15..8.17 rows=1 width=10) (actual time=0.006..0.006 rows=0.00 loops=1)",
+        "Planning Time: 0.055 ms",
+        "Execution Time: 0.022 ms"
+      ],
+      "plan": [
+        "Update on room_invites  (cost=0.15..8.17 rows=0 width=0) (actual time=0.008..0.008 rows=0.00 loops=1)",
+        "  Buffers: shared hit=1",
+        "  ->  Index Scan using room_invites_status_expires_at_idx on room_invites  (cost=0.15..8.17 rows=1 width=10) (actual time=0.006..0.006 rows=0.00 loops=1)",
+        "        Index Cond: ((status = 'PENDING'::\"RoomInviteStatus\") AND (expires_at < now()))",
+        "        Index Searches: 1",
+        "        Buffers: shared hit=1",
+        "Planning Time: 0.055 ms",
+        "Execution Time: 0.022 ms"
+      ]
+    }
+  ]
+}

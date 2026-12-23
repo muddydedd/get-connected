@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "note": "Suggested free-text hobbies (P03.06). Labels include the leading '#' exactly as the reference screens show them (#Gardening, #Coding, ...). Members may type any hobby; these are seeded as suggestions. Normalization strips a leading '#' and lowercases, so #Gardening and #gardening are the same tag.",
+  "hobbies": [
+    { "slug": "gardening", "label": "#Gardening", "isSuggested": true },
+    { "slug": "gaming", "label": "#Gaming", "isSuggested": true },
+    { "slug": "reading", "label": "#Reading", "isSuggested": true },
+    { "slug": "photography", "label": "#Photography", "isSuggested": true },
+    { "slug": "cooking", "label": "#Cooking", "isSuggested": true },
+    { "slug": "drawing", "label": "#Drawing", "isSuggested": true },
+    { "slug": "travelling", "label": "#Travelling", "isSuggested": true },
+    { "slug": "coding", "label": "#Coding", "isSuggested": true },
+    { "slug": "singing", "label": "#Singing", "isSuggested": true },
+    { "slug": "football", "label": "#Football", "isSuggested": true },
+    { "slug": "chess", "label": "#Chess", "isSuggested": true },
+    { "slug": "cycling", "label": "#Cycling", "isSuggested": true },
+    { "slug": "writing", "label": "#Writing", "isSuggested": true },
+    { "slug": "watchinganime", "label": "#WatchingAnime", "isSuggested": true }
+  ]
+}

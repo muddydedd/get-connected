@@ -1,0 +1,219 @@
+{
+  "version": 1,
+  "note": "Interest categories (P03.05). The first twelve labels are the ones shown in the approved references (20-interests-and-hobbies, 42-signup-interests); the rest are the expandable categories.",
+  "interests": [
+    {
+      "slug": "gaming",
+      "label": "Gaming",
+      "category": "Entertainment",
+      "aliases": ["games", "video games"]
+    },
+    {
+      "slug": "music",
+      "label": "Music",
+      "category": "Entertainment",
+      "aliases": ["songs", "melody"]
+    },
+    {
+      "slug": "anime",
+      "label": "Anime",
+      "category": "Entertainment",
+      "aliases": ["anime and manga", "animation"]
+    },
+    {
+      "slug": "photography",
+      "label": "Photography",
+      "category": "Lifestyle",
+      "aliases": ["photos", "camera"]
+    },
+    {
+      "slug": "movies",
+      "label": "Movies",
+      "category": "Entertainment",
+      "aliases": ["films", "cinema"]
+    },
+    {
+      "slug": "technology",
+      "label": "Technology",
+      "category": "Technology",
+      "aliases": ["tech", "gadgets"]
+    },
+    { "slug": "football", "label": "Football", "category": "Sports", "aliases": ["soccer"] },
+    {
+      "slug": "books",
+      "label": "Books",
+      "category": "Arts & Culture",
+      "aliases": ["reading", "literature"]
+    },
+    { "slug": "cricket", "label": "Cricket", "category": "Sports", "aliases": ["cricket"] },
+    {
+      "slug": "art",
+      "label": "Art",
+      "category": "Arts & Culture",
+      "aliases": ["painting", "drawing", "fine arts"]
+    },
+    {
+      "slug": "ai",
+      "label": "AI",
+      "category": "Technology",
+      "aliases": ["artificial intelligence", "machine learning"]
+    },
+    {
+      "slug": "travel",
+      "label": "Travel",
+      "category": "Lifestyle",
+      "aliases": ["travelling", "traveling", "tourism"]
+    },
+
+    {
+      "slug": "academic-discussions",
+      "label": "Academic Discussions",
+      "category": "Academic",
+      "aliases": ["academics", "study", "study group", "debate"]
+    },
+    {
+      "slug": "science",
+      "label": "Science",
+      "category": "Academic",
+      "aliases": ["general science", "research"]
+    },
+    {
+      "slug": "mathematics",
+      "label": "Mathematics",
+      "category": "Academic",
+      "aliases": ["math", "maths"]
+    },
+    {
+      "slug": "literature",
+      "label": "Literature",
+      "category": "Arts & Culture",
+      "aliases": ["poetry", "classics"]
+    },
+    {
+      "slug": "esports",
+      "label": "Esports",
+      "category": "Entertainment",
+      "aliases": ["e-sports", "competitive gaming"]
+    },
+    {
+      "slug": "k-pop",
+      "label": "K-Pop",
+      "category": "Entertainment",
+      "aliases": ["kpop", "k pop"]
+    },
+    {
+      "slug": "manga",
+      "label": "Manga",
+      "category": "Entertainment",
+      "aliases": ["comics", "manhwa"]
+    },
+    {
+      "slug": "entertainment",
+      "label": "Entertainment",
+      "category": "Entertainment",
+      "aliases": ["showbiz", "fun"]
+    },
+    {
+      "slug": "programming",
+      "label": "Programming",
+      "category": "Technology",
+      "aliases": ["coding", "software", "development"]
+    },
+    {
+      "slug": "fashion",
+      "label": "Fashion",
+      "category": "Lifestyle",
+      "aliases": ["style", "clothing"]
+    },
+    {
+      "slug": "sports",
+      "label": "Sports",
+      "category": "Sports",
+      "aliases": ["athletics", "games"]
+    },
+    {
+      "slug": "fitness",
+      "label": "Fitness",
+      "category": "Sports",
+      "aliases": ["gym", "workout", "health"]
+    },
+    {
+      "slug": "food",
+      "label": "Food",
+      "category": "Lifestyle",
+      "aliases": ["cooking", "cuisine", "restaurants"]
+    },
+    {
+      "slug": "design",
+      "label": "Design",
+      "category": "Arts & Culture",
+      "aliases": ["graphic design", "ui design", "ux"]
+    },
+    {
+      "slug": "entrepreneurship",
+      "label": "Entrepreneurship",
+      "category": "Business",
+      "aliases": ["startups", "startup", "business"]
+    },
+    {
+      "slug": "business",
+      "label": "Business",
+      "category": "Business",
+      "aliases": ["commerce", "management"]
+    },
+    {
+      "slug": "finance",
+      "label": "Finance",
+      "category": "Business",
+      "aliases": ["investing", "investment", "stock market"]
+    },
+    {
+      "slug": "history",
+      "label": "History",
+      "category": "Society",
+      "aliases": ["heritage", "civilization"]
+    },
+    {
+      "slug": "philosophy",
+      "label": "Philosophy",
+      "category": "Society",
+      "aliases": ["ethics", "logic"]
+    },
+    {
+      "slug": "psychology",
+      "label": "Psychology",
+      "category": "Society",
+      "aliases": ["mental health", "human behavior"]
+    },
+    {
+      "slug": "space",
+      "label": "Space",
+      "category": "Academic",
+      "aliases": ["astronomy", "astrophysics", "cosmos"]
+    },
+    {
+      "slug": "cars",
+      "label": "Cars",
+      "category": "Lifestyle",
+      "aliases": ["automobiles", "automotive"]
+    },
+    {
+      "slug": "motorcycles",
+      "label": "Motorcycles",
+      "category": "Lifestyle",
+      "aliases": ["bikes", "biking", "motorcycles"]
+    },
+    {
+      "slug": "memes",
+      "label": "Memes",
+      "category": "Entertainment",
+      "aliases": ["memes", "funny"]
+    },
+    {
+      "slug": "content-creation",
+      "label": "Content Creation",
+      "category": "Technology",
+      "aliases": ["content creator", "youtube", "blogging", "vlogging"]
+    }
+  ]
+}

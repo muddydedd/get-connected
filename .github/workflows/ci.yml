@@ -1,0 +1,219 @@
+# GitHub Actions CI for getconnected (Phase 24, P24.02).
+#
+# Every push to main and every pull request runs:
+#   static       frozen install (via pnpm), format, lint, typecheck
+#   test         unit tests for contracts, db, api, web, gateway (the API
+#                readiness tests ping a PostgreSQL service)
+#   integration  PostgreSQL service + Redis service, fresh migrations, idempotent
+#                seed (run twice), 244 integration tests on isolated databases
+#   release      production build, fresh migrate + seed, full-stack smoke on the
+#                built gateway topology, design-kit / catalog / visual-harness
+#                checks and release artifact validation (tools/verify-release.mjs)
+#
+# The Playwright browser suites (E2E on the Edge/Chromium channel and the
+# 54-screen visual capture compared against the references rendered with
+# Microsoft Edge 159 on Windows) are intentionally not part of CI: run them
+# locally before a release tag (see docs/ACCEPTANCE.md and docs/OPERATIONS.md).
+# CI only runs the visual-harness self-test on system Google Chrome, which
+# proves the capture/comparator pipeline works without claiming pixel fidelity.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  # Node and pnpm are pinned: .node-version (26.15.1) and packageManager (pnpm@12.30.1).
+  NEXT_TELEMETRY_DISABLED: '1'
+
+jobs:
+  static:
+    name: Frozen install, format, lint, typecheck
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 12.30.1
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .node-version
+          cache: pnpm
+      - name: Install (frozen lockfile)
+        run: pnpm install --frozen-lockfile
+      - name: Generate Prisma client
+        run: pnpm db:generate
+      - name: Format check
+        run: pnpm format:check
+      - name: Lint
+        run: pnpm lint
+      - name: Typecheck
+        run: pnpm typecheck
+
+  test:
+    name: Unit tests
+    needs: static
+    runs-on: ubuntu-latest
+    services:
+      # apps/api/src/app.test.ts checks /api/health/ready against a real
+      # PostgreSQL connection, so the unit-test job needs a database too.
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_USER: getconnected
+          POSTGRES_PASSWORD: ci_only_password
+          POSTGRES_DB: getconnected
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U getconnected -d getconnected"
+          --health-interval 5s
+          --health-timeout 3s
+          --health-retries 20
+    env:
+      DATABASE_URL: postgresql://getconnected:ci_only_password@127.0.0.1:5432/getconnected
+    steps:
+      - uses: actions/checkout@v5
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 12.30.1
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .node-version
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm db:generate
+      - name: Unit tests (contracts, db, api, web, gateway)
+        run: pnpm test
+
+  integration:
+    name: Migrations, seed, integration tests (PostgreSQL + Redis)
+    needs: static
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_USER: getconnected
+          POSTGRES_PASSWORD: ci_only_password
+          POSTGRES_DB: getconnected
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U getconnected -d getconnected"
+          --health-interval 5s
+          --health-timeout 3s
+          --health-retries 20
+      redis:
+        image: redis:7-alpine
+        ports:
+          - 6379:6379
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 5s
+          --health-timeout 3s
+          --health-retries 20
+    env:
+      NODE_ENV: test
+      DATABASE_URL: postgresql://getconnected:ci_only_password@127.0.0.1:5432/getconnected
+      # CI-only fixture values, never reused outside this job.
+      APP_SECRET: ci-only-app-secret-0123456789abcdefghijklmnopqrstuvwxyz
+    steps:
+      - uses: actions/checkout@v5
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 12.30.1
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .node-version
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm db:generate
+      - name: Apply migrations to a fresh database
+        run: pnpm db:migrate
+      - name: Seed academic catalog (first run)
+        run: pnpm db:seed
+      - name: Seed academic catalog again (must be idempotent)
+        run: pnpm db:seed
+      - name: Verify catalog has no drift after seeding
+        run: pnpm catalog:check
+      - name: Verify university student-email domains have no drift
+        run: pnpm domains:check
+      - name: Integration tests (each file creates and drops its own database)
+        run: pnpm test:integration
+
+  release:
+    name: Build, smoke, artifact validation
+    needs: [test, integration]
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_USER: getconnected
+          POSTGRES_PASSWORD: ci_only_password
+          POSTGRES_DB: getconnected
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U getconnected -d getconnected"
+          --health-interval 5s
+          --health-timeout 3s
+          --health-retries 20
+      redis:
+        image: redis:7-alpine
+        ports:
+          - 6379:6379
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 5s
+          --health-timeout 3s
+          --health-retries 20
+    env:
+      DATABASE_URL: postgresql://getconnected:ci_only_password@127.0.0.1:5432/getconnected
+      # CI-only fixture value; NODE_ENV stays non-production here because the
+      # smoke topology is plain http on loopback. Production mode (https,
+      # real Redis URL, non-example secrets) is exercised by the Render deploy.
+      APP_SECRET: ci-only-app-secret-0123456789abcdefghijklmnopqrstuvwxyz
+      # The visual-harness self-test launches a browser through Playwright.
+      # The references were rendered with Edge 159; runners ship system Google
+      # Chrome, so the self-test uses that channel (it only checks that capture
+      # and comparison run consistently, never that a screen is EXACT).
+      VISUAL_BROWSER_CHANNEL: chrome
+    steps:
+      - uses: actions/checkout@v5
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 12.30.1
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .node-version
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm db:generate
+      - name: Build (contracts, db, api, gateway, web)
+        run: pnpm build
+      - name: Migrate and seed the build database
+        run: |
+          pnpm db:migrate
+          pnpm db:seed
+      - name: Full-stack smoke (gateway + API + Next.js production server)
+        run: pnpm smoke
+      - name: Design kit integrity
+        run: pnpm verify:design
+      - name: Academic catalog drift check
+        run: pnpm catalog:check
+      - name: University student-email domains drift check
+        run: pnpm domains:check
+      - name: Visual harness self-test (capture screen 01 in system Chrome + comparator probe)
+        run: pnpm test:visual:smoke
+      - name: Release artifact validation
+        run: pnpm release:verify
+      - name: Production environment contract (fail-fast checks, unit)
+        run: pnpm --filter @getconnected/contracts exec vitest run src/env.test.ts

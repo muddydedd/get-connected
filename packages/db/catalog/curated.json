@@ -1,0 +1,47 @@
+{
+  "north-south-university": {
+    "shortName": "NSU",
+    "shortNameEvidence": "design/html/41-signup-university.html shows \"North South University (NSU)\"; official domain northsouth.edu; UGC ICT listing",
+    "aliases": ["North South"]
+  },
+  "brac-university": {
+    "shortName": "BRACU",
+    "shortNameEvidence": "official domain bracu.ac.bd (P03.03 regression example)"
+  },
+  "university-of-dhaka": {
+    "shortName": "DU",
+    "shortNameEvidence": "official domain du.ac.bd; official site title \"Dhaka University\" (P03.03 regression example)",
+    "aliases": ["Dhaka University", "ঢাকা বিশ্ববিদ্যালয়"],
+    "aliasEvidence": "du.ac.bd homepage (retrieved 2026-12-18) uses \"ঢাকা বিশ্ববিদ্যালয়\" 7 times in its page text"
+  },
+  "bangladesh-university-of-engineering-technology": {
+    "shortName": "BUET",
+    "shortNameEvidence": "UGC ICT listing \"Bangladesh University of Engineering and Technology (BUET)\"; official domain buet.ac.bd"
+  },
+  "american-international-university-bangladesh": {
+    "shortName": "AIUB",
+    "shortNameEvidence": "official site title \"Home | AIUB\" at aiub.edu; official domain aiub.ac.bd"
+  },
+  "independent-university-bangladesh": {
+    "shortName": "IUB",
+    "shortNameEvidence": "official domain iub.edu.bd (P03.03 regression example)"
+  },
+  "east-west-university": {
+    "shortName": "EWU",
+    "shortNameEvidence": "official domain ewubd.edu (P03.03 regression example)"
+  },
+  "united-international-university": {
+    "shortName": "UIU",
+    "shortNameEvidence": "official site title \"United International University (UIU)\" at uiu.ac.bd",
+    "aliases": ["ইউআইইউ"],
+    "aliasEvidence": "uiu.ac.bd homepage (retrieved 2026-12-18) uses \"ইউআইইউ\" 3 times in news headlines"
+  },
+  "daffodil-international-university": {
+    "shortName": "DIU",
+    "shortNameEvidence": "UGC ICT listing \"Daffodil International University (DIU)\"; official domain daffodilvarsity.edu.bd"
+  },
+  "international-university-of-business-agriculture-technology": {
+    "shortName": "IUBAT",
+    "shortNameEvidence": "official site title \"IUBAT – IUBAT-International University of Business Agriculture and Technology\" at iubat.edu"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "name": "@getconnected/gateway",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "./dist/server.js",
+  "scripts": {
+    "dev": "tsx watch src/server.ts",
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/server.js",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run --passWithNoTests"
+  },
+  "dependencies": {
+    "@getconnected/contracts": "workspace:*",
+    "http-proxy": "1.18.1"
+  },
+  "devDependencies": {
+    "@types/http-proxy": "1.17.17",
+    "@types/node": "26.6.12",
+    "tsx": "4.23.16",
+    "typescript": "6.0.3",
+    "vitest": "5.1.2"
+  }
+}

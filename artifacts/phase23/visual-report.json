@@ -1,0 +1,449 @@
+[
+  {
+    "id": "01",
+    "file": "01-landing-page.png",
+    "status": "EXACT",
+    "changedPixels": 0,
+    "pixelsOver16": 0,
+    "ratio": 0
+  },
+  {
+    "id": "02",
+    "file": "02-sign-up.png",
+    "status": "DIFF",
+    "changedPixels": 26,
+    "pixelsOver16": 0,
+    "ratio": 0.000008359053497942386
+  },
+  {
+    "id": "03",
+    "file": "03-login.png",
+    "status": "EXACT",
+    "changedPixels": 0,
+    "pixelsOver16": 0,
+    "ratio": 0
+  },
+  {
+    "id": "04",
+    "file": "04-forgot-password.png",
+    "status": "EXACT",
+    "changedPixels": 0,
+    "pixelsOver16": 0,
+    "ratio": 0
+  },
+  {
+    "id": "05",
+    "file": "05-reset-password.png",
+    "status": "EXACT",
+    "changedPixels": 0,
+    "pixelsOver16": 0,
+    "ratio": 0
+  },
+  {
+    "id": "06",
+    "file": "06-guest-nickname-entry.png",
+    "status": "EXACT",
+    "changedPixels": 0,
+    "pixelsOver16": 0,
+    "ratio": 0
+  },
+  {
+    "id": "07",
+    "file": "07-room-selection.png",
+    "status": "EXACT",
+    "changedPixels": 0,
+    "pixelsOver16": 0,
+    "ratio": 0
+  },
+  {
+    "id": "08",
+    "file": "08-matchmaking.png",
+    "status": "EXACT",
+    "changedPixels": 0,
+    "pixelsOver16": 0,
+    "ratio": 0
+  },
+  {
+    "id": "09",
+    "file": "09-duo-chat.png",
+    "status": "EXACT",
+    "changedPixels": 0,
+    "pixelsOver16": 0,
+    "ratio": 0
+  },
+  {
+    "id": "10",
+    "file": "10-squad-chat.png",
+    "status": "EXACT",
+    "changedPixels": 0,
+    "pixelsOver16": 0,
+    "ratio": 0
+  },
+  {
+    "id": "11",
+    "file": "11-multiplayer-ludo.png",
+    "status": "DIFF",
+    "changedPixels": 2,
+    "pixelsOver16": 0,
+    "ratio": 6.430041152263375e-7
+  },
+  {
+    "id": "12",
+    "file": "12-multiplayer-chess.png",
+    "status": "EXACT",
+    "changedPixels": 0,
+    "pixelsOver16": 0,
+    "ratio": 0
+  },
+  {
+    "id": "13",
+    "file": "13-user-dashboard.png",
+    "status": "EXACT",
+    "changedPixels": 0,
+    "pixelsOver16": 0,
+    "ratio": 0
+  },
+  {
+    "id": "14",
+    "file": "14-user-profile.png",
+    "status": "EXACT",
+    "changedPixels": 0,
+    "pixelsOver16": 0,
+    "ratio": 0
+  },
+  {
+    "id": "15",
+    "file": "15-edit-profile.png",
+    "status": "EXACT",
+    "changedPixels": 0,
+    "pixelsOver16": 0,
+    "ratio": 0
+  },
+  {
+    "id": "16",
+    "file": "16-friends.png",
+    "status": "EXACT",
+    "changedPixels": 0,
+    "pixelsOver16": 0,
+    "ratio": 0
+  },
+  {
+    "id": "17",
+    "file": "17-friend-requests.png",
+    "status": "EXACT",
+    "changedPixels": 0,
+    "pixelsOver16": 0,
+    "ratio": 0
+  },
+  {
+    "id": "18",
+    "file": "18-private-messages.png",
+    "status": "EXACT",
+    "changedPixels": 0,
+    "pixelsOver16": 0,
+    "ratio": 0
+  },
+  {
+    "id": "19",
+    "file": "19-notifications.png",
+    "status": "DIFF",
+    "changedPixels": 201,
+    "pixelsOver16": 161,
+    "ratio": 0.00006462191358024691
+  },
+  {
+    "id": "20",
+    "file": "20-interests-and-hobbies.png",
+    "status": "EXACT",
+    "changedPixels": 0,
+    "pixelsOver16": 0,
+    "ratio": 0
+  },
+  {
+    "id": "21",
+    "file": "21-appearance-settings.png",
+    "status": "DIFF",
+    "changedPixels": 2578,
+    "pixelsOver16": 2540,
+    "ratio": 0.0008288323045267489
+  },
+  {
+    "id": "22",
+    "file": "22-account-settings.png",
+    "status": "EXACT",
+    "changedPixels": 0,
+    "pixelsOver16": 0,
+    "ratio": 0
+  },
+  {
+    "id": "23",
+    "file": "23-privacy-settings.png",
+    "status": "DIFF",
+    "changedPixels": 4,
+    "pixelsOver16": 0,
+    "ratio": 0.000001286008230452675
+  },
+  {
+    "id": "24",
+    "file": "24-security-settings.png",
+    "status": "EXACT",
+    "changedPixels": 0,
+    "pixelsOver16": 0,
+    "ratio": 0
+  },
+  {
+    "id": "25",
+    "file": "25-penalty-countdown.png",
+    "status": "EXACT",
+    "changedPixels": 0,
+    "pixelsOver16": 0,
+    "ratio": 0
+  },
+  {
+    "id": "26",
+    "file": "26-report-user.png",
+    "status": "DIFF",
+    "changedPixels": 112682,
+    "pixelsOver16": 0,
+    "ratio": 0.03622749485596708
+  },
+  {
+    "id": "27",
+    "file": "27-feedback.png",
+    "status": "DIFF",
+    "changedPixels": 14,
+    "pixelsOver16": 0,
+    "ratio": 0.000004501028806584362
+  },
+  {
+    "id": "28",
+    "file": "28-community-guidelines.png",
+    "status": "SIZE",
+    "expected": [
+      2160,
+      1454
+    ],
+    "got": [
+      2160,
+      1494
+    ]
+  },
+  {
+    "id": "29",
+    "file": "29-privacy-policy.png",
+    "status": "SIZE",
+    "expected": [
+      2160,
+      1454
+    ],
+    "got": [
+      2160,
+      1862
+    ]
+  },
+  {
+    "id": "30",
+    "file": "30-terms-and-conditions.png",
+    "status": "SIZE",
+    "expected": [
+      2160,
+      1454
+    ],
+    "got": [
+      2160,
+      1821
+    ]
+  },
+  {
+    "id": "31",
+    "file": "31-admin-login.png",
+    "status": "EXACT",
+    "changedPixels": 0,
+    "pixelsOver16": 0,
+    "ratio": 0
+  },
+  {
+    "id": "32",
+    "file": "32-admin-dashboard.png",
+    "status": "EXACT",
+    "changedPixels": 0,
+    "pixelsOver16": 0,
+    "ratio": 0
+  },
+  {
+    "id": "33",
+    "file": "33-admin-user-management.png",
+    "status": "DIFF",
+    "changedPixels": 3,
+    "pixelsOver16": 0,
+    "ratio": 8.356732183446985e-7
+  },
+  {
+    "id": "34",
+    "file": "34-admin-report-management.png",
+    "status": "DIFF",
+    "changedPixels": 1,
+    "pixelsOver16": 0,
+    "ratio": 3.2150205761316875e-7
+  },
+  {
+    "id": "35",
+    "file": "35-admin-analytics.png",
+    "status": "DIFF",
+    "changedPixels": 2,
+    "pixelsOver16": 0,
+    "ratio": 6.430041152263375e-7
+  },
+  {
+    "id": "36",
+    "file": "36-admin-feedback-management.png",
+    "status": "EXACT",
+    "changedPixels": 0,
+    "pixelsOver16": 0,
+    "ratio": 0
+  },
+  {
+    "id": "37",
+    "file": "37-admin-penalty-management.png",
+    "status": "EXACT",
+    "changedPixels": 0,
+    "pixelsOver16": 0,
+    "ratio": 0
+  },
+  {
+    "id": "38",
+    "file": "38-custom-404.png",
+    "status": "DIFF",
+    "changedPixels": 6,
+    "pixelsOver16": 0,
+    "ratio": 0.000001917030902538149
+  },
+  {
+    "id": "39",
+    "file": "39-error-and-offline-states.png",
+    "status": "EXACT",
+    "changedPixels": 0,
+    "pixelsOver16": 0,
+    "ratio": 0
+  },
+  {
+    "id": "40",
+    "file": "40-signup-personal-details.png",
+    "status": "EXACT",
+    "changedPixels": 0,
+    "pixelsOver16": 0,
+    "ratio": 0
+  },
+  {
+    "id": "41",
+    "file": "41-signup-university.png",
+    "status": "EXACT",
+    "changedPixels": 0,
+    "pixelsOver16": 0,
+    "ratio": 0
+  },
+  {
+    "id": "42",
+    "file": "42-signup-interests.png",
+    "status": "EXACT",
+    "changedPixels": 0,
+    "pixelsOver16": 0,
+    "ratio": 0
+  },
+  {
+    "id": "43",
+    "file": "43-signup-recovery.png",
+    "status": "EXACT",
+    "changedPixels": 0,
+    "pixelsOver16": 0,
+    "ratio": 0
+  },
+  {
+    "id": "44",
+    "file": "44-signup-complete.png",
+    "status": "EXACT",
+    "changedPixels": 0,
+    "pixelsOver16": 0,
+    "ratio": 0
+  },
+  {
+    "id": "45",
+    "file": "45-sakura-profile.png",
+    "status": "EXACT",
+    "changedPixels": 0,
+    "pixelsOver16": 0,
+    "ratio": 0
+  },
+  {
+    "id": "46",
+    "file": "46-monochrome-profile.png",
+    "status": "EXACT",
+    "changedPixels": 0,
+    "pixelsOver16": 0,
+    "ratio": 0
+  },
+  {
+    "id": "47",
+    "file": "47-pure-light-profile.png",
+    "status": "EXACT",
+    "changedPixels": 0,
+    "pixelsOver16": 0,
+    "ratio": 0
+  },
+  {
+    "id": "48",
+    "file": "48-final-warning.png",
+    "status": "EXACT",
+    "changedPixels": 0,
+    "pixelsOver16": 0,
+    "ratio": 0
+  },
+  {
+    "id": "49",
+    "file": "49-guest-signup-prompt.png",
+    "status": "DIFF",
+    "changedPixels": 1841,
+    "pixelsOver16": 0,
+    "ratio": 0.0005918852880658436
+  },
+  {
+    "id": "50",
+    "file": "50-connection-error.png",
+    "status": "EXACT",
+    "changedPixels": 0,
+    "pixelsOver16": 0,
+    "ratio": 0
+  },
+  {
+    "id": "51",
+    "file": "51-game-invitation.png",
+    "status": "DIFF",
+    "changedPixels": 424,
+    "pixelsOver16": 0,
+    "ratio": 0.00013631687242798355
+  },
+  {
+    "id": "52",
+    "file": "52-sakura-mobile.png",
+    "status": "EXACT",
+    "changedPixels": 0,
+    "pixelsOver16": 0,
+    "ratio": 0
+  },
+  {
+    "id": "53",
+    "file": "53-samurai-mobile.png",
+    "status": "EXACT",
+    "changedPixels": 0,
+    "pixelsOver16": 0,
+    "ratio": 0
+  },
+  {
+    "id": "54",
+    "file": "54-avatar-gallery.png",
+    "status": "EXACT",
+    "changedPixels": 0,
+    "pixelsOver16": 0,
+    "ratio": 0
+  }
+]

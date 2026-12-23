@@ -1,0 +1,15 @@
+{
+  "_comment": "Curated student-email domains that differ from the university website host. Read by tools/gen-email-domains.mjs; keys are universities.json slugs. An entry replaces the website-derived list for that university (use [] to exclude a university until its domain is confirmed).",
+  "american-international-university-bangladesh": {
+    "domains": ["aiub.ac.bd", "aiub.edu"],
+    "note": "Official website is aiub.ac.bd; AIUB student mail uses @aiub.edu."
+  },
+  "brac-university": {
+    "domains": ["bracu.ac.bd", "g.bracu.ac.bd"],
+    "note": "Current students use @g.bracu.ac.bd; @bracu.ac.bd covers staff and other accounts."
+  },
+  "brahmaputra-international-university": {
+    "domains": [],
+    "note": "The catalog website for this slug points at sfmu.ac.bd (another university), so no domain is derived. Add the confirmed student-email domain here."
+  }
+}

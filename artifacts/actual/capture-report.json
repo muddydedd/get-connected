@@ -1,0 +1,212 @@
+{
+  "harness": "tests/visual/capture.mjs",
+  "startedAt": "2026-12-22T03:14:17.075Z",
+  "finishedAt": "2026-12-22T03:14:47.894Z",
+  "baseUrl": "http://127.0.0.1:3100",
+  "browserChannel": "msedge",
+  "outDir": "artifacts/actual",
+  "registeredScenarios": 11,
+  "captured": 11,
+  "failed": 0,
+  "notice": "Screens marked registered=false or scenarioStatus!==\"ready\" are exploratory captures of the current app, not verified product states.",
+  "results": [
+    {
+      "id": "11",
+      "file": "11-multiplayer-ludo.png",
+      "status": "captured",
+      "registered": true,
+      "scenarioStatus": "ready",
+      "ownerPhase": "18",
+      "url": "http://127.0.0.1:3100/room/squad/ludo",
+      "viewport": {
+        "width": 1440,
+        "height": 960
+      },
+      "dpr": 1.5,
+      "capturedAt": "2026-12-22T03:14:20.147Z",
+      "note": "Multiplayer Ludo (components/ludo/LudoFixture.tsx with the approved board art in components/ludo/LudoBoard.tsx): the 570px 15x15 board (four colour bases with white 2x2 slot panels, coloured starts and home lanes, four safe stars, conic centre diamond, muted tokens) with You / Nadia / Rafi / Tisha seat labels, \"Your turn\" and the Roll dice action, and the slim Chat column with two messages and the Message composer. Isolated visual-QA fixture (window.__GC_QA__.ludo); live games are pushed by the authoritative Ludo adapter and the Babylon.js layer animates only actual rolls and moves.",
+      "httpStatus": 200,
+      "bytes": 135238
+    },
+    {
+      "id": "19",
+      "file": "19-notifications.png",
+      "status": "captured",
+      "registered": true,
+      "scenarioStatus": "ready",
+      "ownerPhase": "16",
+      "url": "http://127.0.0.1:3100/notifications",
+      "viewport": {
+        "width": 1440,
+        "height": 960
+      },
+      "dpr": 1.5,
+      "capturedAt": "2026-12-22T03:14:22.716Z",
+      "note": "Notifications, desktop (app/notifications/page.tsx, components/notifications/NotificationsView.tsx): full member header with the bell glyph accented, 736px view with the Notifications heading and Mark all read, the All activity / Unread tabs, and five rows (Tisha sent you a friend request, 8m ago; Farah invited you to play Ludo, 15m ago; Rafi accepted your request, 1h ago; Tahmid sent you a message, 2h ago; Zara invited you to a Duo room, Yesterday) with 45px avatars and the chevron; opening a row follows its decision, and dismissing it hides it from the resting row. Isolated visual-QA fixture (window.__GC_QA__): the signed-in member and the reference conversation / notification data; production renders the server-authorized API data and realtime updates instead, and the live behaviour is exercised separately.",
+      "httpStatus": 200,
+      "bytes": 108946
+    },
+    {
+      "id": "20",
+      "file": "20-interests-and-hobbies.png",
+      "status": "captured",
+      "registered": true,
+      "scenarioStatus": "ready",
+      "ownerPhase": "08",
+      "url": "http://127.0.0.1:3100/settings/interests",
+      "viewport": {
+        "width": 1440,
+        "height": 960
+      },
+      "dpr": 1.5,
+      "capturedAt": "2026-12-22T03:14:25.387Z",
+      "note": "Interests & hobbies (app/settings/interests/page.tsx, components/settings/InterestsSettingsView.tsx): twelve illustrated chips (Gaming, Music, Anime selected), typed hobby tags (#Coding, #Chess, #Gardening) and popular suggestions. Isolated visual-QA fixture (window.__GC_QA__): member \"Muddy\" with the reference copy, avatar and timestamps; production renders the real API data instead.",
+      "httpStatus": 200,
+      "bytes": 88678
+    },
+    {
+      "id": "23",
+      "file": "23-privacy-settings.png",
+      "status": "captured",
+      "registered": true,
+      "scenarioStatus": "ready",
+      "ownerPhase": "08",
+      "url": "http://127.0.0.1:3100/settings/privacy",
+      "viewport": {
+        "width": 1440,
+        "height": 960
+      },
+      "dpr": 1.5,
+      "capturedAt": "2026-12-22T03:14:28.006Z",
+      "note": "Privacy (app/settings/privacy/page.tsx, components/settings/PrivacySettingsView.tsx): age hidden, profile discovery, online status and common interests on; \"Manage\" for blocked users is a staged link until Phase 10. Isolated visual-QA fixture (window.__GC_QA__): member \"Muddy\" with the reference copy, avatar and timestamps; production renders the real API data instead.",
+      "httpStatus": 200,
+      "bytes": 88757
+    },
+    {
+      "id": "26",
+      "file": "26-report-user.png",
+      "status": "captured",
+      "registered": true,
+      "scenarioStatus": "ready",
+      "ownerPhase": "15",
+      "url": "http://127.0.0.1:3100/room/squad",
+      "viewport": {
+        "width": 1440,
+        "height": 960
+      },
+      "dpr": 1.5,
+      "capturedAt": "2026-12-22T03:14:31.192Z",
+      "note": "Report window (components/safety/ReportDialog.tsx over the isolated Squad room fixture): the 508px \"report\" frame with \"Report a user\", the privacy line, Rafi#R81X / BUET . M, Category Harassment, \"What happened?\" with the reference description, the ticked evidence row for the selected incoming message, \"Also block Rafi\" and Submit report / Cancel. Isolated visual-QA fixture (window.__GC_QA__.room.report); the live flow (participant menu, real messages as evidence, server receipt) is tested separately.",
+      "httpStatus": 200,
+      "bytes": 167638
+    },
+    {
+      "id": "27",
+      "file": "27-feedback.png",
+      "status": "captured",
+      "registered": true,
+      "scenarioStatus": "ready",
+      "ownerPhase": "15",
+      "url": "http://127.0.0.1:3100/feedback",
+      "viewport": {
+        "width": 1440,
+        "height": 960
+      },
+      "dpr": 1.5,
+      "capturedAt": "2026-12-22T03:14:33.752Z",
+      "note": "Private feedback form (app/feedback/page.tsx, components/safety/FeedbackView.tsx): the public header with theme toggle, Log in and Sign up, then the 508px \"feedback\" frame centred in the 785px stage - \"Your feedback\", the privacy line, four of five filled stars, Nickname (Muddy) and Category (Matchmaking) side by side, the Feedback note and Send feedback / Cancel. Isolated visual-QA fixture (window.__GC_QA__.feedback); the live form stores submissions for the owner review queue only and never publishes them.",
+      "httpStatus": 200,
+      "bytes": 57662
+    },
+    {
+      "id": "35",
+      "file": "35-admin-analytics.png",
+      "status": "captured",
+      "registered": true,
+      "scenarioStatus": "ready",
+      "ownerPhase": "20",
+      "url": "http://127.0.0.1:3100/admin/analytics",
+      "viewport": {
+        "width": 1440,
+        "height": 960
+      },
+      "dpr": 1.5,
+      "capturedAt": "2026-12-22T03:14:36.543Z",
+      "note": "Owner analytics (app/admin/analytics/page.tsx, components/admin/AdminAnalyticsView.tsx): \"Analytics\" with the Last 30 days period button, four tiles (Daily active 3,842, New members 986, Avg. wait 4.2 s, 7-day retention 62%), the Weekly active users area chart (8k...0 axis, Nov 19...Dec 18 labels), Top interests bars (Gaming 64%, Music 53%, Movies 38%, Anime 31%) and the bottom row Universities (NSU 23%, BRACU 19%, BUET 15%), Games played (Ludo 57%, Chess 43%) and Room preference (Duo 68%, Squad 32%). The period button and every card open the owner-only details drawer (period presets + custom dates, WAU/MAU, daily and peak-hour tables, community breakdowns with small-group folding, match speed and completion, room size, game popularity, reports, penalties, feedback, cohort retention, reconciliation and data sources). Isolated visual-QA fixture (window.__GC_QA__.admin.analytics) with a frozen clock.",
+      "httpStatus": 200,
+      "bytes": 97669
+    },
+    {
+      "id": "38",
+      "file": "38-custom-404.png",
+      "status": "captured",
+      "registered": true,
+      "scenarioStatus": "ready",
+      "ownerPhase": "04",
+      "url": "http://127.0.0.1:3100/missing",
+      "viewport": {
+        "width": 1440,
+        "height": 960
+      },
+      "dpr": 1.5,
+      "capturedAt": "2026-12-22T03:14:39.095Z",
+      "note": "Custom 404 via an unknown route (app/not-found.tsx), default Crimson Night. Prepare warms Edge text rasterisation (see warmTextRaster).",
+      "httpStatus": 404,
+      "bytes": 38484
+    },
+    {
+      "id": "48",
+      "file": "48-final-warning.png",
+      "status": "captured",
+      "registered": true,
+      "scenarioStatus": "ready",
+      "ownerPhase": "13",
+      "url": "http://127.0.0.1:3100/room/squad",
+      "viewport": {
+        "width": 1440,
+        "height": 960
+      },
+      "dpr": 1.5,
+      "capturedAt": "2026-12-22T03:14:41.841Z",
+      "note": "Private final warning on /room/:id (components/moderation/WarningOverlay.tsx over the isolated room fixture): the 508px \"room rules\" frame with \"Final warning\", the blocked rule, four broken hearts and \"0 lifelines remaining\", \"I understand\" and \"Read the guidelines\". Isolated visual-QA fixture (window.__GC_QA__.room.warning); strikes 1-3 reuse the same geometry with whole hearts and a written count. Dismissing only hides the modal - the server sanction stays.",
+      "httpStatus": 200,
+      "bytes": 148257
+    },
+    {
+      "id": "49",
+      "file": "49-guest-signup-prompt.png",
+      "status": "captured",
+      "registered": true,
+      "scenarioStatus": "ready",
+      "ownerPhase": "07",
+      "url": "http://127.0.0.1:3100/room/squad",
+      "viewport": {
+        "width": 1440,
+        "height": 960
+      },
+      "dpr": 1.5,
+      "capturedAt": "2026-12-22T03:14:44.657Z",
+      "note": "Guest signup prompt (components/auth/GuestSignupDialog.tsx) over the isolated room fixture (components/room/RoomView.tsx, window.__GC_QA__.room) until Phase 14 ships live rooms; opened by a guest restricted action (add friend).",
+      "httpStatus": 200,
+      "bytes": 185151
+    },
+    {
+      "id": "51",
+      "file": "51-game-invitation.png",
+      "status": "captured",
+      "registered": true,
+      "scenarioStatus": "ready",
+      "ownerPhase": "17",
+      "url": "http://127.0.0.1:3100/room/squad",
+      "viewport": {
+        "width": 1440,
+        "height": 960
+      },
+      "dpr": 1.5,
+      "capturedAt": "2026-12-22T03:14:47.751Z",
+      "note": "Game invitation (components/games/GameInviteOverlay.tsx over the isolated Squad room fixture): the blurred Squad scene, then the 508px \"game invite\" frame with \"Ready for a game?\", \"Nadia invited you to play Chess.\", the 187px plate with the chess illustration from games.png, the wide \"Accept invitation\" button and the quiet \"Decline\" action. Isolated visual-QA fixture (window.__GC_QA__.room.gameInvite); the live overlay is pushed by the shared multiplayer runtime and answered against the real server.",
+      "httpStatus": 200,
+      "bytes": 205930
+    }
+  ]
+}

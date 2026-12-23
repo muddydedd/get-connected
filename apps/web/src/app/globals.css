@@ -1,0 +1,17 @@
+/*
+ * Global stylesheet (Phase 04). Plain CSS only: the Minimal Retro v2 system
+ * does not use a utility framework, so no Tailwind preflight is loaded.
+ *
+ * Order matters: self-hosted fonts, design tokens (four themes), element
+ * defaults, then the component layer.
+ */
+@import '../styles/fonts.css';
+@import '../styles/tokens.css';
+@import '../styles/base.css';
+@import '../styles/components.css';
+@import '../styles/rooms.css';
+@import '../styles/room.css';
+@import '../styles/moderation.css';
+@import '../styles/games.css';
+@import '../styles/ludo.css';
+@import '../styles/chess.css';

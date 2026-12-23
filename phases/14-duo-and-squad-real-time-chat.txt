@@ -1,0 +1,51 @@
+GETCONNECTED  /  MINIMAL RETRO  /  PHASE 14 OF 24
+Duo and Squad real-time chat
+
+You are the implementation engineer for getconnected, a university social platform in Bangladesh. Execute ONLY the numbered phase below, then stop. Use the existing project as the source of truth. This prompt is for DeepSeek Flash V4.1 and does not require any earlier chat history when the checkout is available.
+
+Objective
+Turn committed matches into working chat rooms on desktop and mobile.
+
+Prerequisites
+11–13 transport, room state and moderation gate.
+
+Screen ownership
+• 09-duo-chat.png  |  /room/:id  |  Duo with Nadia, shared music and gaming, typing visible.
+• 10-squad-chat.png  |  /room/:id  |  Squad of four, named incoming messages and Rafi typing.
+Related references for continuity only • 07 room selection, 08 matchmaking, 16 friends, 25 penalty countdown, 26 report user, 48 final warning, 49 guest signup prompt, 51 game invitation
+
+Design contract · Minimal Retro v2
+Use design/screens.json to resolve IDs to design/png/ and design/html/. Read design/README.md and the shared design/html/reference.css. Inspect the listed PNGs at native resolution and their same-stem HTML before editing UI. Only this approved Minimal Retro set governs visuals. Prioritize the PNG for appearance, the supplied DOM and computed styles for measurements, and phase requirements for behavior, privacy, authorization and accessibility. Keep older approved features in menus, sheets or detail views if absent from a screenshot. Do not restore the older dense layouts.
+Rebuild with responsive semantic components, real state and the exact supplied assets, font files and SVGs. Never use whole-screen PNGs, static HTML injection, screenshot-specific style switches, iframes or fixed overlays to simulate the app. Preserve profile pictures and board art. Keep the default state understated. For missing references, ask for the named files together, do independent engineering and leave fidelity UNVERIFIED.
+
+UI14  Gamepad opens the eligible game picker. The overflow menu supplies participants, current lives, rules, report, block and find another room. Selecting a participant exposes their full ID and friendship actions. Keep these actions reachable by keyboard and touch. After leave show rematch and exit. Preserve the 09/10 resting view with a single message column.
+
+Working rules
+- Inspect the checkout, git status, docs/BUILD.md, docs/CONTRACTS.md and PROJECT_PROGRESS.md where present. Locate relevant files, existing versions, tests and open gates before editing. Use a separate scaffold directory if the generator requires an empty folder. Preserve user changes, established interfaces and completed behavior. Never reset the workspace or overwrite unrelated files.
+- If you cannot see the project, request the smallest missing handoff and files needed for this phase in one message. Phase 01 may start from a project containing only the design kit. Do not pretend to read or execute unavailable files.
+- State the plan in up to five bullets, then implement now. With tools, edit files and run commands. In chat-only mode, provide exact paths and complete new files or directly applicable unified diffs, dependencies and commands. Leave checks UNVERIFIED until run. No pseudocode, omitted bodies, fake users or fake counters. Use fixtures only in isolated tests.
+- Keep TypeScript strict, validate on the server, use real persistence where required and protect private fields. Ship usable mobile and desktop states. Keep future dependencies gated with an owner phase. Never silently remove scope, expose credentials, publish or perform destructive actions on live data.
+- If interrupted, stop at a complete file or patch boundary. Record the next path, task ID and verification command. Do not continue to the next phase automatically.
+
+Implementation requirements
+P14.01  Implement /room/[roomId] as the single centered 754px stream in 09 and 10. Keep compact identity/group header, sound, gamepad, overflow menu, Leave room, match context, stream and composer. Open the member list via the group header. Use menus or sheets for shared details, game picker, lifelines, sound preferences and other actions. Keep participants and game drawers closed at rest. Handle mobile keyboard, focus and safe areas.
+
+P14.02  Display member names, university shorthand and M/F as illustrated. Show the full nickname#TAG, avatar, presence and academic labels in the member list or profile when the compact state omits them. Guest users show nickname and Guest only. Expose profile, add friend, block, report (15), leave, next match and games (17). Use 49 for a guest-only feature attempt. Respect sharing settings and provide a fast route to safety controls.
+
+P14.03  Implement room:send, message:created, typing:start/stop, room:leave and room:resume with server-assigned sequence numbers and timestamps, idempotent retries, safe text rendering, moderation before broadcast and recipient membership checks. Add emoji picker, typing expiry, smooth arrivals, pending/failed states, scroll anchoring, unread indicator, mute and reconnection status.
+
+P14.04  Use a bounded short-lived Redis buffer only for current-member reconnection. Never create a permanent stranger transcript. Make room IDs unguessable and verify access independently. Clear buffers when the room ends. Revoke departed users immediately. Never admit a new user into another person's chat history.
+
+P14.05  Document a leave policy. Default to ending a room after a confirmed departure or reconnect timeout, notifying peers and offering a fresh search, never silently replacing a player. A block, ban or penalty must separate affected users immediately. Record completed connections once. Provide a hook for game forfeits.
+
+Acceptance checks
+• Test two and four independent clients exchanging real messages, guest labels, blocked text, ordering, duplicate retries, reconnect gaps, scroll position, emoji, typing timeout, unauthorized access, block, leave, rematch search, room teardown and mobile keyboard. Check no guest transcript survives its lifetime.
+• Capture both rooms with independent consenting test clients, then test each secondary action. Repeat after reporting, invites and games ship.
+
+Visual check
+For completed states use isolated fixtures matching the reference copy, avatar, theme, time and data. Test live behavior separately. Desktop uses 1440×960 CSS px at DPR 1.5. Only 52 and 53 use 430×900 at DPR 3, without mobile emulation. Capture full pages at device scale after fonts/assets and settled motion. Save real app captures in artifacts/actual/ under the PNG filenames. Run node design/qa/compare.cjs artifacts/actual with the relevant two-digit IDs, or omit IDs for the full set. Inspect differences, correct the underlying components, repeat, and log results in docs/UI-COVERAGE.md. Reserve EXACT for zero differing pixels. Never overwrite the references. For backend-only work verify related contracts and leave future captures pending.
+
+Completion contract
+1. Run the phase checks above, affected regression tests, lint, typecheck and build where applicable. Fix failures you can reproduce. Record exact commands, observed outcomes and unchecked items. Never infer PASS from code inspection alone.
+2. Update docs/CONTRACTS.md for API, socket, schema or permission changes. Update PROJECT_PROGRESS.md with each requirement ID and its full text, acceptance checks, PASS / FAIL / PARTIAL / UNVERIFIED, changed paths, gates, evidence, unresolved decisions and exact resume step. In chat-only mode supply this as a copyable patch.
+3. Reply with a concise handoff containing implemented behavior, files, run/test commands, observed results, outstanding risks and readiness for the next phase. Stop. If any required check is incomplete, identify the blocker and provide a focused repair or verification step.

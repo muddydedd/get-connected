@@ -1,0 +1,1194 @@
+// getconnected database schema (PostgreSQL)
+//
+// Phase 01: migration pipeline + system_metadata.
+// Phase 02: full domain model and trust boundaries. See docs/ER-DIAGRAM.md,
+// docs/CONTRACTS.md (§4, §5, §9) and docs/DATA-RETENTION.md.
+//
+// Conventions
+// - Internal primary keys are UUIDs (id). Anything exposed to clients is a
+//   separate opaque column (public_ref) or the public tag; internal ids are
+//   never part of a public DTO.
+// - All timestamps are timestamptz in UTC.
+// - Check constraints and the append-only trigger are added with raw SQL in
+//   the phase_02 migration (Prisma does not model them).
+// - Conditional uniqueness ("one pending request per pair", "at most one
+//   owner") uses a nullable unique slot column: non-NULL only while the rule
+//   applies, NULL otherwise (PostgreSQL allows many NULLs in a unique index).
+
+generator client {
+  provider     = "prisma-client"
+  output       = "../src/generated/prisma"
+  moduleFormat = "esm"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+/// Durable key/value metadata written by migrations and the idempotent seed
+/// (for example the schema baseline version). Never holds personal data.
+model SystemMetadata {
+  key       String   @id @db.VarChar(64)
+  value     String   @db.VarChar(512)
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@map("system_metadata")
+}
+
+// ---------------------------------------------------------------------------
+// Enums
+// ---------------------------------------------------------------------------
+
+enum UserRole {
+  MEMBER
+  OWNER
+}
+
+enum AccountStatus {
+  ACTIVE
+  SUSPENDED
+  BANNED
+}
+
+enum Gender {
+  MALE
+  FEMALE
+}
+
+/// Site theme. Independent from the profile effect collection (UI02).
+enum ThemeKey {
+  CRIMSON_NIGHT
+  SAKURA_PINK
+  MONOCHROME
+  PURE_LIGHT
+}
+
+/// Profile effect collection. Independent from the site theme (UI02, P09.01).
+enum ProfileCollection {
+  CRIMSON_SAMURAI
+  SAKURA_CASSETTE
+}
+
+enum AgeVisibility {
+  SHOWN
+  HIDDEN
+}
+
+/// Staged account-deletion requests (Phase 08). Removal executes in Phase 22.
+enum DeletionRequestStatus {
+  PENDING
+  WITHDRAWN
+  COMPLETED
+}
+
+enum UniversityType {
+  PUBLIC
+  PRIVATE
+  INTERNATIONAL
+}
+
+enum FriendRequestStatus {
+  PENDING
+  ACCEPTED
+  REJECTED
+  CANCELLED
+}
+
+enum ConversationKind {
+  DIRECT
+  GROUP
+}
+
+enum MessageKind {
+  TEXT
+  SYSTEM
+}
+
+enum NotificationType {
+  FRIEND_REQUEST
+  FRIEND_ACCEPTED
+  MESSAGE
+  ROOM_INVITE
+  GAME_INVITE
+  MODERATION
+  REPORT_UPDATE
+  SYSTEM
+}
+
+enum ReportTargetType {
+  MEMBER
+  GUEST
+  MESSAGE
+}
+
+enum ReportCategory {
+  HARASSMENT
+  ABUSIVE_LANGUAGE
+  BULLYING
+  HATE_SPEECH
+  SEXUAL_MISCONDUCT
+  SPAM
+  IMPERSONATION
+  THREATS
+  INAPPROPRIATE_BEHAVIOR
+  OTHER
+}
+
+enum ReportStatus {
+  PENDING
+  UNDER_REVIEW
+  RESOLVED
+  DISMISSED
+}
+
+enum EvidenceKind {
+  TEXT
+  MESSAGE_REF
+  INTERACTION
+}
+
+enum ModerationSource {
+  AUTOMATED
+  OWNER
+  SYSTEM
+}
+
+enum ModerationAction {
+  WARNING
+  LIFELINE_DEDUCTED
+  PENALTY_APPLIED
+  PENALTY_LIFTED
+  SUSPENDED
+  BANNED
+  UNBANNED
+  RESTORED
+  NOTE
+}
+
+enum AppealStatus {
+  OPEN
+  UNDER_REVIEW
+  GRANTED
+  DENIED
+}
+
+enum FeedbackCategory {
+  GENERAL_FEEDBACK
+  BUG_REPORT
+  FEATURE_REQUEST
+  UI_UX
+  MATCHMAKING
+  GAMES
+  SAFETY_MODERATION
+  OTHER
+}
+
+enum FeedbackStatus {
+  NEW
+  REVIEWED
+  ARCHIVED
+}
+
+enum GameType {
+  LUDO
+  CHESS
+}
+
+enum GameSettlementStatus {
+  COMPLETED
+  ABORTED
+}
+
+enum GameOutcome {
+  WIN
+  LOSS
+  DRAW
+}
+
+// ---------------------------------------------------------------------------
+// Accounts, identity, profile, settings, sessions, recovery
+// ---------------------------------------------------------------------------
+
+model User {
+  id             String        @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  /// Opaque public identifier used in routes and DTOs instead of `id`.
+  publicRef      String        @unique @default(dbgenerated("gen_random_uuid()")) @map("public_ref") @db.Uuid
+  /// Four uppercase A-Z/0-9 characters, globally unique, stored as text.
+  tag            String        @unique @db.VarChar(4)
+  nickname       String        @db.VarChar(20)
+  /// NFKC, trimmed, spaces collapsed, lower-cased (en-US) lookup key.
+  nicknameLookup String        @map("nickname_lookup") @db.VarChar(40)
+  passwordHash   String        @map("password_hash") @db.VarChar(255)
+  /// When the member last changed the password from account settings (Phase 08).
+  passwordChangedAt DateTime?  @map("password_changed_at") @db.Timestamptz(3)
+  /// Argon2id hash of the normalised recovery answer ("What is your favorite food?"), Phase 06.
+  foodAnswerHash String?       @map("food_answer_hash") @db.VarChar(255)
+  gender         Gender
+  /// Date-only (calendar date, no time or zone).
+  dateOfBirth    DateTime      @map("date_of_birth") @db.Date
+  role           UserRole      @default(MEMBER)
+  /// TRUE only on the owner row, NULL otherwise; unique => at most one owner.
+  ownerSlot      Boolean?      @unique @map("owner_slot")
+  status         AccountStatus @default(ACTIVE)
+  /// University email verified through Google at registration (post-handoff
+  /// owner feature). NULL for accounts created before verification existed
+  /// and for the owner row. Unique: one member account per university email.
+  email          String?       @unique @db.VarChar(254)
+  /// When the email above was verified (set together with `email`).
+  emailVerifiedAt DateTime?    @map("email_verified_at") @db.Timestamptz(3)
+  /// Google `sub` claim of the verified account. Unique: one member account
+  /// per Google account.
+  googleSubjectId String?      @unique @map("google_subject_id") @db.VarChar(255)
+  universityId   String?       @map("university_id") @db.Uuid
+  departmentId   String?       @map("department_id") @db.Uuid
+  createdAt      DateTime      @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt      DateTime      @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  university             University?               @relation(fields: [universityId], references: [id], onDelete: Restrict)
+  department             Department?               @relation(fields: [departmentId], references: [id], onDelete: Restrict)
+  profile                Profile?
+  settings               Settings?
+  sessions               Session[]
+  recoveryCodes          RecoveryCode[]
+  ownerCredential        OwnerCredential?
+  ownerRecoveryCodes     OwnerRecoveryCode[]
+  adminSessions          AdminSession[]
+  deletionRequests       AccountDeletionRequest[]
+  interests              UserInterest[]
+  hobbies                UserHobby[]
+  sentFriendRequests     FriendRequest[]           @relation("FriendRequestSender")
+  receivedFriendRequests FriendRequest[]           @relation("FriendRequestReceiver")
+  friendshipsAsOne       Friendship[]              @relation("FriendshipUserOne")
+  friendshipsAsTwo       Friendship[]              @relation("FriendshipUserTwo")
+  blocksIssued           Block[]                   @relation("BlockBlocker")
+  blocksReceived         Block[]                   @relation("BlockBlocked")
+  conversationsAsOne     Conversation[]            @relation("ConversationUserOne")
+  conversationsAsTwo     Conversation[]            @relation("ConversationUserTwo")
+  conversationParts      ConversationParticipant[]
+  messages               Message[]
+  readCursors            ReadCursor[]
+  notifications          Notification[]            @relation("NotificationRecipient")
+  notificationsCaused    Notification[]            @relation("NotificationActor")
+  roomInvitesSent        RoomInvite[]              @relation("RoomInviteInviter")
+  roomInviteSeats        RoomInviteSeat[]          @relation("RoomInviteInvitee")
+  reportsSubmitted       Report[]                  @relation("ReportReporter")
+  reportsAgainst         Report[]                  @relation("ReportTarget")
+  reportsReviewed        Report[]                  @relation("ReportReviewer")
+  moderationEvents       ModerationEvent[]         @relation("ModerationTarget")
+  moderationActions      ModerationEvent[]         @relation("ModerationActor")
+  penalties              Penalty[]                 @relation("PenaltyUser")
+  penaltiesLifted        Penalty[]                 @relation("PenaltyLiftedBy")
+  appeals                Appeal[]                  @relation("AppealUser")
+  appealsReviewed        Appeal[]                  @relation("AppealReviewer")
+  feedback               Feedback[]                @relation("FeedbackUser")
+  feedbackReviewed       Feedback[]                @relation("FeedbackReviewer")
+  gameParticipations     GameParticipant[]
+  matchHistory           MatchHistory[]
+  auditEntries           AdminAuditLog[]           @relation("AuditActor")
+  activityDays           MemberActivityDay[]       @relation("MemberActivityDays")
+  activityHours          MemberActivityHour[]      @relation("MemberActivityHours")
+
+  @@index([nicknameLookup])
+  @@index([universityId])
+  @@index([departmentId])
+  @@index([status])
+  @@map("users")
+}
+
+/// One-to-one public profile. Presentation-only flags (hover, previews) never
+/// live in SQL. `avatarKey` is an opaque allowlisted key; the sprite cell is
+/// mapped in @getconnected/contracts (`AVATAR_CATALOG`).
+model Profile {
+  userId    String   @id @map("user_id") @db.Uuid
+  avatarKey String   @default("av-01") @map("avatar_key") @db.VarChar(8)
+  bio       String?  @db.VarChar(300)
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("profiles")
+}
+
+/// Per-account preferences. Site theme, profile collection, effects and motion
+/// (UI02) are stored independently.
+model Settings {
+  userId            String            @id @map("user_id") @db.Uuid
+  theme             ThemeKey          @default(CRIMSON_NIGHT)
+  profileCollection ProfileCollection @default(CRIMSON_SAMURAI) @map("profile_collection")
+  effectsEnabled    Boolean           @default(true) @map("effects_enabled")
+  reduceMotion      Boolean           @default(false) @map("reduce_motion")
+  ageVisibility     AgeVisibility     @default(HIDDEN) @map("age_visibility")
+  discoverable      Boolean           @default(true)
+  /// Phase 08 privacy: share online/offline presence and common interests with others.
+  showPresence         Boolean @default(true) @map("show_presence")
+  shareCommonInterests Boolean @default(true) @map("share_common_interests")
+  updatedAt         DateTime          @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("settings")
+}
+
+/// A member's request to delete their account (Phase 08, P08.05). Phase 08
+/// records and withdraws the request; the actual removal/cleanup is Phase 22.
+model AccountDeletionRequest {
+  id          String                @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  userId      String                @map("user_id") @db.Uuid
+  status      DeletionRequestStatus @default(PENDING)
+  reason      String?               @db.VarChar(300)
+  requestedAt DateTime              @default(now()) @map("requested_at") @db.Timestamptz(3)
+  resolvedAt  DateTime?             @map("resolved_at") @db.Timestamptz(3)
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, status])
+  @@map("account_deletion_requests")
+}
+
+/// Opaque rotating server sessions. Only the hash of the current token is
+/// stored; rotation overwrites `tokenHash` so the previous token dies.
+model Session {
+  id             String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  userId         String    @map("user_id") @db.Uuid
+  tokenHash      String    @unique @map("token_hash") @db.VarChar(128)
+  userAgentLabel String?   @map("user_agent_label") @db.VarChar(120)
+  /// Coarse location from a trusted server-side lookup at sign-in (Phase 08
+  /// session list). NULL when the deployment has no geo-IP resolver; never
+  /// filled from client-supplied text.
+  locationLabel  String?   @map("location_label") @db.VarChar(80)
+  ipHash         String?   @map("ip_hash") @db.VarChar(64)
+  createdAt      DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
+  lastUsedAt     DateTime? @map("last_used_at") @db.Timestamptz(3)
+  expiresAt      DateTime  @map("expires_at") @db.Timestamptz(3)
+  revokedAt      DateTime? @map("revoked_at") @db.Timestamptz(3)
+  revokedReason  String?   @map("revoked_reason") @db.VarChar(32)
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, expiresAt])
+  @@index([expiresAt])
+  @@map("sessions")
+}
+
+/// Single-use recovery codes (P06.06, P07.02). Only Argon2id hashes are stored.
+model RecoveryCode {
+  id        String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  userId    String    @map("user_id") @db.Uuid
+  codeHash  String    @map("code_hash") @db.VarChar(255)
+  createdAt DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
+  usedAt    DateTime? @map("used_at") @db.Timestamptz(3)
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, usedAt])
+  @@map("recovery_codes")
+}
+
+/// Owner-only authenticator enrolment (Phase 20, P20.01). The TOTP secret is
+/// stored AES-256-GCM encrypted; `totpLastUsedStep` is the highest accepted
+/// 30-second time step, so a code can never be replayed (login or reauth).
+model OwnerCredential {
+  userId               String    @id @map("user_id") @db.Uuid
+  secretCiphertext     String    @map("secret_ciphertext") @db.Text
+  totpLastUsedStep     BigInt?   @map("totp_last_used_step")
+  enrolledAt           DateTime  @default(now()) @map("enrolled_at") @db.Timestamptz(3)
+  rotatedAt            DateTime? @map("rotated_at") @db.Timestamptz(3)
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("owner_credentials")
+}
+
+/// Hashed single-use owner recovery codes (Phase 20, P20.01). Separate from
+/// member recovery codes so an owner can never use the ordinary reset flow.
+model OwnerRecoveryCode {
+  id        String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  userId    String    @map("user_id") @db.Uuid
+  codeHash  String    @map("code_hash") @db.VarChar(255)
+  createdAt DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
+  usedAt    DateTime? @map("used_at") @db.Timestamptz(3)
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, usedAt])
+  @@map("owner_recovery_codes")
+}
+
+/// Short-lived dedicated owner console sessions (Phase 20, P20.02). Separate
+/// from member sessions; only the SHA-256 hash of the opaque cookie token is
+/// stored. `reauthenticatedAt` records the last fresh MFA confirmation.
+model AdminSession {
+  id                String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  userId            String    @map("user_id") @db.Uuid
+  tokenHash         String    @unique @map("token_hash") @db.VarChar(64)
+  userAgentLabel    String?   @map("user_agent_label") @db.VarChar(120)
+  ipHash            String?   @map("ip_hash") @db.VarChar(64)
+  createdAt         DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
+  lastUsedAt        DateTime? @map("last_used_at") @db.Timestamptz(3)
+  reauthenticatedAt DateTime? @map("reauthenticated_at") @db.Timestamptz(3)
+  expiresAt         DateTime  @map("expires_at") @db.Timestamptz(3)
+  revokedAt         DateTime? @map("revoked_at") @db.Timestamptz(3)
+  revokedReason     String?   @map("revoked_reason") @db.VarChar(32)
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, expiresAt])
+  @@index([expiresAt])
+  @@map("admin_sessions")
+}
+
+// ---------------------------------------------------------------------------
+// Catalog: universities, departments, interests, hobbies
+// ---------------------------------------------------------------------------
+
+enum UniversityRequestStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+/// Stable natural key `slug` (from the official UGC slug) is what member
+/// profiles reference through FK; `name`/`shortName` may change on renames.
+/// `searchText` holds the shared-normalised name, short form, Bangla name,
+/// aliases and city for word-prefix search (Phase 03).
+model University {
+  id         String         @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  slug       String         @unique @db.VarChar(64)
+  name       String         @db.VarChar(160)
+  nameBn     String?        @map("name_bn") @db.VarChar(160)
+  shortName  String         @map("short_name") @db.VarChar(16)
+  aliases    String[]       @default([])
+  type       UniversityType @default(PUBLIC)
+  city       String?        @db.VarChar(64)
+  website    String?        @db.VarChar(200)
+  searchText String         @default("") @map("search_text") @db.Text
+  isActive   Boolean        @default(true) @map("is_active")
+  sortOrder  Int            @default(0) @map("sort_order")
+  createdAt  DateTime       @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt  DateTime       @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  departments Department[]
+  users       User[]
+
+  @@index([type, isActive])
+  @@index([isActive, sortOrder])
+  @@map("universities")
+}
+
+/// Missing-university submissions from members. Always created PENDING and
+/// never auto-verified; review is an owner action in Phase 20.
+model UniversityRequest {
+  id         String                  @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  publicRef  String                  @unique @default(dbgenerated("gen_random_uuid()")) @map("public_ref") @db.Uuid
+  name       String                  @db.VarChar(160)
+  city       String?                 @db.VarChar(64)
+  website    String?                 @db.VarChar(200)
+  note       String?                 @db.VarChar(500)
+  status     UniversityRequestStatus @default(PENDING)
+  createdAt  DateTime                @default(now()) @map("created_at") @db.Timestamptz(3)
+  reviewedAt DateTime?               @map("reviewed_at") @db.Timestamptz(3)
+
+  @@index([status, createdAt])
+  @@map("university_requests")
+}
+
+/// Generic subject catalog (Phase 03, P03.04). Fields of study only - never
+/// institution-specific offerings. Faculties attach verified or validated
+/// custom majors through `departments`, which stay scoped to a university.
+model Subject {
+  id         String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  slug       String   @unique @db.VarChar(96)
+  name       String   @db.VarChar(120)
+  shortName  String   @map("short_name") @db.VarChar(24)
+  category   String   @db.VarChar(48)
+  aliases    String[] @default([])
+  searchText String   @default("") @map("search_text") @db.Text
+  isActive   Boolean  @default(true) @map("is_active")
+  sortOrder  Int      @default(0) @map("sort_order")
+  createdAt  DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt  DateTime @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  @@index([category, sortOrder])
+  @@index([isActive, sortOrder])
+  @@map("subjects")
+}
+
+/// Majors/departments. Custom majors are rows with `isCustom = true`, scoped
+/// to their university, with a normalised slug (P06.03).
+model Department {
+  id           String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  universityId String   @map("university_id") @db.Uuid
+  slug         String   @db.VarChar(96)
+  name         String   @db.VarChar(120)
+  isCustom     Boolean  @default(false) @map("is_custom")
+  createdAt    DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  university University @relation(fields: [universityId], references: [id], onDelete: Cascade)
+  users      User[]
+
+  @@unique([universityId, slug])
+  @@index([universityId, name])
+  @@map("departments")
+}
+
+model Interest {
+  id         String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  slug       String   @unique @db.VarChar(48)
+  label      String   @db.VarChar(64)
+  icon       String?  @db.VarChar(32)
+  category   String?  @db.VarChar(32)
+  aliases    String[] @default([])
+  searchText String   @default("") @map("search_text") @db.Text
+  isActive   Boolean  @default(true) @map("is_active")
+  sortOrder  Int      @default(0) @map("sort_order")
+  createdAt  DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt  DateTime @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  users UserInterest[]
+
+  @@index([isActive, sortOrder])
+  @@index([category, sortOrder])
+  @@map("interests")
+}
+
+/// Typed hobby hashtags (normalised slug without '#'). Suggestions come from
+/// `isSuggested` plus a counted lookup on `user_hobbies`.
+model Hobby {
+  id          String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  slug        String   @unique @db.VarChar(48)
+  label       String   @db.VarChar(40)
+  isSuggested Boolean  @default(false) @map("is_suggested")
+  createdAt   DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  users UserHobby[]
+
+  @@index([isSuggested, label])
+  @@map("hobbies")
+}
+
+model UserInterest {
+  userId     String   @map("user_id") @db.Uuid
+  interestId String   @map("interest_id") @db.Uuid
+  createdAt  DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  user     User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  interest Interest @relation(fields: [interestId], references: [id], onDelete: Cascade)
+
+  @@id([userId, interestId])
+  @@index([interestId])
+  @@map("user_interests")
+}
+
+model UserHobby {
+  userId    String   @map("user_id") @db.Uuid
+  hobbyId   String   @map("hobby_id") @db.Uuid
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  user  User  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  hobby Hobby @relation(fields: [hobbyId], references: [id], onDelete: Cascade)
+
+  @@id([userId, hobbyId])
+  @@index([hobbyId])
+  @@map("user_hobbies")
+}
+
+// ---------------------------------------------------------------------------
+// Social graph: requests, friendships, blocks
+// ---------------------------------------------------------------------------
+
+/// `pairKey` is the sorted "lo:hi" pair of user ids. A request can be PENDING
+/// only while `pendingKey = pairKey` (unique); responding sets it to NULL so
+/// history stays and a new pending request per pair is impossible in SQL.
+model FriendRequest {
+  id          String              @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  senderId    String              @map("sender_id") @db.Uuid
+  receiverId  String              @map("receiver_id") @db.Uuid
+  pairKey     String              @map("pair_key") @db.VarChar(73)
+  pendingKey  String?             @unique @map("pending_key") @db.VarChar(73)
+  status      FriendRequestStatus @default(PENDING)
+  createdAt   DateTime            @default(now()) @map("created_at") @db.Timestamptz(3)
+  respondedAt DateTime?           @map("responded_at") @db.Timestamptz(3)
+
+  sender   User @relation("FriendRequestSender", fields: [senderId], references: [id], onDelete: Cascade)
+  receiver User @relation("FriendRequestReceiver", fields: [receiverId], references: [id], onDelete: Cascade)
+
+  @@index([receiverId, status, createdAt])
+  @@index([senderId, status, createdAt])
+  @@index([pairKey, createdAt])
+  @@map("friend_requests")
+}
+
+/// One friendship per unordered pair. `userOneId < userTwoId` (check) and the
+/// unique `pairKey` make duplicates in either direction impossible.
+model Friendship {
+  id        String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  userOneId String   @map("user_one_id") @db.Uuid
+  userTwoId String   @map("user_two_id") @db.Uuid
+  pairKey   String   @unique @map("pair_key") @db.VarChar(73)
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  userOne User @relation("FriendshipUserOne", fields: [userOneId], references: [id], onDelete: Cascade)
+  userTwo User @relation("FriendshipUserTwo", fields: [userTwoId], references: [id], onDelete: Cascade)
+
+  @@index([userTwoId])
+  @@index([userOneId, createdAt])
+  @@map("friendships")
+}
+
+/// Directed blocks. Either direction suppresses interaction; mutual blocks are
+/// two rows. Self-blocks are rejected by a check constraint.
+model Block {
+  id        String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  blockerId String   @map("blocker_id") @db.Uuid
+  blockedId String   @map("blocked_id") @db.Uuid
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  blocker User @relation("BlockBlocker", fields: [blockerId], references: [id], onDelete: Cascade)
+  blocked User @relation("BlockBlocked", fields: [blockedId], references: [id], onDelete: Cascade)
+
+  @@unique([blockerId, blockedId])
+  @@index([blockedId])
+  @@map("blocks")
+}
+
+// ---------------------------------------------------------------------------
+// Durable member messaging only (DIRECT = member DMs, GROUP = friend rooms).
+// Routine stranger chat and guest identities never live here (Redis buffers).
+// ---------------------------------------------------------------------------
+
+model Conversation {
+  id        String           @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  publicRef String           @unique @default(dbgenerated("gen_random_uuid()")) @map("public_ref") @db.Uuid
+  kind      ConversationKind
+  /// DIRECT only: sorted pair key of userOne/userTwo. NULL for GROUP.
+  pairKey   String?          @unique @map("pair_key") @db.VarChar(73)
+  title     String?          @db.VarChar(80)
+  userOneId String?          @map("user_one_id") @db.Uuid
+  userTwoId String?          @map("user_two_id") @db.Uuid
+  createdAt DateTime         @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt DateTime         @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  directUserOne User?                     @relation("ConversationUserOne", fields: [userOneId], references: [id], onDelete: Cascade)
+  directUserTwo User?                     @relation("ConversationUserTwo", fields: [userTwoId], references: [id], onDelete: Cascade)
+  participants  ConversationParticipant[]
+  messages      Message[]
+  readCursors   ReadCursor[]
+
+  @@index([updatedAt(sort: Desc)])
+  @@map("conversations")
+}
+
+model ConversationParticipant {
+  conversationId String   @map("conversation_id") @db.Uuid
+  userId         String   @map("user_id") @db.Uuid
+  joinedAt       DateTime @default(now()) @map("joined_at") @db.Timestamptz(3)
+
+  conversation Conversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+  user         User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([conversationId, userId])
+  @@index([userId])
+  @@map("conversation_participants")
+}
+
+model Message {
+  id              String      @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  publicRef       String      @unique @default(dbgenerated("gen_random_uuid()")) @map("public_ref") @db.Uuid
+  conversationId  String      @map("conversation_id") @db.Uuid
+  senderId        String?     @map("sender_id") @db.Uuid
+  kind            MessageKind @default(TEXT)
+  body            String      @db.VarChar(2000)
+  /// Client-generated idempotency key for TEXT messages (dedup per sender).
+  clientMessageId String?     @map("client_message_id") @db.VarChar(64)
+  createdAt       DateTime    @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  conversation Conversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+  sender       User?        @relation(fields: [senderId], references: [id], onDelete: Cascade)
+  readCursors  ReadCursor[]
+
+  @@unique([conversationId, senderId, clientMessageId])
+  @@index([conversationId, createdAt, id])
+  @@map("messages")
+}
+
+model ReadCursor {
+  conversationId    String   @map("conversation_id") @db.Uuid
+  userId            String   @map("user_id") @db.Uuid
+  lastReadAt        DateTime @map("last_read_at") @db.Timestamptz(3)
+  lastReadMessageId String?  @map("last_read_message_id") @db.Uuid
+  updatedAt         DateTime @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  conversation    Conversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+  user            User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  lastReadMessage Message?     @relation(fields: [lastReadMessageId], references: [id], onDelete: SetNull)
+
+  @@id([conversationId, userId])
+  @@index([userId])
+  @@map("read_cursors")
+}
+
+model Notification {
+  id          String           @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  publicRef   String           @unique @default(dbgenerated("gen_random_uuid()")) @map("public_ref") @db.Uuid
+  userId      String           @map("user_id") @db.Uuid
+  actorId     String?          @map("actor_id") @db.Uuid
+  type        NotificationType
+  title       String           @db.VarChar(120)
+  body        String?          @db.VarChar(500)
+  /// Scoped references only (for example a conversation public_ref). No
+  /// secrets, tokens or message previews.
+  data        Json?
+  /// Recipient-bound idempotency key (`<kind>:<ref>:<userId>`) so a repeated
+  /// event (retry, duplicate accept, re-emitted invite) never adds a second row.
+  dedupeKey   String?          @unique @map("dedupe_key") @db.VarChar(160)
+  createdAt   DateTime         @default(now()) @map("created_at") @db.Timestamptz(3)
+  readAt      DateTime?        @map("read_at") @db.Timestamptz(3)
+  dismissedAt DateTime?        @map("dismissed_at") @db.Timestamptz(3)
+  expiresAt   DateTime?        @map("expires_at") @db.Timestamptz(3)
+
+  recipient User  @relation("NotificationRecipient", fields: [userId], references: [id], onDelete: Cascade)
+  actor     User? @relation("NotificationActor", fields: [actorId], references: [id], onDelete: SetNull)
+
+  @@index([userId, readAt, createdAt])
+  @@index([userId, dismissedAt])
+  @@index([expiresAt])
+  @@map("notifications")
+}
+
+enum RoomInviteStatus {
+  PENDING
+  COMPLETED
+  DECLINED
+  CANCELLED
+  EXPIRED
+}
+
+enum RoomInviteIntent {
+  ROOM
+  GAME
+}
+
+enum RoomInviteSeatStatus {
+  PENDING
+  ACCEPTED
+  DECLINED
+}
+
+/// Friend-room invitation (Phase 16, P16.04/P16.05). One row per invitation;
+/// `roomType` duo needs one seat, squad needs three, so a COMPLETED invite
+/// always describes exactly 2 or 4 consenting members. `pendingKey` is unique
+/// while the invite is PENDING (NULL once resolved): a member has at most one
+/// open outgoing invitation. `intent = GAME` reserves the same private-room
+/// path for the Phase 17 game invitations (`gameType` LUDO/CHESS).
+model RoomInvite {
+  id             String           @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  publicRef      String           @unique @default(dbgenerated("gen_random_uuid()")) @map("public_ref") @db.Uuid
+  inviterId      String           @map("inviter_id") @db.Uuid
+  /// 'duo' | 'squad' (matches ROOM_TYPES).
+  roomType       String           @map("room_type") @db.VarChar(8)
+  intent         RoomInviteIntent @default(ROOM)
+  /// 'LUDO' | 'CHESS' when intent = GAME; NULL for plain room invites.
+  gameType       String?          @map("game_type") @db.VarChar(16)
+  status         RoomInviteStatus @default(PENDING)
+  pendingKey     String?          @unique @map("pending_key") @db.VarChar(64)
+  /// DIRECT conversation public_ref this invite was sent from, when any.
+  conversationRef String?         @map("conversation_ref") @db.Uuid
+  /// Live room id once the invitation completed (ephemeral live state, not a FK).
+  roomId         String?          @map("room_id") @db.VarChar(64)
+  expiresAt      DateTime         @map("expires_at") @db.Timestamptz(3)
+  resolvedAt     DateTime?        @map("resolved_at") @db.Timestamptz(3)
+  createdAt      DateTime         @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt      DateTime         @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  inviter User             @relation("RoomInviteInviter", fields: [inviterId], references: [id], onDelete: Cascade)
+  seats   RoomInviteSeat[]
+
+  @@index([inviterId, status])
+  @@index([status, expiresAt])
+  @@map("room_invites")
+}
+
+model RoomInviteSeat {
+  id          String               @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  inviteId    String               @map("invite_id") @db.Uuid
+  inviteeId   String               @map("invitee_id") @db.Uuid
+  status      RoomInviteSeatStatus @default(PENDING)
+  respondedAt DateTime?            @map("responded_at") @db.Timestamptz(3)
+  createdAt   DateTime             @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  invite  RoomInvite @relation(fields: [inviteId], references: [id], onDelete: Cascade)
+  invitee User       @relation("RoomInviteInvitee", fields: [inviteeId], references: [id], onDelete: Cascade)
+
+  @@unique([inviteId, inviteeId])
+  @@index([inviteeId, status])
+  @@map("room_invite_seats")
+}
+
+// ---------------------------------------------------------------------------
+// Safety: reports, evidence, moderation, penalties, appeals, feedback
+// ---------------------------------------------------------------------------
+
+/// A report by a member or a guest. `reporterGuestRef` / `targetGuestRef` are
+/// opaque, keyed references (never the guest nickname or session id). When a
+/// member account is deleted the reporter/target columns become NULL and the
+/// report is kept for safety history.
+model Report {
+  id               String           @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  publicRef        String           @unique @default(dbgenerated("gen_random_uuid()")) @map("public_ref") @db.Uuid
+  reporterUserId   String?          @map("reporter_user_id") @db.Uuid
+  reporterGuestRef String?          @map("reporter_guest_ref") @db.VarChar(64)
+  targetType       ReportTargetType @map("target_type")
+  targetUserId     String?          @map("target_user_id") @db.Uuid
+  targetGuestRef   String?          @map("target_guest_ref") @db.VarChar(64)
+  /// Opaque scoped reference to the reported thing (member public_ref, guest
+  /// opaque ref, or message public_ref).
+  targetRef        String           @map("target_ref") @db.VarChar(128)
+  category         ReportCategory
+  description      String           @db.VarChar(2000)
+  /// Short-lived room context the report was filed from (Phase 15); never a transcript.
+  roomRef          String?          @map("room_ref") @db.VarChar(64)
+  /// Reporter-bound idempotency key (`r:<reporterRef>:<submissionId>`): one report per submission.
+  dedupeKey        String?          @unique @map("dedupe_key") @db.VarChar(160)
+  status           ReportStatus     @default(PENDING)
+  ownerNotes       String?          @map("owner_notes") @db.VarChar(2000)
+  reviewedByUserId String?          @map("reviewed_by_user_id") @db.Uuid
+  reviewedAt       DateTime?        @map("reviewed_at") @db.Timestamptz(3)
+  resolvedAt       DateTime?        @map("resolved_at") @db.Timestamptz(3)
+  createdAt        DateTime         @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt        DateTime         @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  reporter   User?      @relation("ReportReporter", fields: [reporterUserId], references: [id], onDelete: SetNull)
+  targetUser User?      @relation("ReportTarget", fields: [targetUserId], references: [id], onDelete: SetNull)
+  reviewer   User?      @relation("ReportReviewer", fields: [reviewedByUserId], references: [id], onDelete: SetNull)
+  evidence   Evidence[]
+
+  @@index([status, createdAt])
+  @@index([targetUserId, createdAt])
+  @@index([reporterUserId, createdAt])
+  @@index([category, createdAt])
+  @@map("reports")
+}
+
+/// Only content the reporter explicitly selected. Inaccessible to ordinary
+/// users; owner-only review records reference it.
+model Evidence {
+  id        String       @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  reportId  String       @map("report_id") @db.Uuid
+  kind      EvidenceKind @default(TEXT)
+  content   String       @db.VarChar(4000)
+  sourceRef String?      @map("source_ref") @db.VarChar(128)
+  createdAt DateTime     @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  report Report @relation(fields: [reportId], references: [id], onDelete: Cascade)
+
+  @@index([reportId])
+  @@index([createdAt])
+  @@map("evidence")
+}
+
+/// Minimal moderation/owner-action record. `dedupeKey` makes retry handling
+/// (principal + message id + rule) idempotent at the database level.
+model ModerationEvent {
+  id              String           @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  targetUserId    String?          @map("target_user_id") @db.Uuid
+  guestRef        String?          @map("guest_ref") @db.VarChar(64)
+  actorUserId     String?          @map("actor_user_id") @db.Uuid
+  source          ModerationSource @default(AUTOMATED)
+  action          ModerationAction
+  ruleCode        String?          @map("rule_code") @db.VarChar(64)
+  ruleVersion     String?          @map("rule_version") @db.VarChar(16)
+  category        String?          @db.VarChar(32)
+  lifelinesBefore Int?             @map("lifelines_before")
+  lifelinesAfter  Int?             @map("lifelines_after")
+  penaltyId       String?          @map("penalty_id") @db.Uuid
+  dedupeKey       String?          @unique @map("dedupe_key") @db.VarChar(128)
+  metadata        Json?
+  createdAt       DateTime         @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  targetUser User?    @relation("ModerationTarget", fields: [targetUserId], references: [id], onDelete: SetNull)
+  actor      User?    @relation("ModerationActor", fields: [actorUserId], references: [id], onDelete: SetNull)
+  penalty    Penalty? @relation("PenaltyEvents", fields: [penaltyId], references: [id], onDelete: SetNull)
+
+  @@index([targetUserId, createdAt])
+  @@index([guestRef, createdAt])
+  @@index([action, createdAt])
+  @@map("moderation_events")
+}
+
+/// A sanction window against exactly one principal (member or opaque guest
+/// browser reference). 600-second automated penalties and owner-issued timed
+/// sanctions share this table; permanent bans live on User.status.
+model Penalty {
+  id             String           @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  publicRef      String           @unique @default(dbgenerated("gen_random_uuid()")) @map("public_ref") @db.Uuid
+  userId         String?          @map("user_id") @db.Uuid
+  guestRef       String?          @map("guest_ref") @db.VarChar(64)
+  source         ModerationSource
+  reason         String           @db.VarChar(200)
+  ruleCode       String?          @map("rule_code") @db.VarChar(64)
+  startsAt       DateTime         @default(now()) @map("starts_at") @db.Timestamptz(3)
+  expiresAt      DateTime         @map("expires_at") @db.Timestamptz(3)
+  liftedAt       DateTime?        @map("lifted_at") @db.Timestamptz(3)
+  liftedByUserId String?          @map("lifted_by_user_id") @db.Uuid
+  liftReason     String?          @map("lift_reason") @db.VarChar(200)
+  createdAt      DateTime         @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  user     User?             @relation("PenaltyUser", fields: [userId], references: [id], onDelete: Cascade)
+  liftedBy User?             @relation("PenaltyLiftedBy", fields: [liftedByUserId], references: [id], onDelete: SetNull)
+  events   ModerationEvent[] @relation("PenaltyEvents")
+  appeals  Appeal[]
+
+  @@index([userId, expiresAt])
+  @@index([guestRef, expiresAt])
+  @@index([expiresAt])
+  @@map("penalties")
+}
+
+model Appeal {
+  id               String       @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  publicRef        String       @unique @default(dbgenerated("gen_random_uuid()")) @map("public_ref") @db.Uuid
+  penaltyId        String?      @map("penalty_id") @db.Uuid
+  userId           String?      @map("user_id") @db.Uuid
+  guestRef         String?      @map("guest_ref") @db.VarChar(64)
+  message          String       @db.VarChar(2000)
+  status           AppealStatus @default(OPEN)
+  createdAt        DateTime     @default(now()) @map("created_at") @db.Timestamptz(3)
+  reviewedAt       DateTime?    @map("reviewed_at") @db.Timestamptz(3)
+  reviewedByUserId String?      @map("reviewed_by_user_id") @db.Uuid
+  resolutionNote   String?      @map("resolution_note") @db.VarChar(1000)
+
+  penalty    Penalty? @relation(fields: [penaltyId], references: [id], onDelete: SetNull)
+  // Phase 22: a member's own appeal is removed with the account; guest appeals stay.
+  user       User?    @relation("AppealUser", fields: [userId], references: [id], onDelete: Cascade)
+  reviewedBy User?    @relation("AppealReviewer", fields: [reviewedByUserId], references: [id], onDelete: SetNull)
+
+  @@index([status, createdAt])
+  @@index([userId])
+  @@index([penaltyId])
+  @@map("appeals")
+}
+
+/// Footer feedback (27). Guests and members may send; nickname is optional and
+/// self-entered. Deleted accounts leave the feedback but lose the link.
+model Feedback {
+  id               String           @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  publicRef        String           @unique @default(dbgenerated("gen_random_uuid()")) @map("public_ref") @db.Uuid
+  userId           String?          @map("user_id") @db.Uuid
+  guestRef         String?          @map("guest_ref") @db.VarChar(64)
+  nickname         String?          @db.VarChar(40)
+  rating           Int?
+  category         FeedbackCategory @default(GENERAL_FEEDBACK)
+  body             String           @db.VarChar(4000)
+  /// Author-bound idempotency key (`f:<authorRef>:<submissionId>`): one feedback per submission.
+  dedupeKey        String?          @unique @map("dedupe_key") @db.VarChar(160)
+  status           FeedbackStatus   @default(NEW)
+  createdAt        DateTime         @default(now()) @map("created_at") @db.Timestamptz(3)
+  reviewedAt       DateTime?        @map("reviewed_at") @db.Timestamptz(3)
+  reviewedByUserId String?          @map("reviewed_by_user_id") @db.Uuid
+  archivedAt       DateTime?        @map("archived_at") @db.Timestamptz(3)
+
+  user       User? @relation("FeedbackUser", fields: [userId], references: [id], onDelete: SetNull)
+  reviewedBy User? @relation("FeedbackReviewer", fields: [reviewedByUserId], references: [id], onDelete: SetNull)
+
+  @@index([status, createdAt])
+  @@index([category, createdAt])
+  @@index([rating])
+  @@map("feedback")
+}
+
+// ---------------------------------------------------------------------------
+// Games: durable settlement only. Live game state is ephemeral (Redis).
+// ---------------------------------------------------------------------------
+
+/// Settled game outcome. Unique (gameType, gameKey) makes settlement
+/// idempotent: the same live game can never be recorded twice.
+model GameResult {
+  id              String               @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  publicRef       String               @unique @default(dbgenerated("gen_random_uuid()")) @map("public_ref") @db.Uuid
+  gameType        GameType             @map("game_type")
+  gameKey         String               @map("game_key") @db.VarChar(64)
+  playerCount     Int                  @map("player_count")
+  status          GameSettlementStatus @default(COMPLETED)
+  conversationRef String?              @map("conversation_ref") @db.VarChar(64)
+  startedAt       DateTime?            @map("started_at") @db.Timestamptz(3)
+  endedAt         DateTime             @map("ended_at") @db.Timestamptz(3)
+  settledAt       DateTime             @default(now()) @map("settled_at") @db.Timestamptz(3)
+
+  participants GameParticipant[]
+  matchHistory MatchHistory[]
+
+  @@unique([gameType, gameKey])
+  @@index([gameType, settledAt])
+  @@index([settledAt])
+  @@map("game_results")
+}
+
+/// One seat per participant. `userId = NULL` means a guest seat (never
+/// durably identified) or a deleted member. Guests contribute only anonymous
+/// aggregate counts.
+model GameParticipant {
+  id           String      @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  gameResultId String      @map("game_result_id") @db.Uuid
+  userId       String?     @map("user_id") @db.Uuid
+  seat         Int
+  outcome      GameOutcome
+  rank         Int?
+  createdAt    DateTime    @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  gameResult GameResult @relation(fields: [gameResultId], references: [id], onDelete: Cascade)
+  user       User?      @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  @@unique([gameResultId, seat])
+  @@unique([gameResultId, rank])
+  @@index([userId, gameResultId])
+  @@map("game_participants")
+}
+
+/// Per-member history projection used for profile stats (games played, wins)
+/// and the match list. Derived from one GameResult at settlement time.
+model MatchHistory {
+  id           String      @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  userId       String      @map("user_id") @db.Uuid
+  gameResultId String      @map("game_result_id") @db.Uuid
+  gameType     GameType    @map("game_type")
+  outcome      GameOutcome
+  playerCount  Int         @map("player_count")
+  playedAt     DateTime    @map("played_at") @db.Timestamptz(3)
+
+  user       User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  gameResult GameResult @relation(fields: [gameResultId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, gameResultId])
+  @@index([userId, playedAt(sort: Desc)])
+  @@index([gameType, playedAt])
+  @@map("match_history")
+}
+
+// ---------------------------------------------------------------------------
+// Analytics rollups and append-only admin audit log
+// ---------------------------------------------------------------------------
+
+/// Daily aggregate bucket. `day` is the Asia/Dhaka calendar day label of the
+/// UTC event window. Anonymous aggregate metrics only (no user ids).
+model AnalyticsBucket {
+  id        String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  day       DateTime @db.Date
+  metric    String   @db.VarChar(48)
+  dimension String   @default("all") @db.VarChar(64)
+  value     BigInt   @default(0)
+  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  @@unique([day, metric, dimension])
+  @@index([metric, day])
+  @@map("analytics_buckets")
+}
+
+/// Append-only admin/owner audit trail. A database trigger rejects UPDATE and
+/// DELETE (see the phase_02 migration).
+model AdminAuditLog {
+  id          String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  actorUserId String?  @map("actor_user_id") @db.Uuid
+  action      String   @db.VarChar(64)
+  targetType  String?  @map("target_type") @db.VarChar(32)
+  targetRef   String?  @map("target_ref") @db.VarChar(128)
+  reason      String?  @db.VarChar(500)
+  requestId   String?  @map("request_id") @db.VarChar(64)
+  createdAt   DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  actor User? @relation("AuditActor", fields: [actorUserId], references: [id], onDelete: SetNull)
+
+  @@index([actorUserId, createdAt])
+  @@index([targetType, targetRef, createdAt])
+  @@index([createdAt])
+  @@map("admin_audit_logs")
+}
+
+// ---------------------------------------------------------------------------
+// Phase 21 metrics: durable event rows and daily rollups behind /admin and
+// /admin/analytics. Counting rules are documented in docs/METRICS.md.
+//  - member_activity_*: dedupe rows (day, user) so DAU/WAU/MAU and peak hours
+//    count each distinct member once no matter how many tabs or heartbeats.
+//  - metric_messages: one row per accepted message (channel, subject, message
+//    id). No body, nickname or guest identity is stored here.
+//  - match_wait_samples: one wait sample per finished queue (matched or
+//    abandoned) for p50/p95.
+//  - metric_daily_rollups: absolute per-day aggregates rebuilt idempotently
+//    from the event rows (same inputs -> same values).
+// ---------------------------------------------------------------------------
+
+/// One row per registered member per Asia/Dhaka day on which they held a
+/// live presence lease. Never holds guests.
+model MemberActivityDay {
+  day         DateTime @db.Date
+  userId      String   @map("user_id") @db.Uuid
+  firstSeenAt DateTime @default(now()) @map("first_seen_at") @db.Timestamptz(3)
+
+  user User @relation("MemberActivityDays", fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([day, userId])
+  @@index([userId, day])
+  @@map("member_activity_days")
+}
+
+/// Distinct active members per Asia/Dhaka hour (feeds the peak-hours chart).
+model MemberActivityHour {
+  day    DateTime @db.Date
+  hour   Int      @db.SmallInt
+  userId String   @map("user_id") @db.Uuid
+
+  user User @relation("MemberActivityHours", fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([day, hour, userId])
+  @@index([userId, day])
+  @@index([day, hour])
+  @@map("member_activity_hours")
+}
+
+/// One accepted, delivered message counted exactly once per (channel, subject,
+/// message id). `subject_id` is the internal room id or conversation id and is
+/// never returned by an owner endpoint; no message text is stored.
+model MetricMessage {
+  id         String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  channel    String   @db.VarChar(16)
+  subjectId  String   @map("subject_id") @db.VarChar(96)
+  messageId  String   @map("message_id") @db.VarChar(96)
+  day        DateTime @db.Date
+  hour       Int      @db.SmallInt
+  acceptedAt DateTime @map("accepted_at") @db.Timestamptz(3)
+
+  @@unique([channel, subjectId, messageId])
+  @@index([day, channel])
+  @@index([acceptedAt])
+  @@map("metric_messages")
+}
+
+/// One finished queue wait (the principal was matched or left/abandoned).
+/// Feeds average, p50 and p95; no principal is stored.
+model MatchWaitSample {
+  id        String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  roomType  String   @map("room_type") @db.VarChar(8)
+  outcome   String   @db.VarChar(12)
+  waitMs    Int      @map("wait_ms")
+  day       DateTime @db.Date
+  hour      Int      @db.SmallInt
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  @@index([day, roomType, outcome])
+  @@index([createdAt])
+  @@map("match_wait_samples")
+}
+
+/// Absolute daily aggregate rebuilt idempotently from the event rows above.
+/// `day` is the Asia/Dhaka calendar day the events belong to.
+model MetricDailyRollup {
+  day       DateTime @db.Date
+  metric    String   @db.VarChar(48)
+  dimension String   @default("all") @db.VarChar(64)
+  value     BigInt   @default(0)
+  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  @@id([day, metric, dimension])
+  @@index([metric, day])
+  @@map("metric_daily_rollups")
+}

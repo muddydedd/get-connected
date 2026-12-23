@@ -1,0 +1,118 @@
+/*
+ * Design tokens (Phase 04, P04.02).
+ *
+ * Values are the final computed cascade of design/html/reference.css
+ * (lines 55-70 win over the earlier historical declarations). The default
+ * (:root) is Crimson Night; the three other themes are selected by
+ * `data-theme` on <html>, which the inline boot script sets before first
+ * paint (see src/lib/boot-script.ts).
+ */
+
+:root {
+  /* Type stacks. Jersey 10 / DM Sans / IBM Plex Mono / Silkscreen are the
+     bundled Latin faces; the Bengali stack is only consulted for glyphs the
+     bundled faces do not contain (Bangla names, majors, nicknames). */
+  --font-bengali:
+    'Noto Sans Bengali', 'Noto Sans Bengali UI', 'Nirmala UI', 'Vrinda', 'Shonar Bangla', 'Mukti',
+    sans-serif;
+  --font-display: 'Jersey 10', 'Silkscreen', var(--font-bengali);
+  --font-sans: 'DM Sans', var(--font-bengali);
+  --font-mono: 'IBM Plex Mono', var(--font-bengali);
+  --font-pixel: 'Silkscreen', 'IBM Plex Mono', var(--font-bengali);
+  /* Reference `S`: chess board coordinates (Phase 19, screen 12). */
+  --font-ui: 'Space Grotesk', var(--font-bengali);
+
+  /* Crimson Night (default). */
+  color-scheme: dark;
+  --bg: #101013;
+  --box: #19191d;
+  --soft: #222227;
+  --txt: #ece9e6;
+  --m: #a9a6ae;
+  --line: #2c2b31;
+  --accent: #e5949e;
+  --hot: #a34956;
+  --on: white;
+  --green: #9cb7a3;
+  --tint: #d491980e;
+  --main-text: white;
+  --backdrop: #050508a8;
+  --focus-ring: var(--accent);
+  --danger: #f0959d;
+
+  /* Geometry shared across themes. */
+  --radius-control: 6px;
+  --radius-frame: 10px;
+  --head-h: 92px;
+  --head-inset: 76px;
+  --content-max: 1288px;
+  --tap: 44px;
+
+  /* Motion curves (Phase 05 studio-glass effects): a long, soft deceleration
+     for light and fades, and a light spring for lifts, pops and tilts. The
+     global reduced-motion rule collapses every duration to 0.01ms. */
+  --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --spring: cubic-bezier(0.34, 1.4, 0.64, 1);
+
+  /* Paper grain for the ambient texture layer and dialog glass. Light themes
+     use dark speckles, dark themes light ones. The noise is an inline SVG
+     turbulence tile (180px, seamless) - no network request, no image file. */
+  --grain-light: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .62 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+  --grain-dark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .62 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+  --grain: var(--grain-light);
+  --grain-opacity: 0.085;
+  --ambient-glow: color-mix(in srgb, var(--accent) 11%, transparent);
+  --ambient-wash: color-mix(in srgb, var(--hot) 9%, transparent);
+}
+
+html[data-theme='SAKURA_PINK'] {
+  color-scheme: light;
+  --bg: #fff8fa;
+  --box: #f9ebf1;
+  --soft: #f4e6eb;
+  --txt: #38232e;
+  --m: #795f6c;
+  --line: #ebdee4;
+  --accent: #98576f;
+  --hot: #86465f;
+  --green: #0d9568;
+  --danger: #a1283c;
+  --grain: var(--grain-dark);
+  --grain-opacity: 0.075;
+}
+
+html[data-theme='MONOCHROME'] {
+  color-scheme: dark;
+  --hot: #fafafa;
+  --accent: #ddd;
+  --on: black;
+  --tint: #ffffff14;
+  --main-text: #16161a;
+  --grain-opacity: 0.07;
+  --ambient-glow: #ffffff12;
+  --ambient-wash: #ffffff0a;
+}
+
+/* The reference applies grayscale to the whole page for Monochrome. */
+html[data-theme='MONOCHROME'] body {
+  filter: grayscale(1);
+}
+
+html[data-theme='PURE_LIGHT'] {
+  color-scheme: light;
+  --bg: #fbfaf9;
+  --box: #f2f1f0;
+  --soft: #eae9e6;
+  --txt: #28272b;
+  --m: #696970;
+  --line: #d8d7da;
+  --accent: #313138;
+  --hot: #343438;
+  --green: #0d9568;
+  --tint: #272c4211;
+  --danger: #a1283c;
+  --grain: var(--grain-dark);
+  --grain-opacity: 0.075;
+  --ambient-glow: color-mix(in srgb, #8a6a3d 10%, transparent);
+  --ambient-wash: color-mix(in srgb, #8a6a3d 7%, transparent);
+}

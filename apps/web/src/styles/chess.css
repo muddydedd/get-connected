@@ -1,0 +1,861 @@
+/*
+ * Chess screen (Phase 19, UI19; reference 12) and the approved flat board.
+ *
+ *  - the 988px play area: a 576px left column (Black's strip above the board,
+ *    the approved 576px board of 72px cells, White's strip below it) and an
+ *    89px gutter to the conversation column on the right (title, time
+ *    control, status, move pairs, Offer draw / Resign, chat, composer);
+ *  - the board art itself is drawn from the authoritative FEN in
+ *    components/chess/ChessBoard.tsx: light cells #eed9bd, dark cells #855f61,
+ *    last-move cells #bd8277, solid black glyphs (U+265A-U+265F) coloured
+ *    #201b24 / #fff8ec with a 1px stroke, empty cells in their row's ink, and
+ *    12px Space Grotesk rank/file coordinates (the reference `S` face);
+ *  - live cues (selection, legal targets, check, promotion picker) only ever
+ *    appear in interactive play; the resting fixture renders the art alone;
+ *  - the lazy Three.js layer (`lib/engines/chess.ts`) draws one raised move
+ *    slab over the board for an actual accepted move and nothing at rest.
+ */
+
+/* --------------------------------------------------------------- nav row */
+
+.chess-nav {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.chess-soundbtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--m);
+}
+
+.chess-soundbtn:hover {
+  color: var(--txt);
+}
+
+.chess-soundbtn svg {
+  fill: var(--m);
+}
+
+/* --------------------------------------------------------------- play area */
+
+.chess-page {
+  width: 988px;
+  max-width: 100%;
+  margin: auto;
+  padding: 62px 0 60px;
+}
+
+.chess-grid {
+  display: grid;
+  grid-template-columns: 576px 1fr;
+  gap: 89px;
+  align-items: stretch;
+}
+
+.chess-main {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+.chess-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.chess-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-width: 0;
+}
+
+.chess-col {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  min-width: 0;
+}
+
+.chess-grow {
+  flex: 1;
+  min-width: 0;
+}
+
+/* ------------------------------------------------------------- player strips */
+
+.chess-strip {
+  min-height: 37px;
+  flex: none;
+}
+
+.chess-strip__name {
+  overflow-wrap: anywhere;
+}
+
+.chess-strip__tag {
+  font-size: 0.86em;
+  font-weight: 550;
+}
+
+.chess-captured {
+  display: inline-flex;
+  align-items: center;
+  gap: 0;
+  color: var(--m);
+  font:
+    20px/1 'Segoe UI Symbol',
+    'Noto Sans Symbols 2',
+    'DejaVu Sans',
+    sans-serif;
+  letter-spacing: -3px;
+  padding-right: 3px;
+}
+
+/* The active clock (reference 12 `div.tag.sel`): in reference.css the later
+   `.tag{background:var(--soft)}` rule wins over `.sel{background:var(--tint)}`,
+   so the approved pill keeps the soft fill with accent ink and the tinted
+   hairline. Keep that look here rather than the generic accent tint. */
+.tag.sel[data-chess-clock] {
+  background: var(--soft);
+}
+
+.chess-clock--low {
+  color: var(--accent);
+}
+
+/* --------------------------------------------------------------- the board */
+
+.chess-board-wrap {
+  position: relative;
+  width: 576px;
+  max-width: 100%;
+  flex: none;
+}
+
+.chess-board {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 0;
+  width: 576px;
+  max-width: 100%;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.chess-cell {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 72px;
+  font:
+    54px/1 'Segoe UI Symbol',
+    'Noto Sans Symbols 2',
+    'DejaVu Sans',
+    sans-serif;
+  color: var(--chess-ink, #201b24);
+  -webkit-text-stroke: 1px var(--chess-stroke, #110c14);
+  text-shadow: 0 3px 1px #0004;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.chess-cell--light {
+  background: #eed9bd;
+}
+
+.chess-cell--dark {
+  background: #855f61;
+}
+
+.chess-cell--last {
+  background: #bd8277;
+}
+
+/* Pieces take their own colour's ink; empty cells keep the row's ink so the
+   resting art is exactly the reference (ranks 8-5 dark, ranks 4-1 light). */
+.chess-cell--ink-b {
+  --chess-ink: #201b24;
+  --chess-stroke: #110c14;
+}
+
+.chess-cell--ink-w {
+  --chess-ink: #fff8ec;
+  --chess-stroke: #56424a;
+}
+
+.chess-coord {
+  pointer-events: none;
+}
+
+/* Live cues (interactive play only). */
+
+.chess-cell[data-interactive='true'] {
+  cursor: pointer;
+}
+
+.chess-cell[data-movable='true'] {
+  cursor: grab;
+}
+
+.chess-cell:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -3px;
+  z-index: 2;
+}
+
+.chess-cell--selected {
+  box-shadow: inset 0 0 0 4px var(--accent);
+}
+
+.chess-cell--target::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 20px;
+  height: 20px;
+  margin: -10px 0 0 -10px;
+  border-radius: 50%;
+  background: rgb(16 16 19 / 38%);
+  box-shadow: 0 0 0 2px rgb(236 233 230 / 30%);
+  pointer-events: none;
+}
+
+.chess-cell--capture::after {
+  content: '';
+  position: absolute;
+  inset: 5px;
+  border: 5px solid rgb(16 16 19 / 38%);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.chess-cell--check {
+  background: #c2515d;
+}
+
+.chess-cell--check::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 50%, rgb(255 110 110 / 55%), transparent 72%);
+  pointer-events: none;
+}
+
+/* Promotion picker: four choices offered by the server. */
+
+.chess-promo {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  background: rgb(16 16 19 / 72%);
+}
+
+.chess-promo__box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 18px 20px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--box);
+}
+
+.chess-promo__title {
+  color: var(--txt);
+}
+
+.chess-promo__options {
+  display: flex;
+  gap: 10px;
+}
+
+.chess-promo__btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  width: 76px;
+  padding: 8px 0 6px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--soft);
+  cursor: pointer;
+  font:
+    44px/1 'Segoe UI Symbol',
+    'Noto Sans Symbols 2',
+    'DejaVu Sans',
+    sans-serif;
+}
+
+.chess-promo__btn:hover,
+.chess-promo__btn:focus-visible {
+  border-color: var(--accent);
+}
+
+.chess-promo__btn--w {
+  color: #fff8ec;
+  -webkit-text-stroke: 1px #56424a;
+}
+
+.chess-promo__btn--b {
+  color: #201b24;
+  -webkit-text-stroke: 1px #9a8f95;
+}
+
+.chess-promo__btn small {
+  -webkit-text-stroke: 0;
+  color: var(--m);
+  font-size: 11px;
+}
+
+/* In-room stage: the same approved board at rail width, with the compact
+   Rotate / draw-action row under it. */
+.game-board--chess {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.game-board__chess {
+  width: 100%;
+  max-width: 576px;
+  margin: 0 auto;
+  container-type: inline-size;
+}
+
+.game-board__chess .chess-board-wrap,
+.game-board__chess .chess-board {
+  width: 100%;
+}
+
+.game-board__chess .chess-cell {
+  height: auto;
+  aspect-ratio: 1 / 1;
+  font-size: clamp(14px, 9.4cqw, 54px);
+}
+
+.game-board__chess .chess-coord {
+  font-size: clamp(7px, 2.1cqw, 12px) !important;
+}
+
+.game-actions--chess {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.game-rotate {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.chess-alerts {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+/* Lazy Three.js motion layer: empty and transparent at rest. */
+
+.chess-engine-host {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: 10px;
+}
+
+/* --------------------------------------------------------------- side column */
+
+.chess-side {
+  display: flex;
+  flex-direction: column;
+  gap: 29px;
+  min-width: 0;
+  min-height: 100%;
+  align-self: stretch;
+}
+
+.chess-side__titles {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.chess-side__titles h2 {
+  overflow-wrap: anywhere;
+}
+
+.chess-info {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+}
+
+.chess-action {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--m);
+  font-size: 14px;
+}
+
+.chess-actionbtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--m);
+  font-family: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.chess-actionbtn:hover:not(:disabled),
+.chess-actionbtn:focus-visible {
+  color: var(--txt);
+}
+
+.chess-actionbtn:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.chess-actionbtn[data-tone='accent'] {
+  color: var(--accent);
+}
+
+.chess-flipbtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--txt);
+  cursor: pointer;
+}
+
+.chess-flipbtn:hover {
+  color: var(--accent);
+}
+
+.chess-live {
+  color: var(--m);
+  font-size: 14px;
+}
+
+.chess-inline-note {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-control);
+  background: var(--box);
+  color: var(--m);
+  font-size: 14px;
+}
+
+.chess-inline-note[data-tone='error'] {
+  border-color: color-mix(in srgb, var(--danger) 55%, var(--line));
+  color: var(--txt);
+}
+
+.chess-inline-note[data-tone='check'] {
+  border-color: color-mix(in srgb, var(--accent) 55%, var(--line));
+  color: var(--txt);
+}
+
+.chess-drawbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 9px;
+  color: var(--txt);
+  font-size: 14px;
+}
+
+.chess-allmoves {
+  min-width: 0;
+  color: var(--m);
+}
+
+.chess-allmoves summary {
+  cursor: pointer;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: -0.2px;
+}
+
+.chess-allmoves ol {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-height: 168px;
+  margin: 8px 0 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: -0.2px;
+}
+
+.chess-chat {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  min-width: 0;
+}
+
+.chess-chat__head h3 {
+  font-size: 30px;
+}
+
+.chess-chat__head svg {
+  fill: currentColor;
+}
+
+/* The resting conversation column is a plain flex column (reference 12); the
+   live screen adds scrolling for long conversations only. */
+.chess-chat__log {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  min-width: 0;
+}
+
+.chess-chat__log--live {
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.chess-msg {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  font-size: 16px;
+  line-height: 1.35;
+}
+
+.chess-msg small {
+  flex: none;
+  white-space: nowrap;
+}
+
+.chess-msg__body {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.chess-msg[data-pending='true'] {
+  opacity: 0.6;
+}
+
+.chess-msg[data-failed='true'] .chess-msg__body {
+  color: var(--danger);
+}
+
+.chess-composer {
+  width: 100%;
+}
+
+.chess-composer input {
+  flex: 1;
+  min-width: 0;
+  height: 47px;
+  padding: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--txt);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: inherit;
+}
+
+.chess-composer input::placeholder {
+  color: var(--m);
+  opacity: 1;
+}
+
+.chess-composer__send {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  padding: 0;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--m);
+}
+
+.chess-composer__send:hover {
+  color: var(--txt);
+}
+
+.chess-composer__send:disabled {
+  opacity: 0.45;
+}
+
+/* --------------------------------------------------------------- time picker */
+
+.chess-clockpick {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.chess-clockpick legend {
+  padding: 0;
+  color: var(--m);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  letter-spacing: -0.2px;
+}
+
+.chess-clockpick__options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.chess-clockpick__opt {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 34px;
+  padding: 0 11px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--box);
+  color: var(--m);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.chess-clockpick__opt input {
+  margin: 0;
+  accent-color: var(--accent);
+}
+
+.chess-clockpick__opt[data-selected='true'] {
+  border-color: color-mix(in srgb, var(--accent) 55%, var(--line));
+  background: var(--tint);
+  color: var(--txt);
+}
+
+.chess-clockpick:disabled .chess-clockpick__opt {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.chess-clockbadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--m);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  letter-spacing: -0.2px;
+}
+
+/* --------------------------------------------------------------- live states */
+
+.chess-frame {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  width: 600px;
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 62px 0 60px;
+}
+
+.chess-frame--wide {
+  width: 720px;
+}
+
+.chess-frame h2 {
+  overflow-wrap: anywhere;
+}
+
+.chess-frame__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.chess-lobby-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chess-lobby-list li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  justify-content: space-between;
+}
+
+.chess-lobby-list__who {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.chess-result {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+.chess-result__headline {
+  font-family: var(--font-display);
+  font-size: 49px;
+  font-weight: 400;
+  line-height: 1;
+}
+
+.chess-result__reason {
+  text-transform: capitalize;
+}
+
+.chess-standings {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chess-standings__row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.chess-standings__rank {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  flex: none;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--soft);
+  color: var(--m);
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+
+.chess-standings__name {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* --------------------------------------------------------------- responsive */
+
+@media (max-width: 1060px) {
+  .chess-page {
+    width: 100%;
+    padding: 28px 20px 44px;
+  }
+
+  .chess-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
+
+  .chess-main {
+    width: 100%;
+    max-width: 576px;
+    margin: 0 auto;
+  }
+
+  .chess-board-wrap,
+  .chess-board {
+    width: 100%;
+  }
+}
+
+@media (max-width: 620px) {
+  .chess-cell {
+    height: auto;
+    aspect-ratio: 1 / 1;
+    font-size: clamp(22px, 9.4vw, 54px);
+    -webkit-text-stroke-width: 0.75px;
+  }
+
+  .chess-cell--selected {
+    box-shadow: inset 0 0 0 3px var(--accent);
+  }
+
+  .chess-cell--target::after {
+    width: 14px;
+    height: 14px;
+    margin: -7px 0 0 -7px;
+  }
+
+  .chess-cell--capture::after {
+    inset: 3px;
+    border-width: 3px;
+  }
+
+  .chess-promo__options {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .chess-promo__btn {
+    width: 64px;
+    font-size: 36px;
+  }
+}

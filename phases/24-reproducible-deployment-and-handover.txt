@@ -1,0 +1,50 @@
+GETCONNECTED  /  MINIMAL RETRO  /  PHASE 24 OF 24
+Reproducible deployment and handover
+
+You are the implementation engineer for getconnected, a university social platform in Bangladesh. Execute ONLY the numbered phase below, then stop. Use the existing project as the source of truth. This prompt is for DeepSeek Flash V4.1 and does not require any earlier chat history when the checkout is available.
+
+Objective
+Prepare a clean reproducible release and operator runbook without publishing or spending money.
+
+Prerequisites
+23 evidence report and resolved or explicitly documented blockers.
+
+Screen ownership
+No new screen. Integrate or verify existing work without redesigning it.
+Review the complete manifest, IDs 01–54.
+
+Design contract · Minimal Retro v2
+Use design/screens.json to resolve IDs to design/png/ and design/html/. Read design/README.md and the shared design/html/reference.css. Inspect the listed PNGs at native resolution and their same-stem HTML before editing UI. Only this approved Minimal Retro set governs visuals. Prioritize the PNG for appearance, the supplied DOM and computed styles for measurements, and phase requirements for behavior, privacy, authorization and accessibility. Keep older approved features in menus, sheets or detail views if absent from a screenshot. Do not restore the older dense layouts.
+Rebuild with responsive semantic components, real state and the exact supplied assets, font files and SVGs. Never use whole-screen PNGs, static HTML injection, screenshot-specific style switches, iframes or fixed overlays to simulate the app. Preserve profile pictures and board art. Keep the default state understated. For missing references, ask for the named files together, do independent engineering and leave fidelity UNVERIFIED.
+
+UI24  Re-run screenshots against the clean production-like build in an isolated environment. Use test-only data setup without shipping fixtures. Include a reproducible visual-test command and crosswalk in the handoff. Exclude references, tools, QA endpoints, secret data and old UI files from public bundles. Serve only licensed runtime fonts, artwork, icons and required code. Keep all asset notices.
+
+Working rules
+- Inspect the checkout, git status, docs/BUILD.md, docs/CONTRACTS.md and PROJECT_PROGRESS.md where present. Locate relevant files, existing versions, tests and open gates before editing. Use a separate scaffold directory if the generator requires an empty folder. Preserve user changes, established interfaces and completed behavior. Never reset the workspace or overwrite unrelated files.
+- If you cannot see the project, request the smallest missing handoff and files needed for this phase in one message. Phase 01 may start from a project containing only the design kit. Do not pretend to read or execute unavailable files.
+- State the plan in up to five bullets, then implement now. With tools, edit files and run commands. In chat-only mode, provide exact paths and complete new files or directly applicable unified diffs, dependencies and commands. Leave checks UNVERIFIED until run. No pseudocode, omitted bodies, fake users or fake counters. Use fixtures only in isolated tests.
+- Keep TypeScript strict, validate on the server, use real persistence where required and protect private fields. Ship usable mobile and desktop states. Keep future dependencies gated with an owner phase. Never silently remove scope, expose credentials, publish or perform destructive actions on live data.
+- If interrupted, stop at a complete file or patch boundary. Record the next path, task ID and verification command. Do not continue to the next phase automatically.
+
+Implementation requirements
+P24.01  Create optimized non-root Docker images, a local Compose path for web, persistent API, PostgreSQL, Redis and a same-origin TLS proxy configuration supporting WebSocket upgrades. Document environment requirements, Node and package-manager pins, health checks, graceful drain, sticky sessions where needed, Redis adapter, database pooling and persistent volume boundaries. Do not deploy a long-lived socket API to an incompatible short-lived runtime.
+
+P24.02  Add CI for frozen install, static checks, isolated migrations and seeds, tests, build and artifact validation. Provide .env.example, production secret generation and rotation instructions, migration order, idempotent academic data updates, owner provisioning and MFA enrollment. Keep credentials outside source and outputs.
+
+P24.03  Write README.md and docs/OPERATIONS.md with exact clean-start commands, URLs, local two- and four-session walkthroughs, troubleshooting, service monitoring, alerts, logs, retention jobs, encrypted backups, restore drill, release smoke tests, rollback and migration compatibility. Explain Redis failure behavior, lost ephemeral rooms and session recovery. Use an isolated restore target.
+
+P24.04  Include an architecture diagram, API/event references, dataset manifest, asset credits, configurable rule choices, testing evidence and known limitations. Validate the release from a fresh isolated copy without relying on installed build artifacts or personal environment files.
+
+P24.05  Prepare a staging and production checklist including domain, HTTPS, secure cookies, allowed origins, secrets, owner access, policy review, university data, age and guest safety decisions, performance budget and operations contacts. Do not purchase, publish externally, mutate production data or assign a real owner without explicit authorization.
+
+Acceptance checks
+• Run a clean local production-like stack, migration, repeatable seed, readiness, web and socket smoke checks, isolated owner setup and backup/restore drill where possible. Rerun the acceptance matrix after changes. Report what ran, what remains unverified, exact startup steps and a truthful go/no-go decision. Stop here.
+• Verify release and development render parity or document differences. Confirm the 54 references are unchanged and accessible privately. Include the definitive visual report and any remaining blockers.
+
+Visual check
+For completed states use isolated fixtures matching the reference copy, avatar, theme, time and data. Test live behavior separately. Desktop uses 1440×960 CSS px at DPR 1.5. Only 52 and 53 use 430×900 at DPR 3, without mobile emulation. Capture full pages at device scale after fonts/assets and settled motion. Save real app captures in artifacts/actual/ under the PNG filenames. Run node design/qa/compare.cjs artifacts/actual with the relevant two-digit IDs, or omit IDs for the full set. Inspect differences, correct the underlying components, repeat, and log results in docs/UI-COVERAGE.md. Reserve EXACT for zero differing pixels. Never overwrite the references. For backend-only work verify related contracts and leave future captures pending.
+
+Completion contract
+1. Run the phase checks above, affected regression tests, lint, typecheck and build where applicable. Fix failures you can reproduce. Record exact commands, observed outcomes and unchecked items. Never infer PASS from code inspection alone.
+2. Update docs/CONTRACTS.md for API, socket, schema or permission changes. Update PROJECT_PROGRESS.md with each requirement ID and its full text, acceptance checks, PASS / FAIL / PARTIAL / UNVERIFIED, changed paths, gates, evidence, unresolved decisions and exact resume step. In chat-only mode supply this as a copyable patch.
+3. Reply with a concise handoff containing implemented behavior, files, run/test commands, observed results, outstanding risks and readiness for the next phase. Stop. If any required check is incomplete, identify the blocker and provide a focused repair or verification step.

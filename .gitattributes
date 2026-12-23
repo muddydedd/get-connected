@@ -1,0 +1,31 @@
+# Normalise text to LF in the repository, whatever the committer's OS or
+# git core.autocrlf setting. The Docker image runs bash scripts
+# (docker/entrypoint.sh) and a CRLF checkout breaks them on Linux.
+* text=auto eol=lf
+
+# Shell scripts and Docker/CI files must stay LF even if a Windows editor
+# saves them with CRLF.
+*.sh text eol=lf
+Dockerfile text eol=lf
+*.mjs text eol=lf
+*.cjs text eol=lf
+*.ts text eol=lf
+*.tsx text eol=lf
+*.yaml text eol=lf
+*.yml text eol=lf
+
+# Binary assets: never touch line endings.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.ico binary
+*.woff binary
+*.woff2 binary
+*.ttf binary
+*.otf binary
+*.wasm binary
+*.zip binary
+*.gz binary
+*.db binary
+*.sqlite binary

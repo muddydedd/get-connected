@@ -1,0 +1,629 @@
+{
+  "version": 1,
+  "note": "Generic subject catalog (P03.04). These are fields of study, not institution-specific offerings. Departments are attached to a university only when verified or when a member submits a validated custom major.",
+  "majors": [
+    {
+      "slug": "cse",
+      "name": "Computer Science and Engineering",
+      "shortName": "CSE",
+      "category": "Engineering & Technology",
+      "aliases": ["computer science and engineering", "cse", "computer engineering"]
+    },
+    {
+      "slug": "eee",
+      "name": "Electrical and Electronic Engineering",
+      "shortName": "EEE",
+      "category": "Engineering & Technology",
+      "aliases": ["eee", "electrical engineering", "electronic engineering"]
+    },
+    {
+      "slug": "swe",
+      "name": "Software Engineering",
+      "shortName": "SWE",
+      "category": "Engineering & Technology",
+      "aliases": ["swe", "software"]
+    },
+    {
+      "slug": "ce",
+      "name": "Civil Engineering",
+      "shortName": "CE",
+      "category": "Engineering & Technology",
+      "aliases": ["ce", "civil"]
+    },
+    {
+      "slug": "me",
+      "name": "Mechanical Engineering",
+      "shortName": "ME",
+      "category": "Engineering & Technology",
+      "aliases": ["me", "mechanical"]
+    },
+    {
+      "slug": "te",
+      "name": "Textile Engineering",
+      "shortName": "TE",
+      "category": "Engineering & Technology",
+      "aliases": ["te", "textile", "textiles"]
+    },
+    {
+      "slug": "che",
+      "name": "Chemical Engineering",
+      "shortName": "ChE",
+      "category": "Engineering & Technology",
+      "aliases": ["che", "chemical engineering"]
+    },
+    {
+      "slug": "ipe",
+      "name": "Industrial and Production Engineering",
+      "shortName": "IPE",
+      "category": "Engineering & Technology",
+      "aliases": ["ipe", "industrial engineering", "production engineering"]
+    },
+    {
+      "slug": "ete",
+      "name": "Electronics and Telecommunication Engineering",
+      "shortName": "ETE",
+      "category": "Engineering & Technology",
+      "aliases": ["ete", "electronics", "telecommunication"]
+    },
+    {
+      "slug": "rme",
+      "name": "Robotics and Mechatronics Engineering",
+      "shortName": "RME",
+      "category": "Engineering & Technology",
+      "aliases": ["rme", "robotics", "mechatronics"]
+    },
+    {
+      "slug": "arch",
+      "name": "Architecture",
+      "shortName": "Arch",
+      "category": "Engineering & Technology",
+      "aliases": ["architecture", "b.arch", "arch"]
+    },
+    {
+      "slug": "name",
+      "name": "Naval Architecture and Marine Engineering",
+      "shortName": "NAME",
+      "category": "Engineering & Technology",
+      "aliases": ["naval architecture", "marine engineering", "name"]
+    },
+    {
+      "slug": "mse",
+      "name": "Materials Science and Engineering",
+      "shortName": "MSE",
+      "category": "Engineering & Technology",
+      "aliases": ["mse", "materials science", "materials engineering"]
+    },
+    {
+      "slug": "aero",
+      "name": "Aeronautical and Aerospace Engineering",
+      "shortName": "Aero",
+      "category": "Engineering & Technology",
+      "aliases": ["aeronautical engineering", "aerospace engineering", "aero"]
+    },
+    {
+      "slug": "pme",
+      "name": "Petroleum and Mining Engineering",
+      "shortName": "PME",
+      "category": "Engineering & Technology",
+      "aliases": ["petroleum engineering", "mining engineering", "pme"]
+    },
+    {
+      "slug": "leather",
+      "name": "Leather Engineering",
+      "shortName": "LE",
+      "category": "Engineering & Technology",
+      "aliases": ["leather", "leather technology", "le"]
+    },
+    {
+      "slug": "surveying",
+      "name": "Surveying Engineering",
+      "shortName": "SE",
+      "category": "Engineering & Technology",
+      "aliases": ["surveying", "geomatics"]
+    },
+
+    {
+      "slug": "cs",
+      "name": "Computer Science",
+      "shortName": "CS",
+      "category": "Data & Computing",
+      "aliases": ["cs", "computer science", "computing"]
+    },
+    {
+      "slug": "ds",
+      "name": "Data Science",
+      "shortName": "DS",
+      "category": "Data & Computing",
+      "aliases": ["ds", "data science", "data analytics"]
+    },
+    {
+      "slug": "ai",
+      "name": "Artificial Intelligence",
+      "shortName": "AI",
+      "category": "Data & Computing",
+      "aliases": ["ai", "artificial intelligence", "machine learning"]
+    },
+    {
+      "slug": "cybersecurity",
+      "name": "Cybersecurity",
+      "shortName": "CySec",
+      "category": "Data & Computing",
+      "aliases": ["cybersecurity", "cyber security", "information security", "infosec"]
+    },
+    {
+      "slug": "it",
+      "name": "Information Technology",
+      "shortName": "IT",
+      "category": "Data & Computing",
+      "aliases": ["it", "information technology"]
+    },
+    {
+      "slug": "is",
+      "name": "Information Systems",
+      "shortName": "IS",
+      "category": "Data & Computing",
+      "aliases": ["is", "information systems", "mis"]
+    },
+
+    {
+      "slug": "bba",
+      "name": "Business Administration",
+      "shortName": "BBA",
+      "category": "Business & Economics",
+      "aliases": ["bba", "business administration", "business studies"]
+    },
+    {
+      "slug": "economics",
+      "name": "Economics",
+      "shortName": "Econ",
+      "category": "Business & Economics",
+      "aliases": ["economics", "econ", "economics and banking"]
+    },
+    {
+      "slug": "accounting",
+      "name": "Accounting",
+      "shortName": "Acc",
+      "category": "Business & Economics",
+      "aliases": ["accounting", "accountancy", "acc"]
+    },
+    {
+      "slug": "finance",
+      "name": "Finance",
+      "shortName": "Fin",
+      "category": "Business & Economics",
+      "aliases": ["finance", "banking and finance", "fin"]
+    },
+    {
+      "slug": "marketing",
+      "name": "Marketing",
+      "shortName": "Mkt",
+      "category": "Business & Economics",
+      "aliases": ["marketing", "mkt"]
+    },
+    {
+      "slug": "management",
+      "name": "Management",
+      "shortName": "Mgmt",
+      "category": "Business & Economics",
+      "aliases": ["management", "mgmt"]
+    },
+    {
+      "slug": "entrepreneurship",
+      "name": "Entrepreneurship",
+      "shortName": "Entr",
+      "category": "Business & Economics",
+      "aliases": ["entrepreneurship", "entrepreneur", "entr"]
+    },
+    {
+      "slug": "banking-insurance",
+      "name": "Banking and Insurance",
+      "shortName": "B&I",
+      "category": "Business & Economics",
+      "aliases": ["banking", "insurance", "banking and insurance"]
+    },
+    {
+      "slug": "hrm",
+      "name": "Human Resource Management",
+      "shortName": "HRM",
+      "category": "Business & Economics",
+      "aliases": ["hrm", "human resource management", "hr"]
+    },
+    {
+      "slug": "scm",
+      "name": "Supply Chain Management",
+      "shortName": "SCM",
+      "category": "Business & Economics",
+      "aliases": ["scm", "supply chain", "supply chain management"]
+    },
+    {
+      "slug": "tourism",
+      "name": "Tourism and Hospitality Management",
+      "shortName": "THM",
+      "category": "Business & Economics",
+      "aliases": ["tourism", "hospitality", "hotel management", "thm"]
+    },
+
+    {
+      "slug": "english",
+      "name": "English",
+      "shortName": "Eng",
+      "category": "Arts, Humanities & Social Sciences",
+      "aliases": ["english", "english literature", "eng"]
+    },
+    {
+      "slug": "bangla",
+      "name": "Bengali",
+      "shortName": "Ban",
+      "category": "Arts, Humanities & Social Sciences",
+      "aliases": ["bangla", "bengali", "বাংলা"]
+    },
+    {
+      "slug": "ir",
+      "name": "International Relations",
+      "shortName": "IR",
+      "category": "Arts, Humanities & Social Sciences",
+      "aliases": ["ir", "international relations", "international studies"]
+    },
+    {
+      "slug": "psychology",
+      "name": "Psychology",
+      "shortName": "Psy",
+      "category": "Arts, Humanities & Social Sciences",
+      "aliases": ["psychology", "psy"]
+    },
+    {
+      "slug": "sociology",
+      "name": "Sociology",
+      "shortName": "Soc",
+      "category": "Arts, Humanities & Social Sciences",
+      "aliases": ["sociology", "soc"]
+    },
+    {
+      "slug": "media-communication",
+      "name": "Media and Communication",
+      "shortName": "MC",
+      "category": "Arts, Humanities & Social Sciences",
+      "aliases": [
+        "media",
+        "communication",
+        "journalism",
+        "mass communication",
+        "media and communication"
+      ]
+    },
+    {
+      "slug": "history",
+      "name": "History",
+      "shortName": "Hist",
+      "category": "Arts, Humanities & Social Sciences",
+      "aliases": ["history", "hist"]
+    },
+    {
+      "slug": "philosophy",
+      "name": "Philosophy",
+      "shortName": "Phil",
+      "category": "Arts, Humanities & Social Sciences",
+      "aliases": ["philosophy", "phil"]
+    },
+    {
+      "slug": "political-science",
+      "name": "Political Science",
+      "shortName": "PSc",
+      "category": "Arts, Humanities & Social Sciences",
+      "aliases": ["political science", "politics", "psc"]
+    },
+    {
+      "slug": "anthropology",
+      "name": "Anthropology",
+      "shortName": "Anth",
+      "category": "Arts, Humanities & Social Sciences",
+      "aliases": ["anthropology", "anth"]
+    },
+    {
+      "slug": "social-work",
+      "name": "Social Work",
+      "shortName": "SW",
+      "category": "Arts, Humanities & Social Sciences",
+      "aliases": ["social work", "social welfare"]
+    },
+    {
+      "slug": "fine-arts",
+      "name": "Fine Arts",
+      "shortName": "FA",
+      "category": "Arts, Humanities & Social Sciences",
+      "aliases": ["fine arts", "painting", "sculpture"]
+    },
+    {
+      "slug": "linguistics",
+      "name": "Linguistics",
+      "shortName": "Ling",
+      "category": "Arts, Humanities & Social Sciences",
+      "aliases": ["linguistics", "language studies", "ling"]
+    },
+    {
+      "slug": "music",
+      "name": "Music",
+      "shortName": "Mus",
+      "category": "Arts, Humanities & Social Sciences",
+      "aliases": ["music", "mus"]
+    },
+    {
+      "slug": "theatre",
+      "name": "Theatre and Performance Studies",
+      "shortName": "TPS",
+      "category": "Arts, Humanities & Social Sciences",
+      "aliases": ["theatre", "theater", "drama", "dramatics", "performance studies"]
+    },
+    {
+      "slug": "islamic-studies",
+      "name": "Islamic Studies",
+      "shortName": "ISL",
+      "category": "Arts, Humanities & Social Sciences",
+      "aliases": ["islamic studies", "islamic history and culture"]
+    },
+    {
+      "slug": "library-science",
+      "name": "Library and Information Science",
+      "shortName": "LIS",
+      "category": "Arts, Humanities & Social Sciences",
+      "aliases": ["library science", "information science", "lis"]
+    },
+
+    {
+      "slug": "math",
+      "name": "Mathematics",
+      "shortName": "Math",
+      "category": "Science & Mathematics",
+      "aliases": ["math", "maths", "mathematics"]
+    },
+    {
+      "slug": "physics",
+      "name": "Physics",
+      "shortName": "Phy",
+      "category": "Science & Mathematics",
+      "aliases": ["physics", "phy"]
+    },
+    {
+      "slug": "chemistry",
+      "name": "Chemistry",
+      "shortName": "Chem",
+      "category": "Science & Mathematics",
+      "aliases": ["chemistry", "chem"]
+    },
+    {
+      "slug": "statistics",
+      "name": "Statistics",
+      "shortName": "Stat",
+      "category": "Science & Mathematics",
+      "aliases": ["statistics", "stat", "applied statistics"]
+    },
+    {
+      "slug": "biotechnology",
+      "name": "Biotechnology",
+      "shortName": "Biotech",
+      "category": "Science & Mathematics",
+      "aliases": ["biotechnology", "biotech", "genetic engineering"]
+    },
+    {
+      "slug": "microbiology",
+      "name": "Microbiology",
+      "shortName": "Micro",
+      "category": "Science & Mathematics",
+      "aliases": ["microbiology", "micro"]
+    },
+    {
+      "slug": "biochemistry",
+      "name": "Biochemistry",
+      "shortName": "Biochem",
+      "category": "Science & Mathematics",
+      "aliases": ["biochemistry", "biochem", "molecular biology"]
+    },
+    {
+      "slug": "environmental-science",
+      "name": "Environmental Science",
+      "shortName": "Env",
+      "category": "Science & Mathematics",
+      "aliases": ["environmental science", "environmental studies", "env"]
+    },
+    {
+      "slug": "geology",
+      "name": "Geology",
+      "shortName": "Geol",
+      "category": "Science & Mathematics",
+      "aliases": ["geology", "geol", "earth science"]
+    },
+    {
+      "slug": "geography",
+      "name": "Geography",
+      "shortName": "Geog",
+      "category": "Science & Mathematics",
+      "aliases": ["geography", "geog", "environmental geography"]
+    },
+
+    {
+      "slug": "medicine",
+      "name": "Medicine",
+      "shortName": "MBBS",
+      "category": "Health & Life Sciences",
+      "aliases": ["medicine", "mbbs", "medical science"]
+    },
+    {
+      "slug": "pharmacy",
+      "name": "Pharmacy",
+      "shortName": "Pharm",
+      "category": "Health & Life Sciences",
+      "aliases": ["pharmacy", "pharm", "b.pharm", "pharm.d"]
+    },
+    {
+      "slug": "nursing",
+      "name": "Nursing",
+      "shortName": "Nsg",
+      "category": "Health & Life Sciences",
+      "aliases": ["nursing", "bsn", "nsg"]
+    },
+    {
+      "slug": "public-health",
+      "name": "Public Health",
+      "shortName": "MPH",
+      "category": "Health & Life Sciences",
+      "aliases": ["public health", "mph", "community medicine"]
+    },
+    {
+      "slug": "dental-surgery",
+      "name": "Dental Surgery",
+      "shortName": "BDS",
+      "category": "Health & Life Sciences",
+      "aliases": ["dentistry", "dental surgery", "bds"]
+    },
+    {
+      "slug": "physiotherapy",
+      "name": "Physiotherapy",
+      "shortName": "DPT",
+      "category": "Health & Life Sciences",
+      "aliases": ["physiotherapy", "physical therapy", "dpt"]
+    },
+    {
+      "slug": "nutrition",
+      "name": "Nutrition and Food Science",
+      "shortName": "NFS",
+      "category": "Health & Life Sciences",
+      "aliases": ["nutrition", "food science", "food technology", "nfs"]
+    },
+
+    {
+      "slug": "agriculture",
+      "name": "Agriculture",
+      "shortName": "BSc Ag",
+      "category": "Agriculture & Environment",
+      "aliases": ["agriculture", "agricultural science", "bsc ag"]
+    },
+    {
+      "slug": "agricultural-economics",
+      "name": "Agricultural Economics",
+      "shortName": "AgEcon",
+      "category": "Agriculture & Environment",
+      "aliases": ["agricultural economics", "agri economics", "agecon"]
+    },
+    {
+      "slug": "agronomy",
+      "name": "Agronomy",
+      "shortName": "Agron",
+      "category": "Agriculture & Environment",
+      "aliases": ["agronomy", "agron", "crop science"]
+    },
+    {
+      "slug": "horticulture",
+      "name": "Horticulture",
+      "shortName": "Hort",
+      "category": "Agriculture & Environment",
+      "aliases": ["horticulture", "hort"]
+    },
+    {
+      "slug": "animal-science",
+      "name": "Animal Science",
+      "shortName": "AnSci",
+      "category": "Agriculture & Environment",
+      "aliases": ["animal science", "animal husbandry", "poultry science"]
+    },
+    {
+      "slug": "fisheries",
+      "name": "Fisheries",
+      "shortName": "Fish",
+      "category": "Agriculture & Environment",
+      "aliases": ["fisheries", "aquaculture", "marine fisheries"]
+    },
+    {
+      "slug": "forestry",
+      "name": "Forestry",
+      "shortName": "For",
+      "category": "Agriculture & Environment",
+      "aliases": ["forestry", "forest science", "for"]
+    },
+    {
+      "slug": "veterinary-science",
+      "name": "Veterinary Science",
+      "shortName": "DVM",
+      "category": "Agriculture & Environment",
+      "aliases": ["veterinary", "veterinary science", "dvm"]
+    },
+
+    {
+      "slug": "law",
+      "name": "Law",
+      "shortName": "LLB",
+      "category": "Education & Law",
+      "aliases": ["law", "llb", "legal studies", "law and justice"]
+    },
+    {
+      "slug": "education",
+      "name": "Education",
+      "shortName": "Edu",
+      "category": "Education & Law",
+      "aliases": ["education", "b.ed", "m.ed", "edu"]
+    },
+    {
+      "slug": "physical-education",
+      "name": "Physical Education",
+      "shortName": "PE",
+      "category": "Education & Law",
+      "aliases": ["physical education", "sports science", "pe"]
+    },
+    {
+      "slug": "early-childhood",
+      "name": "Early Childhood Education",
+      "shortName": "ECE",
+      "category": "Education & Law",
+      "aliases": ["early childhood education", "early childhood", "ece"]
+    },
+
+    {
+      "slug": "fashion-design",
+      "name": "Fashion Design",
+      "shortName": "FD",
+      "category": "Design & Creative Arts",
+      "aliases": ["fashion design", "fashion technology", "apparel"]
+    },
+    {
+      "slug": "interior-architecture",
+      "name": "Interior Architecture",
+      "shortName": "IA",
+      "category": "Design & Creative Arts",
+      "aliases": ["interior architecture", "interior design", "ia"]
+    },
+    {
+      "slug": "film-television",
+      "name": "Film and Television",
+      "shortName": "FTV",
+      "category": "Design & Creative Arts",
+      "aliases": ["film", "television", "film and television", "cinema"]
+    },
+    {
+      "slug": "graphic-design",
+      "name": "Graphic Design",
+      "shortName": "GD",
+      "category": "Design & Creative Arts",
+      "aliases": ["graphic design", "visual communication", "gd"]
+    },
+    {
+      "slug": "urban-planning",
+      "name": "Urban and Regional Planning",
+      "shortName": "URP",
+      "category": "Design & Creative Arts",
+      "aliases": ["urban planning", "regional planning", "urp", "town planning"]
+    },
+    {
+      "slug": "aviation",
+      "name": "Aviation Studies",
+      "shortName": "AvS",
+      "category": "Design & Creative Arts",
+      "aliases": ["aviation", "aviation studies", "aeronautics"]
+    },
+    {
+      "slug": "maritime",
+      "name": "Maritime Studies",
+      "shortName": "MarS",
+      "category": "Design & Creative Arts",
+      "aliases": ["maritime", "maritime studies", "nautical science"]
+    }
+  ]
+}

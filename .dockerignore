@@ -1,0 +1,45 @@
+# Never part of a deploy image or build context:
+# read-only design kit, phase prompts, helper material, archives, local data.
+design/
+Archive/
+helpers/
+phases/
+ZIP files/
+Guide.html
+All-prompts.md
+
+# Documentation, CI and test-only material (tests and fixtures must not ship)
+docs/
+tests/
+.github/
+test-results/
+playwright-report/
+blob-report/
+coverage/
+artifacts/
+.local/
+
+# Dependencies and outputs are rebuilt inside the image
+node_modules
+**/node_modules
+**/dist
+**/.next
+**/*.tsbuildinfo
+.next
+packages/db/src/generated
+
+# Secrets and local configuration (runtime configuration comes from env vars)
+.env
+.env.*
+.env.release
+*.pem
+*.key
+
+# Version control and logs
+.git
+.gitignore
+*.log
+npm-debug.log*
+pnpm-debug.log*
+.DS_Store
+Thumbs.db

@@ -1,0 +1,2023 @@
+{
+  "harness": "tests/visual/responsive.mjs",
+  "capturedAt": "2026-12-21T22:28:59.216Z",
+  "baseUrl": "http://127.0.0.1:3100",
+  "channel": "msedge",
+  "dpr": 1.5,
+  "note": "Device evidence for P22.04/UI22 inferred breakpoints. Not a reference comparison; reference rows stay in artifacts/actual/report.json.",
+  "captured": 95,
+  "failed": 0,
+  "overflowing": 0,
+  "results": [
+    {
+      "id": "01",
+      "file": "01-360.png",
+      "route": "/",
+      "viewport": {
+        "width": 360,
+        "height": 800
+      },
+      "dpr": 1.5,
+      "status": "captured",
+      "note": "Landing page (app/page.tsx, LandingHero + PublicFooter). \"1,284 online\" is the isolated visual-QA fixture (window.__GC_QA__.onlineCount); pr",
+      "httpStatus": 200,
+      "layout": {
+        "viewportWidth": 360,
+        "scrollWidth": 360,
+        "overflowX": 0,
+        "unclippedOffenders": [],
+        "scrollHeight": 800
+      },
+      "bytes": 161317
+    },
+    {
+      "id": "01",
+      "file": "01-390.png",
+      "route": "/",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "dpr": 1.5,
+      "status": "captured",
+      "note": "Landing page (app/page.tsx, LandingHero + PublicFooter). \"1,284 online\" is the isolated visual-QA fixture (window.__GC_QA__.onlineCount); pr",
+      "httpStatus": 200,
+      "layout": {
+        "viewportWidth": 390,
+        "scrollWidth": 390,
+        "overflowX": 0,
+        "unclippedOffenders": [],
+        "scrollHeight": 844
+      },
+      "bytes": 163458
+    },
+    {
+      "id": "01",
+      "file": "01-430.png",
+      "route": "/",
+      "viewport": {
+        "width": 430,
+        "height": 900
+      },
+      "dpr": 1.5,
+      "status": "captured",
+      "note": "Landing page (app/page.tsx, LandingHero + PublicFooter). \"1,284 online\" is the isolated visual-QA fixture (window.__GC_QA__.onlineCount); pr",
+      "httpStatus": 200,
+      "layout": {
+        "viewportWidth": 430,
+        "scrollWidth": 430,
+        "overflowX": 0,
+        "unclippedOffenders": [],
+        "scrollHeight": 900
+      },
+      "bytes": 171441
+    },
+    {
+      "id": "01",
+      "file": "01-768.png",
+      "route": "/",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "dpr": 1.5,
+      "status": "captured",
+      "note": "Landing page (app/page.tsx, LandingHero + PublicFooter). \"1,284 online\" is the isolated visual-QA fixture (window.__GC_QA__.onlineCount); pr",
+      "httpStatus": 200,
+      "layout": {
+        "viewportWidth": 768,
+        "scrollWidth": 768,
+        "overflowX": 0,
+        "unclippedOffenders": [],
+        "scrollHeight": 1024
+      },
+      "bytes": 275474
+    },
+    {
+      "id": "01",
+      "file": "01-1440.png",
+      "route": "/",
+      "viewport": {
+        "width": 1440,
+        "height": 960
+      },
+      "dpr": 1.5,
+      "status": "captured",
+      "note": "Landing page (app/page.tsx, LandingHero + PublicFooter). \"1,284 online\" is the isolated visual-QA fixture (window.__GC_QA__.onlineCount); pr",
+      "httpStatus": 200,
+      "layout": {
+        "viewportWidth": 1440,
+        "scrollWidth": 1440,
+        "overflowX": 0,
+        "unclippedOffenders": [],
+        "scrollHeight": 960
+      },
+      "bytes": 384723
+    },
+    {
+      "id": "03",
+      "file": "03-360.png",
+      "route": "/login",
+      "viewport": {
+        "width": 360,
+        "height": 800
+      },
+      "dpr": 1.5,
+      "status": "captured",
+      "note": "Login (app/login/page.tsx, components/auth/LoginForm.tsx): known full ID, 12-dot password mask, Remember me ticked. Values come from the iso",
+      "httpStatus": 200,
+      "layout": {
+        "viewportWidth": 360,
+        "scrollWidth": 360,
+        "overflowX": 0,
+        "unclippedOffenders": [],
+        "scrollHeight": 800
+      },
+      "bytes": 34978
+    },
+    {
+      "id": "03",
+      "file": "03-390.png",
+      "route": "/login",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "dpr": 1.5,
+      "status": "captured",
+      "note": "Login (app/login/page.tsx, components/auth/LoginForm.tsx): known full ID, 12-dot password mask, Remember me ticked. Values come from the iso",
+      "httpStatus": 200,
+      "layout": {
+        "viewportWidth": 390,
+        "scrollWidth": 390,
+        "overflowX": 0,
+        "unclippedOffenders": [],
+        "scrollHeight": 844
+      },
+      "bytes": 35639
+    },
+    {
+      "id": "03",
+      "file": "03-430.png",
+      "route": "/login",
+      "viewport": {
+        "width": 430,
+        "height": 900
+      },
+      "dpr": 1.5,
+      "status": "captured",
+      "note": "Login (app/login/page.tsx, components/auth/LoginForm.tsx): known full ID, 12-dot password mask, Remember me ticked. Values come from the iso",
+      "httpStatus": 200,
+      "layout": {
+        "viewportWidth": 430,
+        "scrollWidth": 430,
+        "overflowX": 0,
+        "unclippedOffenders": [],
+        "scrollHeight": 900
+      },
+      "bytes": 36571
+    },
+    {
+      "id": "03",
+      "file": "03-768.png",
+      "route": "/login",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "dpr": 1.5,
+      "status": "captured",
+      "note": "Login (app/login/page.tsx, components/auth/LoginForm.tsx): known full ID, 12-dot password mask, Remember me ticked. Values come from the iso",
+      "httpStatus": 200,
+      "layout": {
+        "viewportWidth": 768,
+        "scrollWidth": 768,
+        "overflowX": 0,
+        "unclippedOffenders": [],
+        "scrollHeight": 1024
+      },
+      "bytes": 39892
+    },
+    {
+      "id": "03",
+      "file": "03-1440.png",
+      "route": "/login",
+      "viewport": {
+        "width": 1440,
+        "height": 960
+      },
+      "dpr": 1.5,
+      "status": "captured",
+      "note": "Login (app/login/page.tsx, components/auth/LoginForm.tsx): known full ID, 12-dot password mask, Remember me ticked. Values come from the iso",
+      "httpStatus": 200,
+      "layout": {
+        "viewportWidth": 1440,
+        "scrollWidth": 1440,
+        "overflowX": 0,
+        "unclippedOffenders": [],
+        "scrollHeight": 960
+      },
+      "bytes": 44619
+    },
+    {
+      "id": "07",
+      "file": "07-360.png",
+      "route": "/rooms",
+      "viewport": {
+        "width": 360,
+        "height": 800
+      },
+      "dpr": 1.5,
+      "status": "captured",
+      "note": "Room selection (app/rooms/page.tsx, components/rooms/RoomsView.tsx): the 640px chooser with \"Choose a room.\" and two selectable rows - Duo (",
+      "httpStatus": 200,
+      "layout": {
+        "viewportWidth": 360,
+        "scrollWidth": 360,
+        "overflowX": 0,
+        "unclippedOffenders": [],
+        "scrollHeight": 800
+      },
+      "bytes": 71368,
+      "pageErrors": [
+        "Error: Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings."
+      ]
+    },
+    {
+      "id": "07",
+      "file": "07-390.png",
+      "route": "/rooms",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "dpr": 1.5,
+      "status": "captured",
+      "note": "Room selection (app/rooms/page.tsx, components/rooms/RoomsView.tsx): the 640px chooser with \"Choose a room.\" and two selectable rows - Duo (",
+      "httpStatus": 200,
+      "layout": {
+        "viewportWidth": 390,
+        "scrollWidth": 390,
+        "overflowX": 0,
+        "unclippedOffenders": [],
+        "scrollHeight": 844
+      },
+      "bytes": 71976,
+      "pageErrors": [
+        "Error: Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings."
+      ]
+    },
+    {
+      "id": "07",
+      "file": "07-430.png",
+      "route": "/rooms",
+      "viewport": {
+        "width": 430,
+        "height": 900
+      },
+      "dpr": 1.5,
+      "status": "captured",
+      "note": "Room selection (app/rooms/page.tsx, components/rooms/RoomsView.tsx): the 640px chooser with \"Choose a room.\" and two selectable rows - Duo (",
+      "httpStatus": 200,
+      "layout": {
+        "viewportWidth": 430,
+        "scrollWidth": 430,
+        "overflowX": 0,
+        "unclippedOffenders": [],
+        "scrollHeight": 900
+      },
+      "bytes": 72694,
+      "pageErrors": [
+        "Error: Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings."
+      ]
+    },
+    {
+      "id": "07",
+      "file": "07-768.png",
+      "route": "/rooms",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "dpr": 1.5,
+      "status": "captured",
+      "note": "Room selection (app/rooms/page.tsx, components/rooms/RoomsView.tsx): the 640px chooser with \"Choose a room.\" and two selectable rows - Duo (",
+      "httpStatus": 200,
+      "layout": {
+        "viewportWidth": 768,
+        "scrollWidth": 768,
+        "overflowX": 0,
+        "unclippedOffenders": [],
+        "scrollHeight": 1024
+      },
+      "bytes": 78025,
+      "pageErrors": [
+        "Error: Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings."
+      ]
+    },
+    {
+      "id": "07",
+      "file": "07-1440.png",
+      "route": "/rooms",
+      "viewport": {
+        "width": 1440,
+        "height": 960
+      },
+      "dpr": 1.5,
+      "status": "captured",
+      "note": "Room selection (app/rooms/page.tsx, components/rooms/RoomsView.tsx): the 640px chooser with \"Choose a room.\" and two selectable rows - Duo (",
+      "httpStatus": 200,
+      "layout": {
+        "viewportWidth": 1440,
+        "scrollWidth": 1440,
+        "overflowX": 0,
+        "unclippedOffenders": [],
+        "scrollHeight": 960
+      },
+      "bytes": 88571,
+      "pageErrors": [
+        "Error: Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings."
+      ]
+    },
+    {
+      "id": "09",
+      "file": "09-360.png",
+      "route": "/room/duo",
+      "viewport": {
+        "width": 360,
+        "height": 800
+      },
+      "dpr": 1.5,
+      "status": "captured",
+      "note": "Duo chat (components/room/RoomFixture.tsx kind=\"duo\"): the 754px centred column with the 45px live avatar, \"Nadia#Y82A\" and \"BRACU · F\", rai",
+      "httpStatus": 200,
+      "layout": {
+        "viewportWidth": 360,
+        "scrollWidth": 360,
+        "overflowX": 0,
+        "unclippedOffenders": [],
+        "scrollHeight": 960
+      },
+      "bytes": 55041
+    },
+    {
+      "id": "09",
+      "file": "09-390.png",
+      "route": "/room/duo",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "dpr": 1.5,
+      "status": "captured",
+      "note": "Duo chat (components/room/RoomFixture.tsx kind=\"duo\"): the 754px centred column with the 45px live avatar, \"Nadia#Y82A\" and \"BRACU · F\", rai",
+      "httpStatus": 200,
+      "layout": {
+        "viewportWidth": 390,
+        "scrollWidth": 390,
+        "overflowX": 0,
+        "unclippedOffenders": [],
+        "scrollHeight": 960
+      },
+      "bytes": 55429
+    },
+    {
+      "id": "09",
+      "file": "09-430.png",
+      "route": "/room/duo",
+      "viewport": {
+        "width": 430,
+        "height": 900
+      },
+      "dpr": 1.5,
+      "status": "captured",
+      "note": "Duo chat (components/room/RoomFixture.tsx kind=\"duo\"): the 754px centred column with the 45px live avatar, \"Nadia#Y82A\" and \"BRACU · F\", rai",
+      "httpStatus": 200,
+      "layout": {
+        "viewportWidth": 430,
+        "scrollWidth": 430,
+        "overflowX": 0,
+        "unclippedOffenders": [],
+        "scrollHeight": 960
+      },
+      "bytes": 55988
+    },
+    {
+      "id": "09",
+      "file": "09-768.png",
+      "route": "/room/duo",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "dpr": 1.5,
+      "status": "captured",
+      "note": "Duo chat (components/room/RoomFixture.tsx kind=\"duo\"): the 754px centred column with the 45px live avatar, \"Nadia#Y82A\" and \"BRACU · F\", rai",
+      "httpStatus": 200,
+      "layout": {
+        "viewportWidth": 768,
+        "scrollWidth": 768,
+        "overflowX": 0,
+        "unclippedOffenders": [],
+        "scrollHeight": 1024
+      },
+      "bytes": 60502
+    },
+    {
+      "id": "09",
+      "file": "09-1440.png",
+      "route": "/room/duo",
+      "viewport": {
+        "width": 1440,
+        "height": 960
+      },
+      "dpr": 1.5,
+      "status": "captured",
+      "note": "Duo chat (components/room/RoomFixture.tsx kind=\"duo\"): the 754px centred column with the 45px live avatar, \"Nadia#Y82A\" and \"BRACU · F\", rai",
+      "httpStatus": 200,
+      "layout": {
+        "viewportWidth": 1440,
+        "scrollWidth": 1440,
+        "overflowX": 0,
+        "unclippedOffenders": [],
+        "scrollHeight": 960
+      },
+      "bytes": 65918
+    },
+    {
+      "id": "11",
+      "file": "11-360.png",
+      "route": "/room/squad/ludo",
+      "viewport": {
+        "width": 360,
+        "height": 800
+      },
+      "dpr": 1.5,
+      "status": "captured",
+      "note": "Multiplayer Ludo (components/ludo/LudoFixture.tsx with the approved board art in components/ludo/LudoBoard.tsx): the 570px 15x15 board (four",
+      "httpStatus": 200,
+      "layout": {
+        "viewportWidth": 360,
+        "scrollWidth": 360,
+        "overflowX": 0,
+        "unclippedOffenders": [],
+        "scrollHeight": 1056
+      },
+      "bytes": 88774
+    },
+    {
+      "id": "11",
+      "file": "11-390.png",
+      "route": "/room/squad/ludo",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "dpr": 1.5,
+      "status": "captured",
+      "note": "Multiplayer Ludo (components/ludo/LudoFixture.tsx with the approved board art in components/ludo/LudoBoard.tsx): the 570px 15x15 board (four",
+      "httpStatus": 200,
+      "layout": {
+        "viewportWidth": 390,
+        "scrollWidth": 390,
+        "overflowX": 0,
+        "unclippedOffenders": [],
+        "scrollHeight": 1029
+      },
+      "bytes": 89494
+    },
+    {
+      "id": "11",
+      "file": "11-430.png",
+      "route": "/room/squad/ludo",
+      "viewport": {
+        "width": 430,
+        "height": 900
+      },
+      "dpr": 1.5,
+      "status": "captured",
+      "note": "Multiplayer Ludo (components/ludo/LudoFixture.tsx with the approved board art in components/ludo/LudoBoard.tsx): the 570px 15x15 board (four",
+      "httpStatus": 200,
+      "layout": {
+        "viewportWidth": 430,
+        "scrollWidth": 430,
+        "overflowX": 0,
+        "unclippedOffenders": [],
+        "scrollHeight": 1029
+      },
+      "bytes": 90567
+    },
+    {
+      "id": "11",
+      "file": "11-768.png",
+      "route": "/room/squad/ludo",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "dpr": 1.5,
+      "status": "captured",
+      "note": "Multiplayer Ludo (components/ludo/LudoFixture.tsx with the approved board art in components/ludo/LudoBoard.tsx): the 570px 15x15 board (four",
+      "httpStatus": 200,
+      "layout": {
+        "viewportWidth": 768,
+        "scrollWidth": 768,
+        "overflowX": 0,
+        "unclippedOffenders": [],
+        "scrollHeight": 1311
+      },
+      "bytes": 130462
+    },
+    {
+      "id": "11",
+      "file": "11-1440.png",
+      "route": "/room/squad/ludo",
+      "viewport": {
+        "width": 1440,
+        "height": 960
+      },
+      "dpr": 1.5,
+      "status": "captured",
+      "note": "Multiplayer Ludo (components/ludo/LudoFixture.tsx with the approved board art in components/ludo/LudoBoard.tsx): the 570px 15x15 board (four",
+      "httpStatus": 200,
+      "layout": {
+        "viewportWidth": 1440,
+        "scrollWidth": 1440,
+        "overflowX": 0,
+        "unclippedOffenders": [],
+        "scrollHeight": 960
+      },
+      "bytes": 134992
+    },
+    {
+      "id": "12",
+      "file": "12-360.png",
+      "route": "/room/duo/chess",
+      "viewport": {
+        "width": 360,
+        "height": 800
+      },
+      "dpr": 1.5,
+      "status": "captured",
+      "note": "Multiplayer Chess (components/chess/ChessFixture.tsx + ChessBoard.tsx): the 988px play area with the 576px 8x8 board of 72px cells and an 89",
+      "httpStatus": 200,
+      "layout": {
+        "viewportWidth": 360,
+        "scrollWidth": 360,
+        "overflowX": 0,
+        "unclippedOffenders": [],
+        "scrollHeight": 1133
+      },
+      "bytes": 111415
+    },
+    {
+      "id": "12",
+      "file": "12-390.png",
+      "route": "/room/duo/chess",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "dpr": 1.5,
+      "status": "captured",
+      "note": "Multiplayer Chess (components/chess/ChessFixture.tsx + ChessBoard.tsx): the 988px play area with the 576px 8x8 board of 72px cells and an 89",
+      "httpStatus": 200,
+      "layout": {
+        "viewportWidth": 390,
+        "scrollWidth": 390,
+        "overflowX": 0,
+        "unclippedOffenders": [],
+        "scrollHeight": 1136
+      },
+      "bytes": 131542
+    },
+    {
+      "id": "12",
+      "file": "12-430.png",
+      "route": "/room/duo/chess",
+      "viewport": {
+        "width": 430,
+        "height": 900
+      },
+      "dpr": 1.5,
+      "status": "captured",
+      "note": "Multiplayer Chess (components/chess/ChessFixture.tsx + ChessBoard.tsx): the 988px play area with the 576px 8x8 board of 72px cells and an 89",
+      "httpStatus": 200,
+      "layout": {
+        "viewportWidth": 430,
+        "scrollWidth": 430,
+        "overflowX": 0,
+        "unclippedOffenders": [],
+        "scrollHeight": 1176
+      },
+      "bytes": 141885
+    },
+    {
+      "id": "12",
+      "file": "12-768.png",
+      "route": "/room/duo/chess",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "dpr": 1.5,
+      "status": "captured",
+      "note": "Multiplayer Chess (components/chess/ChessFixture.tsx + ChessBoard.tsx): the 988px play area with the 576px 8x8 board of 72px cells and an 89",
+      "httpStatus": 200,
+      "layout": {
+        "viewportWidth": 768,
+        "scrollWidth": 768,
+        "overflowX": 0,
+        "unclippedOffenders": [],
+        "scrollHeight": 1375
+      },
+      "bytes": 156516
+    },
+    {
+      "id": "12",
+      "file": "12-1440.png",
+      "route": "/room/duo/chess",
+      "viewport": {
+        "width": 1440,
+        "height": 960
+      },
+      "dpr": 1.5,
+      "status": "captured",
+      "note": "Multiplayer Chess (components/chess/ChessFixture.tsx + ChessBoard.tsx): the 988px play area with the 576px 8x8 board of 72px cells and an 89",
+      "httpStatus": 200,
+      "layout": {
+        "viewportWidth": 1440,
+        "scrollWidth": 1440,
+        "overflowX": 0,
+        "unclippedOffenders": [],
+        "scrollHeight": 960
+      },
+      "bytes": 160229
+    },
+    {
+      "id": "13",
+      "file": "13-360.png",
+      "route": "/dashboard",
+      "viewport": {
+        "width": 360,
+        "height": 800
+      },
+      "dpr": 1.5,
+      "status": "captured",
+      "note": "Member dashboard (app/dashboard/page.tsx, components/dashboard/DashboardView.tsx): profile row, katana banner with \"Find a room\", three rece",
+      "httpStatus": 200,
+      "layout": {
+        "viewportWidth": 360,
+        "scrollWidth": 360,
+        "overflowX": 0,
+        "unclippedOffenders": [],
+        "scrollHeight": 800
+      },
+      "bytes": 118027
+    },
+    {
+      "id": "13",
+      "file": "13-390.png",
+      "route": "/dashboard",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "dpr": 1.5,
+      "status": "captured",
+      "note": "Member dashboard (app/dashboard/page.tsx, components/dashboard/DashboardView.tsx): profile row, katana banner with \"Find a room\", three rece",
+      "httpStatus": 200,
+      "layout": {
+        "viewportWidth": 390,
+        "scrollWidth": 390,
+        "overflowX": 0,
+        "unclippedOffenders": [],
+        "scrollHeight": 844
+      },
+      "bytes": 130709
+    },
+    {
+      "id": "13",
+      "file": "13-430.png",
+      "route": "/dashboard",
+      "viewport": {
+        "width": 430,
+        "height": 900
+      },
+      "dpr": 1.5,
+      "status": "captured",
+      "note": "Member dashboard (app/dashboard/page.tsx, components/dashboard/DashboardView.tsx): profile row, katana banner with \"Find a room\", three rece",
+      "httpStatus": 200,
+      "layout": {
+        "viewportWidth": 430,
+        "scrollWidth": 430,
+        "overflowX": 0,
+        "unclippedOffenders": [],
+        "scrollHeight": 900
+      },
+      "bytes": 145626
+    },
+    {
+      "id": "13",
+      "file": "13-768.png",
+      "route": "/dashboard",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "dpr": 1.5,
+      "status": "captured",
+      "note": "Member dashboard (app/dashboard/page.tsx, components/dashboard/DashboardView.tsx): profile row, katana banner with \"Find a room\", three rece",
+      "httpStatus": 200,
+      "layout": {
+        "viewportWidth": 768,
+        "scrollWidth": 768,
+        "overflowX": 0,
+        "unclippedOffenders": [],
+        "scrollHeight": 1024
+      },
+      "bytes": 321348
+    },
+    {
+      "id": "13",
+      "file": "13-1440.png",
+      "route": "/dashboard",
+      "viewport": {
+        "width": 1440,
+        "height": 960
+      },
+      "dpr": 1.5,
+      "status": "captured",
+      "note": "Member dashboard (app/dashboard/page.tsx, components/dashboard/DashboardView.tsx): profile row, katana banner with \"Find a room\", three rece",
+      "httpStatus": 200,
+      "layout": {
+        "viewportWidth": 1440,
+        "scrollWidth": 1440,
+        "overflowX": 0,
+        "unclippedOffenders": [],
+        "scrollHeight": 960
+      },
+      "bytes": 413156
+    },
+    {
+      "id": "18",
+      "file": "18-360.png",
+      "route": "/messages/00000000-0000-4000-8000-000000000181",
+      "viewport": {
+        "width": 360,
+        "height": 800
+      },
+      "dpr": 1.5,
+      "status": "captured",
+      "note": "Private messages, desktop (app/messages/[id]/page.tsx, components/messages/MessagesView.tsx): full member header with the Chats glyph accent",
+      "httpStatus": 200,
+      "layout": {
+        "viewportWidth": 360,
+        "scrollWidth": 360,
+        "overflowX": 0,
+        "unclippedOffenders": [],
+        "scrollHeight": 831
+      },
+      "bytes": 79458
+    },
+    {
+      "id": "18",
+      "file": "18-390.png",
+      "route": "/messages/00000000-0000-4000-8000-000000000181",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "dpr": 1.5,
+      "status": "captured",
+      "note": "Private messages, desktop (app/messages/[id]/page.tsx, components/messages/MessagesView.tsx): full member header with the Chats glyph accent",
+      "httpStatus": 200,
+      "layout": {
+        "viewportWidth": 390,
+        "scrollWidth": 390,
+        "overflowX": 0,
+        "unclippedOffenders": [],
+        "scrollHeight": 875
+      },
+      "bytes": 81358
+    },
+    {
+      "id": "18",
+      "file": "18-430.png",
+      "route": "/messages/00000000-0000-4000-8000-000000000181",
+      "viewport": {
+        "width": 430,
+        "height": 900
+      },
+      "dpr": 1.5,
+      "status": "captured",
+      "note": "Private messages, desktop (app/messages/[id]/page.tsx, components/messages/MessagesView.tsx): full member header with the Chats glyph accent",
+      "httpStatus": 200,
+      "layout": {
+        "viewportWidth": 430,
+        "scrollWidth": 430,
+        "overflowX": 0,
+        "unclippedOffenders": [],
+        "scrollHeight": 931
+      },
+      "bytes": 86895
+    },
+    {
+      "id": "18",
+      "file": "18-768.png",
+      "route": "/messages/00000000-0000-4000-8000-000000000181",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "dpr": 1.5,
+      "status": "captured",
+      "note": "Private messages, desktop (app/messages/[id]/page.tsx, components/messages/MessagesView.tsx): full member header with the Chats glyph accent",
+      "httpStatus": 200,
+      "layout": {
+        "viewportWidth": 768,
+        "scrollWidth": 768,
+        "overflowX": 0,
+        "unclippedOffenders": [],
+        "scrollHeight": 1024
+      },
+      "bytes": 99475
+    },
+    {
+      "id": "18",
+      "file": "18-1440.png",
+      "route": "/messages/00000000-0000-4000-8000-000000000181",
+      "viewport": {
+        "width": 1440,
+        "height": 960
+      },
+      "dpr": 1.5,
+      "status": "captured",
+      "note": "Private messages, desktop (app/messages/[id]/page.tsx, components/messages/MessagesView.tsx): full member header with the Chats glyph accent",
+      "httpStatus": 200,
+      "layout": {
+        "viewportWidth": 1440,
+        "scrollWidth": 1440,
+        "overflowX": 0,
+        "unclippedOffenders": [],
+        "scrollHeight": 960
+      },
+      "bytes": 110176
+    },
+    {
+      "id": "27",
+      "file": "27-360.png",
+      "route": "/feedback",
+      "viewport": {
+        "width": 360,
+        "height": 800
+      },
+      "dpr": 1.5,
+      "status": "captured",
+      "note": "Private feedback form (app/feedback/page.tsx, components/safety/FeedbackView.tsx): the public header with theme toggle, Log in and Sign up, ",
+      "httpStatus": 200,
+      "layout": {
+        "viewportWidth": 360,
+        "scrollWidth": 360,
+        "overflowX": 0,
+        "unclippedOffenders": [],
+        "scrollHeight": 861
+      },
+      "bytes": 48638
+    },
+    {
+      "id": "27",
+      "file": "27-390.png",
+      "route": "/feedback",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "dpr": 1.5,
+      "status": "captured",
+      "note": "Private feedback form (app/feedback/page.tsx, components/safety/FeedbackView.tsx): the public header with theme toggle, Log in and Sign up, ",
+      "httpStatus": 200,
+      "layout": {
+        "viewportWidth": 390,
+        "scrollWidth": 390,
+        "overflowX": 0,
+        "unclippedOffenders": [],
+        "scrollHeight": 861
+      },
+      "bytes": 48094
+    },
+    {
+      "id": "27",
+      "file": "27-430.png",
+      "route": "/feedback",
+      "viewport": {
+        "width": 430,
+        "height": 900
+      },
+      "dpr": 1.5,
+      "status": "captured",
+      "note": "Private feedback form (app/feedback/page.tsx, components/safety/FeedbackView.tsx): the public header with theme toggle, Log in and Sign up, ",
+      "httpStatus": 200,
+      "layout": {
+        "viewportWidth": 430,
+        "scrollWidth": 430,
+        "overflowX": 0,
+        "unclippedOffenders": [],
+        "scrollHeight": 900
+      },
+      "bytes": 48966
+    },
+    {
+      "id": "27",
+      "file": "27-768.png",
+      "route": "/feedback",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "dpr": 1.5,
+      "status": "captured",
+      "note": "Private feedback form (app/feedback/page.tsx, components/safety/FeedbackView.tsx): the public header with theme toggle, Log in and Sign up, ",
+      "httpStatus": 200,
+      "layout": {
+        "viewportWidth": 768,
+        "scrollWidth": 768,
+        "overflowX": 0,
+        "unclippedOffenders": [],
+        "scrollHeight": 1024
+      },
+      "bytes": 52433
+    },
+    {
+      "id": "27",
+      "file": "27-1440.png",
+      "route": "/feedback",
+      "viewport": {
+        "width": 1440,
+        "height": 960
+      },
+      "dpr": 1.5,
+      "status": "captured",
+      "note": "Private feedback form (app/feedback/page.tsx, components/safety/FeedbackView.tsx): the public header with theme toggle, Log in and Sign up, ",
+      "httpStatus": 200,
+      "layout": {
+        "viewportWidth": 1440,
+        "scrollWidth": 1440,
+        "overflowX": 0,
+        "unclippedOffenders": [],
+        "scrollHeight": 960
+      },
+      "bytes": 57382
+    },
+    {
+      "id": "28",
+      "file": "28-360.png",
+      "route": "/guidelines",
+      "viewport": {
+        "width": 360,
+        "height": 800
+      },
+      "dpr": 1.5,
+      "status": "captured",
+      "note": "Community guidelines (app/guidelines/page.tsx). Draft copy pending policy review; legal-documents links are reachable by keyboard/screen rea",
+      "httpStatus": 200,
+      "layout": {
+        "viewportWidth": 360,
+        "scrollWidth": 360,
+        "overflowX": 0,
+        "unclippedOffenders": [],
+        "scrollHeight": 1182
+      },
+      "bytes": 147589
+    },
+    {
+      "id": "28",
+      "file": "28-390.png",
+      "route": "/guidelines",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "dpr": 1.5,
+      "status": "captured",
+      "note": "Community guidelines (app/guidelines/page.tsx). Draft copy pending policy review; legal-documents links are reachable by keyboard/screen rea",
+      "httpStatus": 200,
+      "layout": {
+        "viewportWidth": 390,
+        "scrollWidth": 390,
+        "overflowX": 0,
+        "unclippedOffenders": [],
+        "scrollHeight": 1103
+      },
+      "bytes": 145018
+    },
+    {
+      "id": "28",
+      "file": "28-430.png",
+      "route": "/guidelines",
+      "viewport": {
+        "width": 430,
+        "height": 900
+      },
+      "dpr": 1.5,
+      "status": "captured",
+      "note": "Community guidelines (app/guidelines/page.tsx). Draft copy pending policy review; legal-documents links are reachable by keyboard/screen rea",
+      "httpStatus": 200,
+      "layout": {
+        "viewportWidth": 430,
+        "scrollWidth": 430,
+        "overflowX": 0,
+        "unclippedOffenders": [],
+        "scrollHeight": 1080
+      },
+      "bytes": 141603
+    },
+    {
+      "id": "28",
+      "file": "28-768.png",
+      "route": "/guidelines",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "dpr": 1.5,
+      "status": "captured",
+      "note": "Community guidelines (app/guidelines/page.tsx). Draft copy pending policy review; legal-documents links are reachable by keyboard/screen rea",
+      "httpStatus": 200,
+      "layout": {
+        "viewportWidth": 768,
+        "scrollWidth": 768,
+        "overflowX": 0,
+        "unclippedOffenders": [],
+        "scrollHeight": 1024
+      },
+      "bytes": 128634
+    },
+    {
+      "id": "28",
+      "file": "28-1440.png",
+      "route": "/guidelines",
+      "viewport": {
+        "width": 1440,
+        "height": 960
+      },
+      "dpr": 1.5,
+      "status": "captured",
+      "note": "Community guidelines (app/guidelines/page.tsx). Draft copy pending policy review; legal-documents links are reachable by keyboard/screen rea",
+      "httpStatus": 200,
+      "layout": {
+        "viewportWidth": 1440,
+        "scrollWidth": 1440,
+        "overflowX": 0,
+        "unclippedOffenders": [],
+        "scrollHeight": 996
+      },
+      "bytes": 136500
+    },
+    {
+      "id": "29",
+      "file": "29-360.png",
+      "route": "/privacy",
+      "viewport": {
+        "width": 360,
+        "height": 800
+      },
+      "dpr": 1.5,
+      "status": "captured",
+      "note": "Privacy policy (app/privacy/page.tsx). Draft copy pending policy review.",
+      "httpStatus": 200,
+      "layout": {
+        "viewportWidth": 360,
+        "scrollWidth": 360,
+        "overflowX": 0,
+        "unclippedOffenders": [],
+        "scrollHeight": 1726
+      },
+      "bytes": 274077
+    },
+    {
+      "id": "29",
+      "file": "29-390.png",
+      "route": "/privacy",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "dpr": 1.5,
+      "status": "captured",
+      "note": "Privacy policy (app/privacy/page.tsx). Draft copy pending policy review.",
+      "httpStatus": 200,
+      "layout": {
+        "viewportWidth": 390,
+        "scrollWidth": 390,
+        "overflowX": 0,
+        "unclippedOffenders": [],
+        "scrollHeight": 1620
+      },
+      "bytes": 266059
+    },
+    {
+      "id": "29",
+      "file": "29-430.png",
+      "route": "/privacy",
+      "viewport": {
+        "width": 430,
+        "height": 900
+      },
+      "dpr": 1.5,
+      "status": "captured",
+      "note": "Privacy policy (app/privacy/page.tsx). Draft copy pending policy review.",
+      "httpStatus": 200,
+      "layout": {
+        "viewportWidth": 430,
+        "scrollWidth": 430,
+        "overflowX": 0,
+        "unclippedOffenders": [],
+        "scrollHeight": 1542
+      },
+      "bytes": 259507
+    },
+    {
+      "id": "29",
+      "file": "29-768.png",
+      "route": "/privacy",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "dpr": 1.5,
+      "status": "captured",
+      "note": "Privacy policy (app/privacy/page.tsx). Draft copy pending policy review.",
+      "httpStatus": 200,
+      "layout": {
+        "viewportWidth": 768,
+        "scrollWidth": 768,
+        "overflowX": 0,
+        "unclippedOffenders": [],
+        "scrollHeight": 1149
+      },
+      "bytes": 226676
+    },
+    {
+      "id": "29",
+      "file": "29-1440.png",
+      "route": "/privacy",
+      "viewport": {
+        "width": 1440,
+        "height": 960
+      },
+      "dpr": 1.5,
+      "status": "captured",
+      "note": "Privacy policy (app/privacy/page.tsx). Draft copy pending policy review.",
+      "httpStatus": 200,
+      "layout": {
+        "viewportWidth": 1440,
+        "scrollWidth": 1440,
+        "overflowX": 0,
+        "unclippedOffenders": [],
+        "scrollHeight": 1241
+      },
+      "bytes": 240865
+    },
+    {
+      "id": "33",
+      "file": "33-360.png",
+      "route": "/admin/users",
+      "viewport": {
+        "width": 360,
+        "height": 800
+      },
+      "dpr": 1.5,
+      "status": "captured",
+      "note": "Owner user directory, first page (app/admin/users/page.tsx, components/admin/AdminUsersView.tsx): the 1170px console with the 162px Admin co",
+      "httpStatus": 200,
+      "layout": {
+        "viewportWidth": 360,
+        "scrollWidth": 360,
+        "overflowX": 0,
+        "unclippedOffenders": [],
+        "scrollHeight": 1445
+      },
+      "bytes": 145194
+    },
+    {
+      "id": "33",
+      "file": "33-390.png",
+      "route": "/admin/users",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "dpr": 1.5,
+      "status": "captured",
+      "note": "Owner user directory, first page (app/admin/users/page.tsx, components/admin/AdminUsersView.tsx): the 1170px console with the 162px Admin co",
+      "httpStatus": 200,
+      "layout": {
+        "viewportWidth": 390,
+        "scrollWidth": 390,
+        "overflowX": 0,
+        "unclippedOffenders": [],
+        "scrollHeight": 1445
+      },
+      "bytes": 148987
+    },
+    {
+      "id": "33",
+      "file": "33-430.png",
+      "route": "/admin/users",
+      "viewport": {
+        "width": 430,
+        "height": 900
+      },
+      "dpr": 1.5,
+      "status": "captured",
+      "note": "Owner user directory, first page (app/admin/users/page.tsx, components/admin/AdminUsersView.tsx): the 1170px console with the 162px Admin co",
+      "httpStatus": 200,
+      "layout": {
+        "viewportWidth": 430,
+        "scrollWidth": 430,
+        "overflowX": 0,
+        "unclippedOffenders": [],
+        "scrollHeight": 1396
+      },
+      "bytes": 150450
+    },
+    {
+      "id": "33",
+      "file": "33-768.png",
+      "route": "/admin/users",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "dpr": 1.5,
+      "status": "captured",
+      "note": "Owner user directory, first page (app/admin/users/page.tsx, components/admin/AdminUsersView.tsx): the 1170px console with the 162px Admin co",
+      "httpStatus": 200,
+      "layout": {
+        "viewportWidth": 768,
+        "scrollWidth": 768,
+        "overflowX": 0,
+        "unclippedOffenders": [],
+        "scrollHeight": 1255
+      },
+      "bytes": 177645
+    },
+    {
+      "id": "33",
+      "file": "33-1440.png",
+      "route": "/admin/users",
+      "viewport": {
+        "width": 1440,
+        "height": 960
+      },
+      "dpr": 1.5,
+      "status": "captured",
+      "note": "Owner user directory, first page (app/admin/users/page.tsx, components/admin/AdminUsersView.tsx): the 1170px console with the 162px Admin co",
+      "httpStatus": 200,
+      "layout": {
+        "viewportWidth": 1440,
+        "scrollWidth": 1440,
+        "overflowX": 0,
+        "unclippedOffenders": [],
+        "scrollHeight": 1108
+      },
+      "bytes": 190765
+    },
+    {
+      "id": "38",
+      "file": "38-360.png",
+      "route": "/missing",
+      "viewport": {
+        "width": 360,
+        "height": 800
+      },
+      "dpr": 1.5,
+      "status": "captured",
+      "note": "Custom 404 via an unknown route (app/not-found.tsx), default Crimson Night. Prepare warms Edge text rasterisation (see warmTextRaster).",
+      "httpStatus": 404,
+      "layout": {
+        "viewportWidth": 360,
+        "scrollWidth": 360,
+        "overflowX": 0,
+        "unclippedOffenders": [],
+        "scrollHeight": 800
+      },
+      "bytes": 28471
+    },
+    {
+      "id": "38",
+      "file": "38-390.png",
+      "route": "/missing",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "dpr": 1.5,
+      "status": "captured",
+      "note": "Custom 404 via an unknown route (app/not-found.tsx), default Crimson Night. Prepare warms Edge text rasterisation (see warmTextRaster).",
+      "httpStatus": 404,
+      "layout": {
+        "viewportWidth": 390,
+        "scrollWidth": 390,
+        "overflowX": 0,
+        "unclippedOffenders": [],
+        "scrollHeight": 844
+      },
+      "bytes": 28106
+    },
+    {
+      "id": "38",
+      "file": "38-430.png",
+      "route": "/missing",
+      "viewport": {
+        "width": 430,
+        "height": 900
+      },
+      "dpr": 1.5,
+      "status": "captured",
+      "note": "Custom 404 via an unknown route (app/not-found.tsx), default Crimson Night. Prepare warms Edge text rasterisation (see warmTextRaster).",
+      "httpStatus": 404,
+      "layout": {
+        "viewportWidth": 430,
+        "scrollWidth": 430,
+        "overflowX": 0,
+        "unclippedOffenders": [],
+        "scrollHeight": 900
+      },
+      "bytes": 29596
+    },
+    {
+      "id": "38",
+      "file": "38-768.png",
+      "route": "/missing",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "dpr": 1.5,
+      "status": "captured",
+      "note": "Custom 404 via an unknown route (app/not-found.tsx), default Crimson Night. Prepare warms Edge text rasterisation (see warmTextRaster).",
+      "httpStatus": 404,
+      "layout": {
+        "viewportWidth": 768,
+        "scrollWidth": 768,
+        "overflowX": 0,
+        "unclippedOffenders": [],
+        "scrollHeight": 1024
+      },
+      "bytes": 34286
+    },
+    {
+      "id": "38",
+      "file": "38-1440.png",
+      "route": "/missing",
+      "viewport": {
+        "width": 1440,
+        "height": 960
+      },
+      "dpr": 1.5,
+      "status": "captured",
+      "note": "Custom 404 via an unknown route (app/not-found.tsx), default Crimson Night. Prepare warms Edge text rasterisation (see warmTextRaster).",
+      "httpStatus": 404,
+      "layout": {
+        "viewportWidth": 1440,
+        "scrollWidth": 1440,
+        "overflowX": 0,
+        "unclippedOffenders": [],
+        "scrollHeight": 966
+      },
+      "bytes": 38206
+    },
+    {
+      "id": "39",
+      "file": "39-360.png",
+      "route": "/offline",
+      "viewport": {
+        "width": 360,
+        "height": 800
+      },
+      "dpr": 1.5,
+      "status": "captured",
+      "note": "Offline boundary, device offline (components/status/OfflineScreen.tsx inside OfflineBoundary): \"You're offline\" with the Try again action; d",
+      "httpStatus": 200,
+      "layout": {
+        "viewportWidth": 360,
+        "scrollWidth": 360,
+        "overflowX": 0,
+        "unclippedOffenders": [],
+        "scrollHeight": 800
+      },
+      "bytes": 28262
+    },
+    {
+      "id": "39",
+      "file": "39-390.png",
+      "route": "/offline",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "dpr": 1.5,
+      "status": "captured",
+      "note": "Offline boundary, device offline (components/status/OfflineScreen.tsx inside OfflineBoundary): \"You're offline\" with the Try again action; d",
+      "httpStatus": 200,
+      "layout": {
+        "viewportWidth": 390,
+        "scrollWidth": 390,
+        "overflowX": 0,
+        "unclippedOffenders": [],
+        "scrollHeight": 844
+      },
+      "bytes": 27239
+    },
+    {
+      "id": "39",
+      "file": "39-430.png",
+      "route": "/offline",
+      "viewport": {
+        "width": 430,
+        "height": 900
+      },
+      "dpr": 1.5,
+      "status": "captured",
+      "note": "Offline boundary, device offline (components/status/OfflineScreen.tsx inside OfflineBoundary): \"You're offline\" with the Try again action; d",
+      "httpStatus": 200,
+      "layout": {
+        "viewportWidth": 430,
+        "scrollWidth": 430,
+        "overflowX": 0,
+        "unclippedOffenders": [],
+        "scrollHeight": 900
+      },
+      "bytes": 28582
+    },
+    {
+      "id": "39",
+      "file": "39-768.png",
+      "route": "/offline",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "dpr": 1.5,
+      "status": "captured",
+      "note": "Offline boundary, device offline (components/status/OfflineScreen.tsx inside OfflineBoundary): \"You're offline\" with the Try again action; d",
+      "httpStatus": 200,
+      "layout": {
+        "viewportWidth": 768,
+        "scrollWidth": 768,
+        "overflowX": 0,
+        "unclippedOffenders": [],
+        "scrollHeight": 1024
+      },
+      "bytes": 31244
+    },
+    {
+      "id": "39",
+      "file": "39-1440.png",
+      "route": "/offline",
+      "viewport": {
+        "width": 1440,
+        "height": 960
+      },
+      "dpr": 1.5,
+      "status": "captured",
+      "note": "Offline boundary, device offline (components/status/OfflineScreen.tsx inside OfflineBoundary): \"You're offline\" with the Try again action; d",
+      "httpStatus": 200,
+      "layout": {
+        "viewportWidth": 1440,
+        "scrollWidth": 1440,
+        "overflowX": 0,
+        "unclippedOffenders": [],
+        "scrollHeight": 966
+      },
+      "bytes": 35399
+    },
+    {
+      "id": "45",
+      "file": "45-360.png",
+      "route": "/profile/Nadia%23Y82A",
+      "viewport": {
+        "width": 360,
+        "height": 800
+      },
+      "dpr": 1.5,
+      "status": "captured",
+      "note": "Sakura profile, desktop (components/profile/ProfileView.tsx, scene/ExclusiveCover.tsx, CollectionBadge.tsx): nadia.profile window tinted by ",
+      "httpStatus": 200,
+      "layout": {
+        "viewportWidth": 360,
+        "scrollWidth": 360,
+        "overflowX": 0,
+        "unclippedOffenders": [],
+        "scrollHeight": 800
+      },
+      "bytes": 206243
+    },
+    {
+      "id": "45",
+      "file": "45-390.png",
+      "route": "/profile/Nadia%23Y82A",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "dpr": 1.5,
+      "status": "captured",
+      "note": "Sakura profile, desktop (components/profile/ProfileView.tsx, scene/ExclusiveCover.tsx, CollectionBadge.tsx): nadia.profile window tinted by ",
+      "httpStatus": 200,
+      "layout": {
+        "viewportWidth": 390,
+        "scrollWidth": 390,
+        "overflowX": 0,
+        "unclippedOffenders": [],
+        "scrollHeight": 844
+      },
+      "bytes": 220864
+    },
+    {
+      "id": "45",
+      "file": "45-430.png",
+      "route": "/profile/Nadia%23Y82A",
+      "viewport": {
+        "width": 430,
+        "height": 900
+      },
+      "dpr": 1.5,
+      "status": "captured",
+      "note": "Sakura profile, desktop (components/profile/ProfileView.tsx, scene/ExclusiveCover.tsx, CollectionBadge.tsx): nadia.profile window tinted by ",
+      "httpStatus": 200,
+      "layout": {
+        "viewportWidth": 430,
+        "scrollWidth": 430,
+        "overflowX": 0,
+        "unclippedOffenders": [],
+        "scrollHeight": 900
+      },
+      "bytes": 247549
+    },
+    {
+      "id": "45",
+      "file": "45-768.png",
+      "route": "/profile/Nadia%23Y82A",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "dpr": 1.5,
+      "status": "captured",
+      "note": "Sakura profile, desktop (components/profile/ProfileView.tsx, scene/ExclusiveCover.tsx, CollectionBadge.tsx): nadia.profile window tinted by ",
+      "httpStatus": 200,
+      "layout": {
+        "viewportWidth": 768,
+        "scrollWidth": 768,
+        "overflowX": 0,
+        "unclippedOffenders": [],
+        "scrollHeight": 1024
+      },
+      "bytes": 464118
+    },
+    {
+      "id": "45",
+      "file": "45-1440.png",
+      "route": "/profile/Nadia%23Y82A",
+      "viewport": {
+        "width": 1440,
+        "height": 960
+      },
+      "dpr": 1.5,
+      "status": "captured",
+      "note": "Sakura profile, desktop (components/profile/ProfileView.tsx, scene/ExclusiveCover.tsx, CollectionBadge.tsx): nadia.profile window tinted by ",
+      "httpStatus": 200,
+      "layout": {
+        "viewportWidth": 1440,
+        "scrollWidth": 1440,
+        "overflowX": 0,
+        "unclippedOffenders": [],
+        "scrollHeight": 960
+      },
+      "bytes": 484991
+    },
+    {
+      "id": "49",
+      "file": "49-360.png",
+      "route": "/room/squad",
+      "viewport": {
+        "width": 360,
+        "height": 800
+      },
+      "dpr": 1.5,
+      "status": "captured",
+      "note": "Guest signup prompt (components/auth/GuestSignupDialog.tsx) over the isolated room fixture (components/room/RoomView.tsx, window.__GC_QA__.r",
+      "httpStatus": 200,
+      "layout": {
+        "viewportWidth": 360,
+        "scrollWidth": 360,
+        "overflowX": 0,
+        "unclippedOffenders": [],
+        "scrollHeight": 960
+      },
+      "bytes": 124146
+    },
+    {
+      "id": "49",
+      "file": "49-390.png",
+      "route": "/room/squad",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "dpr": 1.5,
+      "status": "captured",
+      "note": "Guest signup prompt (components/auth/GuestSignupDialog.tsx) over the isolated room fixture (components/room/RoomView.tsx, window.__GC_QA__.r",
+      "httpStatus": 200,
+      "layout": {
+        "viewportWidth": 390,
+        "scrollWidth": 390,
+        "overflowX": 0,
+        "unclippedOffenders": [],
+        "scrollHeight": 960
+      },
+      "bytes": 125574
+    },
+    {
+      "id": "49",
+      "file": "49-430.png",
+      "route": "/room/squad",
+      "viewport": {
+        "width": 430,
+        "height": 900
+      },
+      "dpr": 1.5,
+      "status": "captured",
+      "note": "Guest signup prompt (components/auth/GuestSignupDialog.tsx) over the isolated room fixture (components/room/RoomView.tsx, window.__GC_QA__.r",
+      "httpStatus": 200,
+      "layout": {
+        "viewportWidth": 430,
+        "scrollWidth": 430,
+        "overflowX": 0,
+        "unclippedOffenders": [],
+        "scrollHeight": 960
+      },
+      "bytes": 125925
+    },
+    {
+      "id": "49",
+      "file": "49-768.png",
+      "route": "/room/squad",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "dpr": 1.5,
+      "status": "captured",
+      "note": "Guest signup prompt (components/auth/GuestSignupDialog.tsx) over the isolated room fixture (components/room/RoomView.tsx, window.__GC_QA__.r",
+      "httpStatus": 200,
+      "layout": {
+        "viewportWidth": 768,
+        "scrollWidth": 768,
+        "overflowX": 0,
+        "unclippedOffenders": [],
+        "scrollHeight": 1024
+      },
+      "bytes": 172867
+    },
+    {
+      "id": "49",
+      "file": "49-1440.png",
+      "route": "/room/squad",
+      "viewport": {
+        "width": 1440,
+        "height": 960
+      },
+      "dpr": 1.5,
+      "status": "captured",
+      "note": "Guest signup prompt (components/auth/GuestSignupDialog.tsx) over the isolated room fixture (components/room/RoomView.tsx, window.__GC_QA__.r",
+      "httpStatus": 200,
+      "layout": {
+        "viewportWidth": 1440,
+        "scrollWidth": 1440,
+        "overflowX": 0,
+        "unclippedOffenders": [],
+        "scrollHeight": 960
+      },
+      "bytes": 185305
+    },
+    {
+      "id": "52",
+      "file": "52-360.png",
+      "route": "/profile/Nadia%23Y82A",
+      "viewport": {
+        "width": 360,
+        "height": 800
+      },
+      "dpr": 1.5,
+      "status": "captured",
+      "note": "Sakura profile on phone (components/shell/ProfileShell.tsx, components/profile/ProfileView.tsx): 72px top bar (back, \"Profile\", menu), full-",
+      "httpStatus": 200,
+      "layout": {
+        "viewportWidth": 360,
+        "scrollWidth": 360,
+        "overflowX": 0,
+        "unclippedOffenders": [],
+        "scrollHeight": 800
+      },
+      "bytes": 218657
+    },
+    {
+      "id": "52",
+      "file": "52-390.png",
+      "route": "/profile/Nadia%23Y82A",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "dpr": 1.5,
+      "status": "captured",
+      "note": "Sakura profile on phone (components/shell/ProfileShell.tsx, components/profile/ProfileView.tsx): 72px top bar (back, \"Profile\", menu), full-",
+      "httpStatus": 200,
+      "layout": {
+        "viewportWidth": 390,
+        "scrollWidth": 390,
+        "overflowX": 0,
+        "unclippedOffenders": [],
+        "scrollHeight": 844
+      },
+      "bytes": 233491
+    },
+    {
+      "id": "52",
+      "file": "52-430.png",
+      "route": "/profile/Nadia%23Y82A",
+      "viewport": {
+        "width": 430,
+        "height": 900
+      },
+      "dpr": 1.5,
+      "status": "captured",
+      "note": "Sakura profile on phone (components/shell/ProfileShell.tsx, components/profile/ProfileView.tsx): 72px top bar (back, \"Profile\", menu), full-",
+      "httpStatus": 200,
+      "layout": {
+        "viewportWidth": 430,
+        "scrollWidth": 430,
+        "overflowX": 0,
+        "unclippedOffenders": [],
+        "scrollHeight": 900
+      },
+      "bytes": 260022
+    },
+    {
+      "id": "52",
+      "file": "52-768.png",
+      "route": "/profile/Nadia%23Y82A",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "dpr": 1.5,
+      "status": "captured",
+      "note": "Sakura profile on phone (components/shell/ProfileShell.tsx, components/profile/ProfileView.tsx): 72px top bar (back, \"Profile\", menu), full-",
+      "httpStatus": 200,
+      "layout": {
+        "viewportWidth": 768,
+        "scrollWidth": 768,
+        "overflowX": 0,
+        "unclippedOffenders": [],
+        "scrollHeight": 1024
+      },
+      "bytes": 464118
+    },
+    {
+      "id": "52",
+      "file": "52-1440.png",
+      "route": "/profile/Nadia%23Y82A",
+      "viewport": {
+        "width": 1440,
+        "height": 960
+      },
+      "dpr": 1.5,
+      "status": "captured",
+      "note": "Sakura profile on phone (components/shell/ProfileShell.tsx, components/profile/ProfileView.tsx): 72px top bar (back, \"Profile\", menu), full-",
+      "httpStatus": 200,
+      "layout": {
+        "viewportWidth": 1440,
+        "scrollWidth": 1440,
+        "overflowX": 0,
+        "unclippedOffenders": [],
+        "scrollHeight": 960
+      },
+      "bytes": 484991
+    },
+    {
+      "id": "53",
+      "file": "53-360.png",
+      "route": "/profile/Muddy%234Y22",
+      "viewport": {
+        "width": 360,
+        "height": 800
+      },
+      "dpr": 1.5,
+      "status": "captured",
+      "note": "Crimson Samurai profile on phone (components/shell/ProfileShell.tsx, components/profile/ProfileView.tsx): the phone layout on the dark theme",
+      "httpStatus": 200,
+      "layout": {
+        "viewportWidth": 360,
+        "scrollWidth": 360,
+        "overflowX": 0,
+        "unclippedOffenders": [],
+        "scrollHeight": 800
+      },
+      "bytes": 195340
+    },
+    {
+      "id": "53",
+      "file": "53-390.png",
+      "route": "/profile/Muddy%234Y22",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "dpr": 1.5,
+      "status": "captured",
+      "note": "Crimson Samurai profile on phone (components/shell/ProfileShell.tsx, components/profile/ProfileView.tsx): the phone layout on the dark theme",
+      "httpStatus": 200,
+      "layout": {
+        "viewportWidth": 390,
+        "scrollWidth": 390,
+        "overflowX": 0,
+        "unclippedOffenders": [],
+        "scrollHeight": 844
+      },
+      "bytes": 209413
+    },
+    {
+      "id": "53",
+      "file": "53-430.png",
+      "route": "/profile/Muddy%234Y22",
+      "viewport": {
+        "width": 430,
+        "height": 900
+      },
+      "dpr": 1.5,
+      "status": "captured",
+      "note": "Crimson Samurai profile on phone (components/shell/ProfileShell.tsx, components/profile/ProfileView.tsx): the phone layout on the dark theme",
+      "httpStatus": 200,
+      "layout": {
+        "viewportWidth": 430,
+        "scrollWidth": 430,
+        "overflowX": 0,
+        "unclippedOffenders": [],
+        "scrollHeight": 900
+      },
+      "bytes": 227154
+    },
+    {
+      "id": "53",
+      "file": "53-768.png",
+      "route": "/profile/Muddy%234Y22",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "dpr": 1.5,
+      "status": "captured",
+      "note": "Crimson Samurai profile on phone (components/shell/ProfileShell.tsx, components/profile/ProfileView.tsx): the phone layout on the dark theme",
+      "httpStatus": 200,
+      "layout": {
+        "viewportWidth": 768,
+        "scrollWidth": 768,
+        "overflowX": 0,
+        "unclippedOffenders": [],
+        "scrollHeight": 1024
+      },
+      "bytes": 390225
+    },
+    {
+      "id": "53",
+      "file": "53-1440.png",
+      "route": "/profile/Muddy%234Y22",
+      "viewport": {
+        "width": 1440,
+        "height": 960
+      },
+      "dpr": 1.5,
+      "status": "captured",
+      "note": "Crimson Samurai profile on phone (components/shell/ProfileShell.tsx, components/profile/ProfileView.tsx): the phone layout on the dark theme",
+      "httpStatus": 200,
+      "layout": {
+        "viewportWidth": 1440,
+        "scrollWidth": 1440,
+        "overflowX": 0,
+        "unclippedOffenders": [],
+        "scrollHeight": 960
+      },
+      "bytes": 408230
+    },
+    {
+      "id": "54",
+      "file": "54-360.png",
+      "route": "/settings/profile",
+      "viewport": {
+        "width": 360,
+        "height": 800
+      },
+      "dpr": 1.5,
+      "status": "captured",
+      "note": "Avatar gallery (components/settings/ProfileSettingsView.tsx, AvatarGallery): the sixteen allowlisted avatars in sprite order, the current av",
+      "httpStatus": 200,
+      "layout": {
+        "viewportWidth": 360,
+        "scrollWidth": 360,
+        "overflowX": 0,
+        "unclippedOffenders": [],
+        "scrollHeight": 800
+      },
+      "bytes": 207877
+    },
+    {
+      "id": "54",
+      "file": "54-390.png",
+      "route": "/settings/profile",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "dpr": 1.5,
+      "status": "captured",
+      "note": "Avatar gallery (components/settings/ProfileSettingsView.tsx, AvatarGallery): the sixteen allowlisted avatars in sprite order, the current av",
+      "httpStatus": 200,
+      "layout": {
+        "viewportWidth": 390,
+        "scrollWidth": 390,
+        "overflowX": 0,
+        "unclippedOffenders": [],
+        "scrollHeight": 844
+      },
+      "bytes": 264345
+    },
+    {
+      "id": "54",
+      "file": "54-430.png",
+      "route": "/settings/profile",
+      "viewport": {
+        "width": 430,
+        "height": 900
+      },
+      "dpr": 1.5,
+      "status": "captured",
+      "note": "Avatar gallery (components/settings/ProfileSettingsView.tsx, AvatarGallery): the sixteen allowlisted avatars in sprite order, the current av",
+      "httpStatus": 200,
+      "layout": {
+        "viewportWidth": 430,
+        "scrollWidth": 430,
+        "overflowX": 0,
+        "unclippedOffenders": [],
+        "scrollHeight": 900
+      },
+      "bytes": 266256
+    },
+    {
+      "id": "54",
+      "file": "54-768.png",
+      "route": "/settings/profile",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "dpr": 1.5,
+      "status": "captured",
+      "note": "Avatar gallery (components/settings/ProfileSettingsView.tsx, AvatarGallery): the sixteen allowlisted avatars in sprite order, the current av",
+      "httpStatus": 200,
+      "layout": {
+        "viewportWidth": 768,
+        "scrollWidth": 768,
+        "overflowX": 0,
+        "unclippedOffenders": [],
+        "scrollHeight": 1024
+      },
+      "bytes": 471907
+    },
+    {
+      "id": "54",
+      "file": "54-1440.png",
+      "route": "/settings/profile",
+      "viewport": {
+        "width": 1440,
+        "height": 960
+      },
+      "dpr": 1.5,
+      "status": "captured",
+      "note": "Avatar gallery (components/settings/ProfileSettingsView.tsx, AvatarGallery): the sixteen allowlisted avatars in sprite order, the current av",
+      "httpStatus": 200,
+      "layout": {
+        "viewportWidth": 1440,
+        "scrollWidth": 1440,
+        "overflowX": 0,
+        "unclippedOffenders": [],
+        "scrollHeight": 960
+      },
+      "bytes": 496205
+    }
+  ]
+}

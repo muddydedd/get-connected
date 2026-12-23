@@ -1,0 +1,521 @@
+{
+  "tool": "tools/measure-perf.mjs",
+  "measuredAt": "2026-12-21T21:55:58.251Z",
+  "baseUrl": "http://127.0.0.1:3100",
+  "environment": {
+    "node": "v26.15.1",
+    "platform": "win32",
+    "browserChannel": "msedge",
+    "note": "Desktop machine running API + Next.js + gateway on loopback; single sample per route."
+  },
+  "build": {
+    "chunkFiles": 107,
+    "totalRawBytes": 4616634,
+    "totalGzipBytes": 1292241,
+    "largest": [
+      {
+        "file": "0o-znlrkaqv8l.js",
+        "rawBytes": 738049,
+        "gzipBytes": 185258,
+        "engine": "three"
+      },
+      {
+        "file": "27694riuw9uda.js",
+        "rawBytes": 557113,
+        "gzipBytes": 131239,
+        "engine": "babylon"
+      },
+      {
+        "file": "3n4vzyrbl7z32.js",
+        "rawBytes": 244785,
+        "gzipBytes": 55065,
+        "engine": "babylon"
+      },
+      {
+        "file": "2gbwnv_fg-eyd.js",
+        "rawBytes": 234745,
+        "gzipBytes": 73644,
+        "engine": null
+      },
+      {
+        "file": "229xwt8y-f9qw.js",
+        "rawBytes": 199548,
+        "gzipBytes": 56045,
+        "engine": null
+      },
+      {
+        "file": "1ft-na5wct-a-.js",
+        "rawBytes": 177609,
+        "gzipBytes": 56451,
+        "engine": null
+      },
+      {
+        "file": "1nhlayri4wtyr.js",
+        "rawBytes": 171449,
+        "gzipBytes": 47507,
+        "engine": null
+      },
+      {
+        "file": "006wy5f8myzfl.js",
+        "rawBytes": 138147,
+        "gzipBytes": 34170,
+        "engine": "babylon"
+      },
+      {
+        "file": "3oou1ig4bawvh.js",
+        "rawBytes": 120953,
+        "gzipBytes": 22773,
+        "engine": "babylon"
+      },
+      {
+        "file": "0cz1d0mv5g_q7.js",
+        "rawBytes": 112594,
+        "gzipBytes": 39520,
+        "engine": null
+      },
+      {
+        "file": "2iq99ggd3sxe9.js",
+        "rawBytes": 112571,
+        "gzipBytes": 22645,
+        "engine": "babylon"
+      },
+      {
+        "file": "2e58u46ze6j9t.js",
+        "rawBytes": 65109,
+        "gzipBytes": 16788,
+        "engine": "babylon"
+      }
+    ],
+    "engineChunks": [
+      {
+        "file": "0o-znlrkaqv8l.js",
+        "rawBytes": 738049,
+        "gzipBytes": 185258,
+        "engine": "three"
+      },
+      {
+        "file": "27694riuw9uda.js",
+        "rawBytes": 557113,
+        "gzipBytes": 131239,
+        "engine": "babylon"
+      },
+      {
+        "file": "3n4vzyrbl7z32.js",
+        "rawBytes": 244785,
+        "gzipBytes": 55065,
+        "engine": "babylon"
+      },
+      {
+        "file": "006wy5f8myzfl.js",
+        "rawBytes": 138147,
+        "gzipBytes": 34170,
+        "engine": "babylon"
+      },
+      {
+        "file": "3oou1ig4bawvh.js",
+        "rawBytes": 120953,
+        "gzipBytes": 22773,
+        "engine": "babylon"
+      },
+      {
+        "file": "2iq99ggd3sxe9.js",
+        "rawBytes": 112571,
+        "gzipBytes": 22645,
+        "engine": "babylon"
+      },
+      {
+        "file": "2e58u46ze6j9t.js",
+        "rawBytes": 65109,
+        "gzipBytes": 16788,
+        "engine": "babylon"
+      },
+      {
+        "file": "24ll6b78vm9cr.js",
+        "rawBytes": 65102,
+        "gzipBytes": 15729,
+        "engine": "babylon"
+      },
+      {
+        "file": "24plzrcd8exwn.js",
+        "rawBytes": 39394,
+        "gzipBytes": 11567,
+        "engine": "babylon"
+      },
+      {
+        "file": "28mavj7tdt0vi.js",
+        "rawBytes": 36663,
+        "gzipBytes": 12763,
+        "engine": "three"
+      },
+      {
+        "file": "3fsdp2i1gh3x5.js",
+        "rawBytes": 31046,
+        "gzipBytes": 10419,
+        "engine": "babylon"
+      },
+      {
+        "file": "0rapn69e12tad.js",
+        "rawBytes": 30186,
+        "gzipBytes": 9758,
+        "engine": "babylon"
+      },
+      {
+        "file": "3pczys008l-lr.js",
+        "rawBytes": 30155,
+        "gzipBytes": 7816,
+        "engine": "babylon"
+      },
+      {
+        "file": "3mukj3bqtp8u8.js",
+        "rawBytes": 29845,
+        "gzipBytes": 8962,
+        "engine": "babylon"
+      },
+      {
+        "file": "32h2-6xd-wbal.js",
+        "rawBytes": 16876,
+        "gzipBytes": 4932,
+        "engine": "babylon"
+      }
+    ],
+    "perRoute": {
+      "/": {
+        "chunks": 0,
+        "rawBytes": 0,
+        "gzipBytes": 0
+      },
+      "/login": {
+        "chunks": 0,
+        "rawBytes": 0,
+        "gzipBytes": 0
+      },
+      "/privacy": {
+        "chunks": 0,
+        "rawBytes": 0,
+        "gzipBytes": 0
+      },
+      "/guidelines": {
+        "chunks": 0,
+        "rawBytes": 0,
+        "gzipBytes": 0
+      },
+      "/feedback": {
+        "chunks": 0,
+        "rawBytes": 0,
+        "gzipBytes": 0
+      },
+      "/dashboard": {
+        "chunks": 0,
+        "rawBytes": 0,
+        "gzipBytes": 0
+      },
+      "/messages": {
+        "chunks": 0,
+        "rawBytes": 0,
+        "gzipBytes": 0
+      },
+      "/offline": {
+        "chunks": 0,
+        "rawBytes": 0,
+        "gzipBytes": 0
+      }
+    }
+  },
+  "coldLoads": [
+    {
+      "route": "/",
+      "status": 200,
+      "wallMs": 1378,
+      "ttfbMs": 37.1,
+      "fcpMs": 580,
+      "lcpMs": 580,
+      "domContentLoadedMs": 57.9,
+      "loadMs": 155.1,
+      "longTasks": 0,
+      "longTaskMs": 0,
+      "jsRequests": 17,
+      "jsTransferBytes": 266294,
+      "totalTransferBytes": 1913469,
+      "transferByType": {
+        "document": 5520,
+        "stylesheet": 24626,
+        "font": 74947,
+        "script": 266294,
+        "image": 1519121,
+        "xhr": 1659,
+        "fetch": 20535,
+        "other": 767
+      },
+      "engineChunksRequested": [],
+      "routeInitialJs": {
+        "chunks": 0,
+        "rawBytes": 0,
+        "gzipBytes": 0
+      }
+    },
+    {
+      "route": "/privacy",
+      "status": 200,
+      "wallMs": 1334,
+      "ttfbMs": 5.2,
+      "fcpMs": 56,
+      "lcpMs": 56,
+      "domContentLoadedMs": 22.8,
+      "loadMs": 113.3,
+      "longTasks": 0,
+      "longTaskMs": 0,
+      "jsRequests": 15,
+      "jsTransferBytes": 258119,
+      "totalTransferBytes": 398930,
+      "transferByType": {
+        "document": 6005,
+        "stylesheet": 24626,
+        "font": 74947,
+        "script": 258119,
+        "xhr": 1874,
+        "fetch": 32592,
+        "other": 767
+      },
+      "engineChunksRequested": [],
+      "routeInitialJs": {
+        "chunks": 0,
+        "rawBytes": 0,
+        "gzipBytes": 0
+      }
+    },
+    {
+      "route": "/guidelines",
+      "status": 200,
+      "wallMs": 1340,
+      "ttfbMs": 5.2,
+      "fcpMs": 48,
+      "lcpMs": 48,
+      "domContentLoadedMs": 23.7,
+      "loadMs": 116.6,
+      "longTasks": 0,
+      "longTaskMs": 0,
+      "jsRequests": 15,
+      "jsTransferBytes": 258134,
+      "totalTransferBytes": 398578,
+      "transferByType": {
+        "document": 5638,
+        "stylesheet": 24626,
+        "font": 74947,
+        "script": 258134,
+        "xhr": 1874,
+        "fetch": 32592,
+        "other": 767
+      },
+      "engineChunksRequested": [],
+      "routeInitialJs": {
+        "chunks": 0,
+        "rawBytes": 0,
+        "gzipBytes": 0
+      }
+    },
+    {
+      "route": "/login",
+      "status": 200,
+      "wallMs": 1338,
+      "ttfbMs": 5.8,
+      "fcpMs": 48,
+      "lcpMs": 48,
+      "domContentLoadedMs": 24.1,
+      "loadMs": 116.7,
+      "longTasks": 0,
+      "longTaskMs": 0,
+      "jsRequests": 16,
+      "jsTransferBytes": 265137,
+      "totalTransferBytes": 384946,
+      "transferByType": {
+        "document": 5147,
+        "stylesheet": 24626,
+        "font": 74947,
+        "script": 265137,
+        "other": 762,
+        "xhr": 1659,
+        "fetch": 12668
+      },
+      "engineChunksRequested": [],
+      "routeInitialJs": {
+        "chunks": 0,
+        "rawBytes": 0,
+        "gzipBytes": 0
+      }
+    },
+    {
+      "route": "/feedback",
+      "status": 200,
+      "wallMs": 1331,
+      "ttfbMs": 4.1,
+      "fcpMs": 44,
+      "lcpMs": 44,
+      "domContentLoadedMs": 22.2,
+      "loadMs": 110,
+      "longTasks": 0,
+      "longTaskMs": 0,
+      "jsRequests": 16,
+      "jsTransferBytes": 261377,
+      "totalTransferBytes": 382001,
+      "transferByType": {
+        "document": 5772,
+        "font": 74947,
+        "stylesheet": 24626,
+        "script": 261377,
+        "other": 762,
+        "fetch": 12643,
+        "xhr": 1874
+      },
+      "engineChunksRequested": [],
+      "routeInitialJs": {
+        "chunks": 0,
+        "rawBytes": 0,
+        "gzipBytes": 0
+      }
+    },
+    {
+      "route": "/offline",
+      "status": 200,
+      "wallMs": 1313,
+      "ttfbMs": 12.8,
+      "fcpMs": 44,
+      "lcpMs": 44,
+      "domContentLoadedMs": 27.2,
+      "loadMs": 105.4,
+      "longTasks": 0,
+      "longTaskMs": 0,
+      "jsRequests": 16,
+      "jsTransferBytes": 261370,
+      "totalTransferBytes": 388081,
+      "transferByType": {
+        "document": 4864,
+        "font": 74947,
+        "stylesheet": 24626,
+        "script": 261370,
+        "fetch": 21507,
+        "other": 767
+      },
+      "engineChunksRequested": [],
+      "routeInitialJs": {
+        "chunks": 0,
+        "rawBytes": 0,
+        "gzipBytes": 0
+      }
+    },
+    {
+      "route": "/dashboard",
+      "status": 200,
+      "wallMs": 1339,
+      "ttfbMs": 14.4,
+      "fcpMs": 44,
+      "lcpMs": 428,
+      "domContentLoadedMs": 38.2,
+      "loadMs": 116.2,
+      "longTasks": 0,
+      "longTaskMs": 0,
+      "jsRequests": 19,
+      "jsTransferBytes": 302457,
+      "totalTransferBytes": 4811293,
+      "transferByType": {
+        "document": 4548,
+        "font": 74947,
+        "stylesheet": 24626,
+        "script": 302457,
+        "xhr": 2448,
+        "fetch": 31651,
+        "other": 762,
+        "image": 4369854
+      },
+      "engineChunksRequested": [],
+      "routeInitialJs": {
+        "chunks": 0,
+        "rawBytes": 0,
+        "gzipBytes": 0
+      }
+    },
+    {
+      "route": "/messages",
+      "status": 200,
+      "wallMs": 1309,
+      "ttfbMs": 4.1,
+      "fcpMs": 28,
+      "lcpMs": 140,
+      "domContentLoadedMs": 17.1,
+      "loadMs": 102.1,
+      "longTasks": 0,
+      "longTaskMs": 0,
+      "jsRequests": 17,
+      "jsTransferBytes": 278989,
+      "totalTransferBytes": 3317601,
+      "transferByType": {
+        "document": 4590,
+        "stylesheet": 24626,
+        "font": 74947,
+        "script": 278989,
+        "xhr": 1912,
+        "fetch": 26630,
+        "other": 767,
+        "image": 2905140
+      },
+      "engineChunksRequested": [],
+      "routeInitialJs": {
+        "chunks": 0,
+        "rawBytes": 0,
+        "gzipBytes": 0
+      }
+    }
+  ],
+  "frameProbe": {
+    "scenario": "landing page, pointer moving over the hero for ~2.2 s, 1440x960 @ DPR 1.5",
+    "frames": 317,
+    "avgFrameMs": 6.94,
+    "fpsFromMean": 144.1,
+    "p95FrameMs": 20.8,
+    "maxFrameMs": 100,
+    "framesOver25ms": 14,
+    "canvasesBefore": 0,
+    "canvasesDuring": 1
+  },
+  "sceneSwitches": {
+    "scenario": "5 x (landing -> privacy -> landing), JS heap after forced GC",
+    "heapStartBytes": 5566400,
+    "heapAfterEachCycleBytes": [
+      5596044,
+      5596928,
+      5597236,
+      5597608,
+      5598552
+    ],
+    "heapAfterBytes": 5598552,
+    "growthBytes": 32152,
+    "canvasesAfterLeavingLanding": 0
+  },
+  "socketVolume": {
+    "scenario": "signed-in member idle on /dashboard for 10 s after load",
+    "transport": "websocket",
+    "websocketConnections": 2,
+    "framesReceived": 0,
+    "bytesReceived": 0,
+    "framesSent": 0,
+    "bytesSent": 0,
+    "socketIoHttpRequests": 0,
+    "totalsDuringLoadAndIdle": {
+      "created": 2,
+      "receivedFrames": 5,
+      "receivedBytes": 381,
+      "sentFrames": 5,
+      "sentBytes": 0,
+      "url": "ws://127.0.0.1:3100/socket.io/?EIO=4&transport=websocket&sid=HCZ5MrS1NO-Fj8jnAABJ"
+    }
+  },
+  "rateLimit": {
+    "scenario": "POST /api/auth/login for one unknown account ID from one client",
+    "attempts": 1,
+    "statuses": [
+      429
+    ],
+    "first429AtAttempt": 1,
+    "retryAfterHeader": null,
+    "message": "Too many attempts. Please wait a few minutes and try again."
+  }
+}

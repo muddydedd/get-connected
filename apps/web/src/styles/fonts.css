@@ -1,0 +1,44 @@
+/*
+ * Self-hosted fonts (Phase 04, P04.01; Space Grotesk added in Phase 19).
+ *
+ * The faces below are the final-cascade type system of Minimal Retro v2
+ * (design/html/reference.css): Jersey 10 for display headings and the wordmark,
+ * DM Sans for body copy, IBM Plex Mono for metadata and controls, Silkscreen
+ * for uppercase labels, and Space Grotesk (the reference `S` face) for the
+ * chess board coordinates on screen 12. Files are byte copies of
+ * design/assets; licences are served from /fonts/licenses/.
+ *
+ * Each face keeps the same descriptors as the reference stylesheet (no weight
+ * range -> the variable DM Sans renders at its default 400 instance, exactly
+ * as the approved renders do). `swap` avoids invisible text while loading.
+ */
+@font-face {
+  font-family: 'Jersey 10';
+  src: url('/fonts/jersey-10-latin-400-normal.woff2') format('woff2');
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'DM Sans';
+  src: url('/fonts/dm-sans-latin-wght-normal.woff2') format('woff2');
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'IBM Plex Mono';
+  src: url('/fonts/ibm-plex-mono-latin-400-normal.woff2') format('woff2');
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Silkscreen';
+  src: url('/fonts/silkscreen-latin-400-normal.woff2') format('woff2');
+  font-display: swap;
+}
+
+/* Reference alias `S`: board coordinates on screen 12 (Phase 19). */
+@font-face {
+  font-family: 'Space Grotesk';
+  src: url('/fonts/space-grotesk-latin-wght-normal.woff2') format('woff2');
+  font-display: swap;
+}

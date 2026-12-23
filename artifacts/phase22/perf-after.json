@@ -1,0 +1,1371 @@
+{
+  "tool": "tools/measure-perf.mjs",
+  "measuredAt": "2026-12-21T22:00:17.073Z",
+  "baseUrl": "http://127.0.0.1:3100",
+  "environment": {
+    "node": "v26.15.1",
+    "platform": "win32",
+    "browserChannel": "msedge",
+    "note": "Desktop machine running API + Next.js + gateway on loopback; single sample per route."
+  },
+  "build": {
+    "chunkFiles": 107,
+    "totalRawBytes": 4616705,
+    "totalGzipBytes": 1292264,
+    "largest": [
+      {
+        "file": "0o-znlrkaqv8l.js",
+        "rawBytes": 738049,
+        "gzipBytes": 185258,
+        "engine": "three"
+      },
+      {
+        "file": "1hnomr2uhcqqz.js",
+        "rawBytes": 557143,
+        "gzipBytes": 131249,
+        "engine": "babylon"
+      },
+      {
+        "file": "3n4vzyrbl7z32.js",
+        "rawBytes": 244785,
+        "gzipBytes": 55065,
+        "engine": "babylon"
+      },
+      {
+        "file": "2gbwnv_fg-eyd.js",
+        "rawBytes": 234745,
+        "gzipBytes": 73644,
+        "engine": null
+      },
+      {
+        "file": "229xwt8y-f9qw.js",
+        "rawBytes": 199548,
+        "gzipBytes": 56045,
+        "engine": null
+      },
+      {
+        "file": "1ft-na5wct-a-.js",
+        "rawBytes": 177609,
+        "gzipBytes": 56451,
+        "engine": null
+      },
+      {
+        "file": "1nhlayri4wtyr.js",
+        "rawBytes": 171449,
+        "gzipBytes": 47507,
+        "engine": null
+      },
+      {
+        "file": "006wy5f8myzfl.js",
+        "rawBytes": 138147,
+        "gzipBytes": 34170,
+        "engine": "babylon"
+      },
+      {
+        "file": "3oou1ig4bawvh.js",
+        "rawBytes": 120953,
+        "gzipBytes": 22773,
+        "engine": "babylon"
+      },
+      {
+        "file": "0cz1d0mv5g_q7.js",
+        "rawBytes": 112594,
+        "gzipBytes": 39520,
+        "engine": null
+      },
+      {
+        "file": "2iq99ggd3sxe9.js",
+        "rawBytes": 112571,
+        "gzipBytes": 22645,
+        "engine": "babylon"
+      },
+      {
+        "file": "2e58u46ze6j9t.js",
+        "rawBytes": 65109,
+        "gzipBytes": 16788,
+        "engine": "babylon"
+      }
+    ],
+    "engineChunks": [
+      {
+        "file": "0o-znlrkaqv8l.js",
+        "rawBytes": 738049,
+        "gzipBytes": 185258,
+        "engine": "three"
+      },
+      {
+        "file": "1hnomr2uhcqqz.js",
+        "rawBytes": 557143,
+        "gzipBytes": 131249,
+        "engine": "babylon"
+      },
+      {
+        "file": "3n4vzyrbl7z32.js",
+        "rawBytes": 244785,
+        "gzipBytes": 55065,
+        "engine": "babylon"
+      },
+      {
+        "file": "006wy5f8myzfl.js",
+        "rawBytes": 138147,
+        "gzipBytes": 34170,
+        "engine": "babylon"
+      },
+      {
+        "file": "3oou1ig4bawvh.js",
+        "rawBytes": 120953,
+        "gzipBytes": 22773,
+        "engine": "babylon"
+      },
+      {
+        "file": "2iq99ggd3sxe9.js",
+        "rawBytes": 112571,
+        "gzipBytes": 22645,
+        "engine": "babylon"
+      },
+      {
+        "file": "2e58u46ze6j9t.js",
+        "rawBytes": 65109,
+        "gzipBytes": 16788,
+        "engine": "babylon"
+      },
+      {
+        "file": "24ll6b78vm9cr.js",
+        "rawBytes": 65102,
+        "gzipBytes": 15729,
+        "engine": "babylon"
+      },
+      {
+        "file": "24plzrcd8exwn.js",
+        "rawBytes": 39394,
+        "gzipBytes": 11567,
+        "engine": "babylon"
+      },
+      {
+        "file": "28mavj7tdt0vi.js",
+        "rawBytes": 36663,
+        "gzipBytes": 12763,
+        "engine": "three"
+      },
+      {
+        "file": "3fsdp2i1gh3x5.js",
+        "rawBytes": 31046,
+        "gzipBytes": 10419,
+        "engine": "babylon"
+      },
+      {
+        "file": "0rapn69e12tad.js",
+        "rawBytes": 30186,
+        "gzipBytes": 9758,
+        "engine": "babylon"
+      },
+      {
+        "file": "3pczys008l-lr.js",
+        "rawBytes": 30155,
+        "gzipBytes": 7816,
+        "engine": "babylon"
+      },
+      {
+        "file": "3mukj3bqtp8u8.js",
+        "rawBytes": 29845,
+        "gzipBytes": 8962,
+        "engine": "babylon"
+      },
+      {
+        "file": "32h2-6xd-wbal.js",
+        "rawBytes": 16876,
+        "gzipBytes": 4932,
+        "engine": "babylon"
+      }
+    ],
+    "engineTotals": {
+      "three": {
+        "files": [
+          "0o-znlrkaqv8l.js",
+          "28mavj7tdt0vi.js"
+        ],
+        "rawBytes": 774712,
+        "gzipBytes": 198021
+      },
+      "babylon": {
+        "files": [
+          "1hnomr2uhcqqz.js",
+          "3n4vzyrbl7z32.js",
+          "006wy5f8myzfl.js",
+          "3oou1ig4bawvh.js",
+          "2iq99ggd3sxe9.js",
+          "2e58u46ze6j9t.js",
+          "24ll6b78vm9cr.js",
+          "24plzrcd8exwn.js",
+          "3fsdp2i1gh3x5.js",
+          "0rapn69e12tad.js",
+          "3pczys008l-lr.js",
+          "3mukj3bqtp8u8.js",
+          "32h2-6xd-wbal.js"
+        ],
+        "rawBytes": 1481312,
+        "gzipBytes": 351873
+      }
+    },
+    "perRouteInitialJs": "measured per route in coldLoads[].assets.scripts (browser, cache disabled)"
+  },
+  "coldLoads": [
+    {
+      "route": "/",
+      "status": 200,
+      "wallMs": 1382,
+      "ttfbMs": 21,
+      "fcpMs": 552,
+      "lcpMs": 552,
+      "domContentLoadedMs": 57.5,
+      "loadMs": 164.2,
+      "longTasks": 0,
+      "longTaskMs": 0,
+      "jsRequests": 17,
+      "jsTransferBytes": 266311,
+      "jsDecodedBytes": 814632,
+      "totalTransferBytes": 1913509,
+      "transferByType": {
+        "document": 5520,
+        "stylesheet": 24626,
+        "font": 74947,
+        "script": 266311,
+        "image": 1519121,
+        "xhr": 1659,
+        "fetch": 20558,
+        "other": 767
+      },
+      "engineChunksRequested": [],
+      "assets": {
+        "scripts": [
+          {
+            "type": "script",
+            "name": "/_next/static/chunks/2gbwnv_fg-eyd.js",
+            "transferBytes": 74411
+          },
+          {
+            "type": "script",
+            "name": "/_next/static/chunks/229xwt8y-f9qw.js",
+            "transferBytes": 56755
+          },
+          {
+            "type": "script",
+            "name": "/_next/static/chunks/1nhlayri4wtyr.js",
+            "transferBytes": 48173
+          },
+          {
+            "type": "script",
+            "name": "/_next/static/chunks/1823yxjn1qhx6.js",
+            "transferBytes": 16501
+          },
+          {
+            "type": "script",
+            "name": "/_next/static/chunks/1_si3s5um01-9.js",
+            "transferBytes": 11727
+          },
+          {
+            "type": "script",
+            "name": "/_next/static/chunks/44bsgwo3u2hao.js",
+            "transferBytes": 11128
+          },
+          {
+            "type": "script",
+            "name": "/_next/static/chunks/33fv-vru4okna.js",
+            "transferBytes": 8760
+          },
+          {
+            "type": "script",
+            "name": "/_next/static/chunks/30s-3yv__cjnv.js",
+            "transferBytes": 8198
+          },
+          {
+            "type": "script",
+            "name": "/_next/static/chunks/11__k_2muoqe0.js",
+            "transferBytes": 5895
+          },
+          {
+            "type": "script",
+            "name": "/_next/static/chunks/3cbnmbj_9gf_2.js",
+            "transferBytes": 4912
+          },
+          {
+            "type": "script",
+            "name": "/_next/static/chunks/turbopack-2lihmh2pdnr2x.js",
+            "transferBytes": 4697
+          },
+          {
+            "type": "script",
+            "name": "/_next/static/chunks/2gxr21y1ttqbr.js",
+            "transferBytes": 4050
+          },
+          {
+            "type": "script",
+            "name": "/_next/static/chunks/2coje3j_f2s76.js",
+            "transferBytes": 3268
+          },
+          {
+            "type": "script",
+            "name": "/_next/static/chunks/2k1rdepn4u4l2.js",
+            "transferBytes": 3058
+          },
+          {
+            "type": "script",
+            "name": "/_next/static/chunks/1tr5rte2nl6as.js",
+            "transferBytes": 2134
+          },
+          {
+            "type": "script",
+            "name": "/_next/static/chunks/16vkwmvxy_7mh.js",
+            "transferBytes": 1380
+          },
+          {
+            "type": "script",
+            "name": "/_next/static/chunks/3zl6ghu-uy4g5.js",
+            "transferBytes": 1264
+          }
+        ],
+        "largestImages": [
+          {
+            "type": "image",
+            "name": "/art/hero.png",
+            "transferBytes": 1519121
+          }
+        ],
+        "largestFonts": [
+          {
+            "type": "font",
+            "name": "/fonts/dm-sans-latin-wght-normal.woff2",
+            "transferBytes": 37354
+          },
+          {
+            "type": "font",
+            "name": "/fonts/ibm-plex-mono-latin-400-normal.woff2",
+            "transferBytes": 15070
+          },
+          {
+            "type": "font",
+            "name": "/fonts/jersey-10-latin-400-normal.woff2",
+            "transferBytes": 13698
+          },
+          {
+            "type": "font",
+            "name": "/fonts/silkscreen-latin-400-normal.woff2",
+            "transferBytes": 8825
+          }
+        ]
+      }
+    },
+    {
+      "route": "/privacy",
+      "status": 200,
+      "wallMs": 1311,
+      "ttfbMs": 4.3,
+      "fcpMs": 48,
+      "lcpMs": 48,
+      "domContentLoadedMs": 19.1,
+      "loadMs": 101.4,
+      "longTasks": 0,
+      "longTaskMs": 0,
+      "jsRequests": 15,
+      "jsTransferBytes": 258106,
+      "jsDecodedBytes": 796487,
+      "totalTransferBytes": 398935,
+      "transferByType": {
+        "document": 6008,
+        "stylesheet": 24626,
+        "font": 74947,
+        "script": 258106,
+        "xhr": 1874,
+        "fetch": 32612,
+        "other": 762
+      },
+      "engineChunksRequested": [],
+      "assets": {
+        "scripts": [
+          {
+            "type": "script",
+            "name": "/_next/static/chunks/2gbwnv_fg-eyd.js",
+            "transferBytes": 74403
+          },
+          {
+            "type": "script",
+            "name": "/_next/static/chunks/229xwt8y-f9qw.js",
+            "transferBytes": 56763
+          },
+          {
+            "type": "script",
+            "name": "/_next/static/chunks/1nhlayri4wtyr.js",
+            "transferBytes": 48158
+          },
+          {
+            "type": "script",
+            "name": "/_next/static/chunks/1823yxjn1qhx6.js",
+            "transferBytes": 16496
+          },
+          {
+            "type": "script",
+            "name": "/_next/static/chunks/1_si3s5um01-9.js",
+            "transferBytes": 11727
+          },
+          {
+            "type": "script",
+            "name": "/_next/static/chunks/44bsgwo3u2hao.js",
+            "transferBytes": 11123
+          },
+          {
+            "type": "script",
+            "name": "/_next/static/chunks/33fv-vru4okna.js",
+            "transferBytes": 8760
+          },
+          {
+            "type": "script",
+            "name": "/_next/static/chunks/30s-3yv__cjnv.js",
+            "transferBytes": 8198
+          },
+          {
+            "type": "script",
+            "name": "/_next/static/chunks/11__k_2muoqe0.js",
+            "transferBytes": 5895
+          },
+          {
+            "type": "script",
+            "name": "/_next/static/chunks/turbopack-2lihmh2pdnr2x.js",
+            "transferBytes": 4702
+          },
+          {
+            "type": "script",
+            "name": "/_next/static/chunks/2gxr21y1ttqbr.js",
+            "transferBytes": 4050
+          },
+          {
+            "type": "script",
+            "name": "/_next/static/chunks/2k1rdepn4u4l2.js",
+            "transferBytes": 3058
+          },
+          {
+            "type": "script",
+            "name": "/_next/static/chunks/1tr5rte2nl6as.js",
+            "transferBytes": 2129
+          },
+          {
+            "type": "script",
+            "name": "/_next/static/chunks/16vkwmvxy_7mh.js",
+            "transferBytes": 1380
+          },
+          {
+            "type": "script",
+            "name": "/_next/static/chunks/3zl6ghu-uy4g5.js",
+            "transferBytes": 1264
+          }
+        ],
+        "largestImages": [],
+        "largestFonts": [
+          {
+            "type": "font",
+            "name": "/fonts/dm-sans-latin-wght-normal.woff2",
+            "transferBytes": 37354
+          },
+          {
+            "type": "font",
+            "name": "/fonts/ibm-plex-mono-latin-400-normal.woff2",
+            "transferBytes": 15070
+          },
+          {
+            "type": "font",
+            "name": "/fonts/jersey-10-latin-400-normal.woff2",
+            "transferBytes": 13698
+          },
+          {
+            "type": "font",
+            "name": "/fonts/silkscreen-latin-400-normal.woff2",
+            "transferBytes": 8825
+          }
+        ]
+      }
+    },
+    {
+      "route": "/guidelines",
+      "status": 200,
+      "wallMs": 1319,
+      "ttfbMs": 4.7,
+      "fcpMs": 72,
+      "lcpMs": 72,
+      "domContentLoadedMs": 20.1,
+      "loadMs": 106.6,
+      "longTasks": 0,
+      "longTaskMs": 0,
+      "jsRequests": 15,
+      "jsTransferBytes": 258104,
+      "jsDecodedBytes": 796487,
+      "totalTransferBytes": 398576,
+      "transferByType": {
+        "document": 5641,
+        "font": 74947,
+        "stylesheet": 24626,
+        "script": 258104,
+        "xhr": 1874,
+        "fetch": 32617,
+        "other": 767
+      },
+      "engineChunksRequested": [],
+      "assets": {
+        "scripts": [
+          {
+            "type": "script",
+            "name": "/_next/static/chunks/2gbwnv_fg-eyd.js",
+            "transferBytes": 74411
+          },
+          {
+            "type": "script",
+            "name": "/_next/static/chunks/229xwt8y-f9qw.js",
+            "transferBytes": 56763
+          },
+          {
+            "type": "script",
+            "name": "/_next/static/chunks/1nhlayri4wtyr.js",
+            "transferBytes": 48158
+          },
+          {
+            "type": "script",
+            "name": "/_next/static/chunks/1823yxjn1qhx6.js",
+            "transferBytes": 16496
+          },
+          {
+            "type": "script",
+            "name": "/_next/static/chunks/1_si3s5um01-9.js",
+            "transferBytes": 11722
+          },
+          {
+            "type": "script",
+            "name": "/_next/static/chunks/44bsgwo3u2hao.js",
+            "transferBytes": 11123
+          },
+          {
+            "type": "script",
+            "name": "/_next/static/chunks/33fv-vru4okna.js",
+            "transferBytes": 8760
+          },
+          {
+            "type": "script",
+            "name": "/_next/static/chunks/30s-3yv__cjnv.js",
+            "transferBytes": 8198
+          },
+          {
+            "type": "script",
+            "name": "/_next/static/chunks/11__k_2muoqe0.js",
+            "transferBytes": 5895
+          },
+          {
+            "type": "script",
+            "name": "/_next/static/chunks/turbopack-2lihmh2pdnr2x.js",
+            "transferBytes": 4702
+          },
+          {
+            "type": "script",
+            "name": "/_next/static/chunks/2gxr21y1ttqbr.js",
+            "transferBytes": 4045
+          },
+          {
+            "type": "script",
+            "name": "/_next/static/chunks/2k1rdepn4u4l2.js",
+            "transferBytes": 3058
+          },
+          {
+            "type": "script",
+            "name": "/_next/static/chunks/1tr5rte2nl6as.js",
+            "transferBytes": 2129
+          },
+          {
+            "type": "script",
+            "name": "/_next/static/chunks/16vkwmvxy_7mh.js",
+            "transferBytes": 1380
+          },
+          {
+            "type": "script",
+            "name": "/_next/static/chunks/3zl6ghu-uy4g5.js",
+            "transferBytes": 1264
+          }
+        ],
+        "largestImages": [],
+        "largestFonts": [
+          {
+            "type": "font",
+            "name": "/fonts/dm-sans-latin-wght-normal.woff2",
+            "transferBytes": 37354
+          },
+          {
+            "type": "font",
+            "name": "/fonts/ibm-plex-mono-latin-400-normal.woff2",
+            "transferBytes": 15070
+          },
+          {
+            "type": "font",
+            "name": "/fonts/jersey-10-latin-400-normal.woff2",
+            "transferBytes": 13698
+          },
+          {
+            "type": "font",
+            "name": "/fonts/silkscreen-latin-400-normal.woff2",
+            "transferBytes": 8825
+          }
+        ]
+      }
+    },
+    {
+      "route": "/login",
+      "status": 200,
+      "wallMs": 1313,
+      "ttfbMs": 4.5,
+      "fcpMs": 40,
+      "lcpMs": 40,
+      "domContentLoadedMs": 20.1,
+      "loadMs": 98.5,
+      "longTasks": 0,
+      "longTaskMs": 0,
+      "jsRequests": 16,
+      "jsTransferBytes": 265159,
+      "jsDecodedBytes": 814562,
+      "totalTransferBytes": 384994,
+      "transferByType": {
+        "document": 5148,
+        "font": 74947,
+        "stylesheet": 24626,
+        "script": 265159,
+        "xhr": 1659,
+        "fetch": 12693,
+        "other": 762
+      },
+      "engineChunksRequested": [],
+      "assets": {
+        "scripts": [
+          {
+            "type": "script",
+            "name": "/_next/static/chunks/2gbwnv_fg-eyd.js",
+            "transferBytes": 74403
+          },
+          {
+            "type": "script",
+            "name": "/_next/static/chunks/229xwt8y-f9qw.js",
+            "transferBytes": 56763
+          },
+          {
+            "type": "script",
+            "name": "/_next/static/chunks/1nhlayri4wtyr.js",
+            "transferBytes": 48165
+          },
+          {
+            "type": "script",
+            "name": "/_next/static/chunks/1823yxjn1qhx6.js",
+            "transferBytes": 16501
+          },
+          {
+            "type": "script",
+            "name": "/_next/static/chunks/1_si3s5um01-9.js",
+            "transferBytes": 11722
+          },
+          {
+            "type": "script",
+            "name": "/_next/static/chunks/44bsgwo3u2hao.js",
+            "transferBytes": 11128
+          },
+          {
+            "type": "script",
+            "name": "/_next/static/chunks/33fv-vru4okna.js",
+            "transferBytes": 8760
+          },
+          {
+            "type": "script",
+            "name": "/_next/static/chunks/30s-3yv__cjnv.js",
+            "transferBytes": 8198
+          },
+          {
+            "type": "script",
+            "name": "/_next/static/chunks/2weuu239cucfm.js",
+            "transferBytes": 7041
+          },
+          {
+            "type": "script",
+            "name": "/_next/static/chunks/11__k_2muoqe0.js",
+            "transferBytes": 5895
+          },
+          {
+            "type": "script",
+            "name": "/_next/static/chunks/turbopack-2lihmh2pdnr2x.js",
+            "transferBytes": 4702
+          },
+          {
+            "type": "script",
+            "name": "/_next/static/chunks/2gxr21y1ttqbr.js",
+            "transferBytes": 4050
+          },
+          {
+            "type": "script",
+            "name": "/_next/static/chunks/2k1rdepn4u4l2.js",
+            "transferBytes": 3058
+          },
+          {
+            "type": "script",
+            "name": "/_next/static/chunks/1tr5rte2nl6as.js",
+            "transferBytes": 2134
+          },
+          {
+            "type": "script",
+            "name": "/_next/static/chunks/16vkwmvxy_7mh.js",
+            "transferBytes": 1375
+          },
+          {
+            "type": "script",
+            "name": "/_next/static/chunks/3zl6ghu-uy4g5.js",
+            "transferBytes": 1264
+          }
+        ],
+        "largestImages": [],
+        "largestFonts": [
+          {
+            "type": "font",
+            "name": "/fonts/dm-sans-latin-wght-normal.woff2",
+            "transferBytes": 37354
+          },
+          {
+            "type": "font",
+            "name": "/fonts/ibm-plex-mono-latin-400-normal.woff2",
+            "transferBytes": 15070
+          },
+          {
+            "type": "font",
+            "name": "/fonts/jersey-10-latin-400-normal.woff2",
+            "transferBytes": 13698
+          },
+          {
+            "type": "font",
+            "name": "/fonts/silkscreen-latin-400-normal.woff2",
+            "transferBytes": 8825
+          }
+        ]
+      }
+    },
+    {
+      "route": "/feedback",
+      "status": 200,
+      "wallMs": 1324,
+      "ttfbMs": 4.6,
+      "fcpMs": 56,
+      "lcpMs": 56,
+      "domContentLoadedMs": 22.1,
+      "loadMs": 102.7,
+      "longTasks": 0,
+      "longTaskMs": 0,
+      "jsRequests": 16,
+      "jsTransferBytes": 261387,
+      "jsDecodedBytes": 803598,
+      "totalTransferBytes": 382022,
+      "transferByType": {
+        "document": 5773,
+        "font": 74947,
+        "stylesheet": 24626,
+        "script": 261387,
+        "xhr": 1874,
+        "fetch": 12648,
+        "other": 767
+      },
+      "engineChunksRequested": [],
+      "assets": {
+        "scripts": [
+          {
+            "type": "script",
+            "name": "/_next/static/chunks/2gbwnv_fg-eyd.js",
+            "transferBytes": 74411
+          },
+          {
+            "type": "script",
+            "name": "/_next/static/chunks/229xwt8y-f9qw.js",
+            "transferBytes": 56763
+          },
+          {
+            "type": "script",
+            "name": "/_next/static/chunks/1nhlayri4wtyr.js",
+            "transferBytes": 48158
+          },
+          {
+            "type": "script",
+            "name": "/_next/static/chunks/1823yxjn1qhx6.js",
+            "transferBytes": 16501
+          },
+          {
+            "type": "script",
+            "name": "/_next/static/chunks/1_si3s5um01-9.js",
+            "transferBytes": 11727
+          },
+          {
+            "type": "script",
+            "name": "/_next/static/chunks/44bsgwo3u2hao.js",
+            "transferBytes": 11123
+          },
+          {
+            "type": "script",
+            "name": "/_next/static/chunks/33fv-vru4okna.js",
+            "transferBytes": 8760
+          },
+          {
+            "type": "script",
+            "name": "/_next/static/chunks/30s-3yv__cjnv.js",
+            "transferBytes": 8198
+          },
+          {
+            "type": "script",
+            "name": "/_next/static/chunks/11__k_2muoqe0.js",
+            "transferBytes": 5895
+          },
+          {
+            "type": "script",
+            "name": "/_next/static/chunks/turbopack-2lihmh2pdnr2x.js",
+            "transferBytes": 4702
+          },
+          {
+            "type": "script",
+            "name": "/_next/static/chunks/2gxr21y1ttqbr.js",
+            "transferBytes": 4050
+          },
+          {
+            "type": "script",
+            "name": "/_next/static/chunks/2coje3j_f2s76.js",
+            "transferBytes": 3268
+          },
+          {
+            "type": "script",
+            "name": "/_next/static/chunks/2k1rdepn4u4l2.js",
+            "transferBytes": 3053
+          },
+          {
+            "type": "script",
+            "name": "/_next/static/chunks/1tr5rte2nl6as.js",
+            "transferBytes": 2134
+          },
+          {
+            "type": "script",
+            "name": "/_next/static/chunks/16vkwmvxy_7mh.js",
+            "transferBytes": 1380
+          },
+          {
+            "type": "script",
+            "name": "/_next/static/chunks/3zl6ghu-uy4g5.js",
+            "transferBytes": 1264
+          }
+        ],
+        "largestImages": [],
+        "largestFonts": [
+          {
+            "type": "font",
+            "name": "/fonts/dm-sans-latin-wght-normal.woff2",
+            "transferBytes": 37354
+          },
+          {
+            "type": "font",
+            "name": "/fonts/ibm-plex-mono-latin-400-normal.woff2",
+            "transferBytes": 15070
+          },
+          {
+            "type": "font",
+            "name": "/fonts/jersey-10-latin-400-normal.woff2",
+            "transferBytes": 13698
+          },
+          {
+            "type": "font",
+            "name": "/fonts/silkscreen-latin-400-normal.woff2",
+            "transferBytes": 8825
+          }
+        ]
+      }
+    },
+    {
+      "route": "/offline",
+      "status": 200,
+      "wallMs": 1323,
+      "ttfbMs": 13,
+      "fcpMs": 48,
+      "lcpMs": 48,
+      "domContentLoadedMs": 28.7,
+      "loadMs": 106.2,
+      "longTasks": 0,
+      "longTaskMs": 0,
+      "jsRequests": 16,
+      "jsTransferBytes": 261365,
+      "jsDecodedBytes": 803598,
+      "totalTransferBytes": 388102,
+      "transferByType": {
+        "document": 4866,
+        "font": 74947,
+        "stylesheet": 24626,
+        "script": 261365,
+        "fetch": 21531,
+        "other": 767
+      },
+      "engineChunksRequested": [],
+      "assets": {
+        "scripts": [
+          {
+            "type": "script",
+            "name": "/_next/static/chunks/2gbwnv_fg-eyd.js",
+            "transferBytes": 74389
+          },
+          {
+            "type": "script",
+            "name": "/_next/static/chunks/229xwt8y-f9qw.js",
+            "transferBytes": 56763
+          },
+          {
+            "type": "script",
+            "name": "/_next/static/chunks/1nhlayri4wtyr.js",
+            "transferBytes": 48173
+          },
+          {
+            "type": "script",
+            "name": "/_next/static/chunks/1823yxjn1qhx6.js",
+            "transferBytes": 16501
+          },
+          {
+            "type": "script",
+            "name": "/_next/static/chunks/1_si3s5um01-9.js",
+            "transferBytes": 11727
+          },
+          {
+            "type": "script",
+            "name": "/_next/static/chunks/44bsgwo3u2hao.js",
+            "transferBytes": 11128
+          },
+          {
+            "type": "script",
+            "name": "/_next/static/chunks/33fv-vru4okna.js",
+            "transferBytes": 8755
+          },
+          {
+            "type": "script",
+            "name": "/_next/static/chunks/30s-3yv__cjnv.js",
+            "transferBytes": 8198
+          },
+          {
+            "type": "script",
+            "name": "/_next/static/chunks/11__k_2muoqe0.js",
+            "transferBytes": 5895
+          },
+          {
+            "type": "script",
+            "name": "/_next/static/chunks/turbopack-2lihmh2pdnr2x.js",
+            "transferBytes": 4697
+          },
+          {
+            "type": "script",
+            "name": "/_next/static/chunks/2gxr21y1ttqbr.js",
+            "transferBytes": 4045
+          },
+          {
+            "type": "script",
+            "name": "/_next/static/chunks/2coje3j_f2s76.js",
+            "transferBytes": 3268
+          },
+          {
+            "type": "script",
+            "name": "/_next/static/chunks/2k1rdepn4u4l2.js",
+            "transferBytes": 3058
+          },
+          {
+            "type": "script",
+            "name": "/_next/static/chunks/1tr5rte2nl6as.js",
+            "transferBytes": 2129
+          },
+          {
+            "type": "script",
+            "name": "/_next/static/chunks/16vkwmvxy_7mh.js",
+            "transferBytes": 1375
+          },
+          {
+            "type": "script",
+            "name": "/_next/static/chunks/3zl6ghu-uy4g5.js",
+            "transferBytes": 1264
+          }
+        ],
+        "largestImages": [],
+        "largestFonts": [
+          {
+            "type": "font",
+            "name": "/fonts/dm-sans-latin-wght-normal.woff2",
+            "transferBytes": 37354
+          },
+          {
+            "type": "font",
+            "name": "/fonts/ibm-plex-mono-latin-400-normal.woff2",
+            "transferBytes": 15070
+          },
+          {
+            "type": "font",
+            "name": "/fonts/jersey-10-latin-400-normal.woff2",
+            "transferBytes": 13698
+          },
+          {
+            "type": "font",
+            "name": "/fonts/silkscreen-latin-400-normal.woff2",
+            "transferBytes": 8825
+          }
+        ]
+      }
+    },
+    {
+      "route": "/dashboard",
+      "status": 200,
+      "wallMs": 1340,
+      "ttfbMs": 14.2,
+      "fcpMs": 48,
+      "lcpMs": 440,
+      "domContentLoadedMs": 32.2,
+      "loadMs": 116.7,
+      "longTasks": 0,
+      "longTaskMs": 0,
+      "jsRequests": 19,
+      "jsTransferBytes": 302435,
+      "jsDecodedBytes": 926156,
+      "totalTransferBytes": 4811369,
+      "transferByType": {
+        "document": 4549,
+        "font": 74947,
+        "stylesheet": 24626,
+        "script": 302435,
+        "xhr": 2514,
+        "fetch": 31677,
+        "other": 767,
+        "image": 4369854
+      },
+      "engineChunksRequested": [],
+      "assets": {
+        "scripts": [
+          {
+            "type": "script",
+            "name": "/_next/static/chunks/2gbwnv_fg-eyd.js",
+            "transferBytes": 74404
+          },
+          {
+            "type": "script",
+            "name": "/_next/static/chunks/229xwt8y-f9qw.js",
+            "transferBytes": 56748
+          },
+          {
+            "type": "script",
+            "name": "/_next/static/chunks/1nhlayri4wtyr.js",
+            "transferBytes": 48165
+          },
+          {
+            "type": "script",
+            "name": "/_next/static/chunks/1823yxjn1qhx6.js",
+            "transferBytes": 16501
+          },
+          {
+            "type": "script",
+            "name": "/_next/static/chunks/1l_vwj565-4ih.js",
+            "transferBytes": 14450
+          },
+          {
+            "type": "script",
+            "name": "/_next/static/chunks/1_si3s5um01-9.js",
+            "transferBytes": 11727
+          },
+          {
+            "type": "script",
+            "name": "/_next/static/chunks/44bsgwo3u2hao.js",
+            "transferBytes": 11123
+          },
+          {
+            "type": "script",
+            "name": "/_next/static/chunks/2pg_cqlrg8j25.js",
+            "transferBytes": 10727
+          },
+          {
+            "type": "script",
+            "name": "/_next/static/chunks/123nw4g25j-m2.js",
+            "transferBytes": 9263
+          },
+          {
+            "type": "script",
+            "name": "/_next/static/chunks/0tbnmrghgycw8.js",
+            "transferBytes": 8979
+          },
+          {
+            "type": "script",
+            "name": "/_next/static/chunks/30s-3yv__cjnv.js",
+            "transferBytes": 8198
+          },
+          {
+            "type": "script",
+            "name": "/_next/static/chunks/0sqh8guj2v1dg.js",
+            "transferBytes": 7827
+          },
+          {
+            "type": "script",
+            "name": "/_next/static/chunks/2n-e2ytdbtlrc.js",
+            "transferBytes": 7529
+          },
+          {
+            "type": "script",
+            "name": "/_next/static/chunks/turbopack-2lihmh2pdnr2x.js",
+            "transferBytes": 4702
+          },
+          {
+            "type": "script",
+            "name": "/_next/static/chunks/2gxr21y1ttqbr.js",
+            "transferBytes": 4050
+          },
+          {
+            "type": "script",
+            "name": "/_next/static/chunks/1jj7yorq78ms-.js",
+            "transferBytes": 3264
+          },
+          {
+            "type": "script",
+            "name": "/_next/static/chunks/1tr5rte2nl6as.js",
+            "transferBytes": 2134
+          },
+          {
+            "type": "script",
+            "name": "/_next/static/chunks/16vkwmvxy_7mh.js",
+            "transferBytes": 1380
+          },
+          {
+            "type": "script",
+            "name": "/_next/static/chunks/3zl6ghu-uy4g5.js",
+            "transferBytes": 1264
+          }
+        ],
+        "largestImages": [
+          {
+            "type": "image",
+            "name": "/art/anime.png",
+            "transferBytes": 2905140
+          },
+          {
+            "type": "image",
+            "name": "/art/sword.png",
+            "transferBytes": 1464714
+          }
+        ],
+        "largestFonts": [
+          {
+            "type": "font",
+            "name": "/fonts/dm-sans-latin-wght-normal.woff2",
+            "transferBytes": 37354
+          },
+          {
+            "type": "font",
+            "name": "/fonts/ibm-plex-mono-latin-400-normal.woff2",
+            "transferBytes": 15070
+          },
+          {
+            "type": "font",
+            "name": "/fonts/jersey-10-latin-400-normal.woff2",
+            "transferBytes": 13698
+          },
+          {
+            "type": "font",
+            "name": "/fonts/silkscreen-latin-400-normal.woff2",
+            "transferBytes": 8825
+          }
+        ]
+      }
+    },
+    {
+      "route": "/messages",
+      "status": 200,
+      "wallMs": 1311,
+      "ttfbMs": 4.6,
+      "fcpMs": 32,
+      "lcpMs": 164,
+      "domContentLoadedMs": 19.7,
+      "loadMs": 101.9,
+      "longTasks": 0,
+      "longTaskMs": 0,
+      "jsRequests": 17,
+      "jsTransferBytes": 278987,
+      "jsDecodedBytes": 858879,
+      "totalTransferBytes": 3318349,
+      "transferByType": {
+        "document": 4591,
+        "stylesheet": 24626,
+        "font": 74947,
+        "script": 278987,
+        "xhr": 2612,
+        "fetch": 26679,
+        "other": 767,
+        "image": 2905140
+      },
+      "engineChunksRequested": [],
+      "assets": {
+        "scripts": [
+          {
+            "type": "script",
+            "name": "/_next/static/chunks/2gbwnv_fg-eyd.js",
+            "transferBytes": 74403
+          },
+          {
+            "type": "script",
+            "name": "/_next/static/chunks/229xwt8y-f9qw.js",
+            "transferBytes": 56732
+          },
+          {
+            "type": "script",
+            "name": "/_next/static/chunks/1nhlayri4wtyr.js",
+            "transferBytes": 48173
+          },
+          {
+            "type": "script",
+            "name": "/_next/static/chunks/1823yxjn1qhx6.js",
+            "transferBytes": 16501
+          },
+          {
+            "type": "script",
+            "name": "/_next/static/chunks/1_si3s5um01-9.js",
+            "transferBytes": 11727
+          },
+          {
+            "type": "script",
+            "name": "/_next/static/chunks/44bsgwo3u2hao.js",
+            "transferBytes": 11128
+          },
+          {
+            "type": "script",
+            "name": "/_next/static/chunks/2pg_cqlrg8j25.js",
+            "transferBytes": 10722
+          },
+          {
+            "type": "script",
+            "name": "/_next/static/chunks/123nw4g25j-m2.js",
+            "transferBytes": 9258
+          },
+          {
+            "type": "script",
+            "name": "/_next/static/chunks/30s-3yv__cjnv.js",
+            "transferBytes": 8193
+          },
+          {
+            "type": "script",
+            "name": "/_next/static/chunks/0sqh8guj2v1dg.js",
+            "transferBytes": 7827
+          },
+          {
+            "type": "script",
+            "name": "/_next/static/chunks/2n-e2ytdbtlrc.js",
+            "transferBytes": 7529
+          },
+          {
+            "type": "script",
+            "name": "/_next/static/chunks/turbopack-2lihmh2pdnr2x.js",
+            "transferBytes": 4702
+          },
+          {
+            "type": "script",
+            "name": "/_next/static/chunks/2gxr21y1ttqbr.js",
+            "transferBytes": 4050
+          },
+          {
+            "type": "script",
+            "name": "/_next/static/chunks/1jj7yorq78ms-.js",
+            "transferBytes": 3264
+          },
+          {
+            "type": "script",
+            "name": "/_next/static/chunks/1tr5rte2nl6as.js",
+            "transferBytes": 2134
+          },
+          {
+            "type": "script",
+            "name": "/_next/static/chunks/16vkwmvxy_7mh.js",
+            "transferBytes": 1380
+          },
+          {
+            "type": "script",
+            "name": "/_next/static/chunks/3zl6ghu-uy4g5.js",
+            "transferBytes": 1264
+          }
+        ],
+        "largestImages": [
+          {
+            "type": "image",
+            "name": "/art/anime.png",
+            "transferBytes": 2905140
+          }
+        ],
+        "largestFonts": [
+          {
+            "type": "font",
+            "name": "/fonts/dm-sans-latin-wght-normal.woff2",
+            "transferBytes": 37354
+          },
+          {
+            "type": "font",
+            "name": "/fonts/ibm-plex-mono-latin-400-normal.woff2",
+            "transferBytes": 15070
+          },
+          {
+            "type": "font",
+            "name": "/fonts/jersey-10-latin-400-normal.woff2",
+            "transferBytes": 13698
+          },
+          {
+            "type": "font",
+            "name": "/fonts/silkscreen-latin-400-normal.woff2",
+            "transferBytes": 8825
+          }
+        ]
+      }
+    }
+  ],
+  "frameProbe": {
+    "scenario": "landing page, pointer moving over the hero for ~2.2 s, 1440x960 @ DPR 1.5",
+    "frames": 304,
+    "avgFrameMs": 7.28,
+    "fpsFromMean": 137.4,
+    "p95FrameMs": 33.3,
+    "maxFrameMs": 83.3,
+    "framesOver25ms": 19,
+    "canvasesBefore": 0,
+    "canvasesDuring": 1
+  },
+  "sceneSwitches": {
+    "scenario": "5 x (landing -> privacy -> landing), JS heap after forced GC",
+    "heapStartBytes": 5564092,
+    "heapAfterEachCycleBytes": [
+      5595888,
+      5596856,
+      5598276,
+      5597724,
+      5597940
+    ],
+    "heapAfterBytes": 5597940,
+    "growthBytes": 33848,
+    "canvasesAfterLeavingLanding": 0
+  },
+  "socketVolume": {
+    "scenario": "signed-in member idle on /dashboard for 10 s after load",
+    "transport": "websocket",
+    "websocketConnections": 2,
+    "framesReceived": 0,
+    "bytesReceived": 0,
+    "framesSent": 0,
+    "bytesSent": 0,
+    "socketIoHttpRequests": 0,
+    "totalsDuringLoadAndIdle": {
+      "created": 2,
+      "receivedFrames": 5,
+      "receivedBytes": 381,
+      "sentFrames": 5,
+      "sentBytes": 0,
+      "url": "ws://127.0.0.1:3100/socket.io/?EIO=4&transport=websocket&sid=F-sxQLxz5LyAUiZGAABh"
+    }
+  },
+  "rateLimit": {
+    "scenario": "POST /api/auth/login for one unknown account ID from one client",
+    "attempts": 1,
+    "statuses": [
+      429
+    ],
+    "first429AtAttempt": 1,
+    "retryAfterHeader": null,
+    "message": "Too many attempts. Please wait a few minutes and try again."
+  }
+}

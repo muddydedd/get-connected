@@ -1,0 +1,220 @@
+{
+  "generatedAt": "2026-12-22T00:40:24.527Z",
+  "environment": {
+    "node": "v26.15.1",
+    "platform": "win32 x64",
+    "topology": "single API process on loopback, built apps/api/dist/server.js, REDIS_URL empty (in-process live state), PostgreSQL isolated database",
+    "database": "isolated (created and dropped by tools/isolated-db.mjs; development database untouched)",
+    "matchTickMs": 120,
+    "widenAfterSeconds": 20,
+    "transport": "socket.io websocket only"
+  },
+  "scenario": {
+    "baselineMessages": 12,
+    "baselineIntervalMs": 700,
+    "loadRooms": 8,
+    "loadSenders": 16,
+    "loadIntervalMs": 1700,
+    "loadDurationMs": 19000,
+    "matchWaveDuoMembers": 4,
+    "matchWaveSquadMembers": 4,
+    "mixedWaveOffsetMs": 3500,
+    "note": "Pacing stays below the product spam budget (6 messages per 10 s per sender); simultaneous queue:join calls are issued without awaiting acks so the wave races on the server tick.",
+    "accountsRegistered": 26
+  },
+  "baseline": {
+    "match": {
+      "members": [
+        "Load74NH00#RUET",
+        "Load74NH01#VZ3F"
+      ],
+      "results": [
+        {
+          "joinOk": true,
+          "joinError": null,
+          "joinAckLatencyMs": 17.22,
+          "matchLatencyMs": 70.23,
+          "roomId": "c1a7604a-438b-4e8c-a27d-b5369e43ba59"
+        },
+        {
+          "joinOk": true,
+          "joinError": null,
+          "joinAckLatencyMs": 23.67,
+          "matchLatencyMs": 71.67,
+          "roomId": "c1a7604a-438b-4e8c-a27d-b5369e43ba59"
+        }
+      ],
+      "sameRoom": true
+    },
+    "chat": {
+      "messagesAttempted": 12,
+      "acknowledged": 12,
+      "failed": 0,
+      "ackLatencyMs": {
+        "count": 12,
+        "minMs": 3.01,
+        "p50Ms": 3.2,
+        "p95Ms": 63.03,
+        "p99Ms": 63.03,
+        "maxMs": 63.03,
+        "meanMs": 8.92
+      },
+      "peerDeliveryLatencyMs": {
+        "count": 12,
+        "minMs": 2.68,
+        "p50Ms": 2.92,
+        "p95Ms": 62.69,
+        "p99Ms": 62.69,
+        "maxMs": 62.69,
+        "meanMs": 8.57
+      },
+      "senderEchoLatencyMs": {
+        "count": 12,
+        "minMs": 2.7,
+        "p50Ms": 2.88,
+        "p95Ms": 62.64,
+        "p99Ms": 62.64,
+        "maxMs": 62.64,
+        "meanMs": 8.57
+      },
+      "missingDeliveries": 0
+    }
+  },
+  "load": {
+    "setup": {
+      "members": 16,
+      "roomCount": 8,
+      "allJoinOk": true,
+      "allRoomsOfTwo": true,
+      "matchLatencyMs": {
+        "count": 16,
+        "minMs": 115.67,
+        "p50Ms": 134.46,
+        "p95Ms": 152.77,
+        "p99Ms": 152.77,
+        "maxMs": 152.77,
+        "meanMs": 135.01
+      },
+      "joinAckLatencyMs": {
+        "count": 16,
+        "minMs": 17.4,
+        "p50Ms": 53.05,
+        "p95Ms": 76.61,
+        "p99Ms": 76.61,
+        "maxMs": 76.61,
+        "meanMs": 51.75
+      }
+    },
+    "chat": {
+      "durationMs": 21916,
+      "senders": 16,
+      "rooms": 8,
+      "messagesAttempted": 192,
+      "messagesAcknowledged": 192,
+      "messageRatePerSecond": 8.76,
+      "errorsByCode": {},
+      "ackLatencyMs": {
+        "count": 192,
+        "minMs": 7.52,
+        "p50Ms": 11.66,
+        "p95Ms": 15.61,
+        "p99Ms": 16.53,
+        "maxMs": 16.99,
+        "meanMs": 11.82
+      },
+      "peerDeliveryLatencyMs": {
+        "count": 192,
+        "minMs": 7.25,
+        "p50Ms": 11.49,
+        "p95Ms": 15.36,
+        "p99Ms": 16.32,
+        "maxMs": 16.74,
+        "meanMs": 11.61
+      },
+      "senderEchoLatencyMs": {
+        "count": 192,
+        "minMs": 7.27,
+        "p50Ms": 11.48,
+        "p95Ms": 15.38,
+        "p99Ms": 16.34,
+        "maxMs": 16.76,
+        "meanMs": 11.6
+      },
+      "missingDeliveries": 0
+    },
+    "matchingUnderLoad": {
+      "offsetFromLoadStartMs": 3513,
+      "duo": {
+        "members": 4,
+        "allJoinOk": true,
+        "rooms": 2,
+        "matchLatencyMs": {
+          "count": 4,
+          "minMs": 70.54,
+          "p50Ms": 71.52,
+          "p95Ms": 76.15,
+          "p99Ms": 76.15,
+          "maxMs": 76.15,
+          "meanMs": 73.28
+        },
+        "joinAckLatencyMs": {
+          "count": 4,
+          "minMs": 9.65,
+          "p50Ms": 11.41,
+          "p95Ms": 15.21,
+          "p99Ms": 15.21,
+          "maxMs": 15.21,
+          "meanMs": 12.37
+        }
+      },
+      "squad": {
+        "members": 4,
+        "allJoinOk": true,
+        "rooms": 1,
+        "matchLatencyMs": {
+          "count": 4,
+          "minMs": 79.14,
+          "p50Ms": 80.31,
+          "p95Ms": 82.53,
+          "p99Ms": 82.53,
+          "maxMs": 82.53,
+          "meanMs": 80.85
+        },
+        "joinAckLatencyMs": {
+          "count": 4,
+          "minMs": 17.97,
+          "p50Ms": 20.03,
+          "p95Ms": 26.52,
+          "p99Ms": 26.52,
+          "maxMs": 26.52,
+          "meanMs": 21.68
+        }
+      },
+      "combinedMatchLatencyMs": {
+        "count": 8,
+        "minMs": 70.54,
+        "p50Ms": 76.15,
+        "p95Ms": 82.53,
+        "p99Ms": 82.53,
+        "maxMs": 82.53,
+        "meanMs": 77.07
+      },
+      "allErrors": []
+    }
+  },
+  "errors": [],
+  "summary": {
+    "chatAckP50Ms": 11.66,
+    "chatAckP95Ms": 15.61,
+    "chatAckP99Ms": 16.53,
+    "chatPeerDeliveryP50Ms": 11.49,
+    "chatPeerDeliveryP95Ms": 15.36,
+    "chatPeerDeliveryP99Ms": 16.32,
+    "chatErrorsTotal": 0,
+    "baselineMatchMaxMs": 71.67,
+    "loadDuoMatchP50Ms": 71.52,
+    "loadDuoMatchP95Ms": 76.15,
+    "loadSquadMatchP50Ms": 80.31,
+    "loadSquadMatchP95Ms": 82.53
+  }
+}

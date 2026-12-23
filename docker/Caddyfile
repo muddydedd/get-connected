@@ -1,0 +1,23 @@
+# Same-origin TLS reverse proxy for getconnected (Phase 24, P24.01).
+# Caddy forwards HTTP and WebSocket upgrades (/socket.io) to the app container
+# on one public origin, so the browser only ever talks to https://<site>.
+#
+# Local release Compose (compose.release.yaml): GC_SITE_ADDRESS=localhost:8443,
+# GC_TLS_MODE=internal (Caddy's local CA; browsers show a warning until the
+# local root certificate is trusted).
+#
+# Public / staging host with a real DNS name pointing at this server: set
+#   GC_SITE_ADDRESS=social.example.edu
+#   GC_TLS_MODE=you@example.edu      (ACME account e-mail; Caddy obtains and
+#                                     renews the certificate automatically)
+# or simply delete the `tls` line below to use automatic HTTPS with no e-mail.
+{$GC_SITE_ADDRESS:localhost:8443} {
+	tls {$GC_TLS_MODE:internal}
+
+	# Security headers the app already sends are kept; HSTS is added at TLS.
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+	}
+
+	reverse_proxy {$GC_UPSTREAM:app:10000}
+}

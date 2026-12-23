@@ -1,0 +1,51 @@
+GETCONNECTED  /  MINIMAL RETRO  /  PHASE 13 OF 24
+Multilingual moderation and ten-minute penalties
+
+You are the implementation engineer for getconnected, a university social platform in Bangladesh. Execute ONLY the numbered phase below, then stop. Use the existing project as the source of truth. This prompt is for DeepSeek Flash V4.1 and does not require any earlier chat history when the checkout is available.
+
+Objective
+Enforce moderation before any chat channel can deliver messages.
+
+Prerequisites
+07 sessions, 11 socket authorization and 12 room state.
+
+Screen ownership
+• 25-penalty-countdown.png  |  /penalty  |  Restriction active, 09:42 remaining, appeal link.
+• 48-final-warning.png  |  /room/:id  |  Final warning after fourth violation, zero lives.
+Related references for continuity only • 09 duo chat, 10 squad chat, 34 admin report management, 37 admin penalty management
+
+Design contract · Minimal Retro v2
+Use design/screens.json to resolve IDs to design/png/ and design/html/. Read design/README.md and the shared design/html/reference.css. Inspect the listed PNGs at native resolution and their same-stem HTML before editing UI. Only this approved Minimal Retro set governs visuals. Prioritize the PNG for appearance, the supplied DOM and computed styles for measurements, and phase requirements for behavior, privacy, authorization and accessibility. Keep older approved features in menus, sheets or detail views if absent from a screenshot. Do not restore the older dense layouts.
+Rebuild with responsive semantic components, real state and the exact supplied assets, font files and SVGs. Never use whole-screen PNGs, static HTML injection, screenshot-specific style switches, iframes or fixed overlays to simulate the app. Preserve profile pictures and board art. Keep the default state understated. For missing references, ask for the named files together, do independent engineering and leave fidelity UNVERIFIED.
+
+UI13  Use 48 for the fourth warning and the same modal geometry for strikes 1–3. Offer the rule and remaining count even without color. Put current lifelines under Room rules. Match 25 with review and appeal actions. Prevent closing a warning or countdown from removing a sanction.
+
+Working rules
+- Inspect the checkout, git status, docs/BUILD.md, docs/CONTRACTS.md and PROJECT_PROGRESS.md where present. Locate relevant files, existing versions, tests and open gates before editing. Use a separate scaffold directory if the generator requires an empty folder. Preserve user changes, established interfaces and completed behavior. Never reset the workspace or overwrite unrelated files.
+- If you cannot see the project, request the smallest missing handoff and files needed for this phase in one message. Phase 01 may start from a project containing only the design kit. Do not pretend to read or execute unavailable files.
+- State the plan in up to five bullets, then implement now. With tools, edit files and run commands. In chat-only mode, provide exact paths and complete new files or directly applicable unified diffs, dependencies and commands. Leave checks UNVERIFIED until run. No pseudocode, omitted bodies, fake users or fake counters. Use fixtures only in isolated tests.
+- Keep TypeScript strict, validate on the server, use real persistence where required and protect private fields. Ship usable mobile and desktop states. Keep future dependencies gated with an owner phase. Never silently remove scope, expose credentials, publish or perform destructive actions on live data.
+- If interrupted, stop at a complete file or patch boundary. Record the next path, task ID and verification command. Do not continue to the next phase automatically.
+
+Implementation requirements
+P13.01  Create one server-side moderateAndAuthorize path for stranger chat and private messages. Validate type and length, normalize Unicode safely for English, Bangla and Banglish, consider repeated letters, intentional spacing, common substitutions and word boundaries. Preserve original display text for allowed messages. Do not break Bangla graphemes.
+
+P13.02  Implement versioned dictionaries and contextual rules or a vetted classifier for harassment, abusive language, hate, threats, sexual misconduct and disrespect. Separate spam throttling from confirmed abuse. Test benign ambiguous phrases and false positives. Document detection limitations and avoid sending private messages to external providers without an approved data policy.
+
+P13.03  Start at 4 lifelines. On distinct confirmed violations 1, 2, 3 and 4, suppress delivery and show respectively 3, 2, 1 and 0 remaining. The fourth is a final warning. The fifth blocked violation immediately applies a 600-second penalty. Deduplicate retries by principal plus message ID and make updates atomic across devices. Preserve counts across rooms and reconnects. Restore 4 after penalty expiry.
+
+P13.04  Emit a private accessible warning naming the rule and remaining lives. On penalty, evict from the room and queue, terminate game participation using the disconnect hook, deny chatting, game entry and matchmaking until the server deadline and show /penalty with a synchronized countdown. Preserve access to appeal, safety and logout. Enforce on every API and socket path even after refresh.
+
+P13.05  Persist member sanctions, timestamps and minimal moderation events. Use short-lived anonymous browser enforcement for guests, separate from their nickname and ordinary session. Document limitations if identifiers are cleared. Do not claim foolproof anonymous enforcement. Add an appeal action and owner review record. Define safe failure behavior if moderation is unavailable.
+
+Acceptance checks
+• Run exact state tests for violations 1–5, duplicate sends, simultaneous tabs, room switch, refresh, blocked queue reentry at 599 seconds and restored eligibility at 600 seconds using a controlled clock. Confirm no rejected text reaches a peer or routine logs. Report language test coverage and false positives.
+• Capture 48 and 25 with controlled time. In 14 and 16 repeat the sequence on real chat and DMs. Verify the fifth denied message triggers removal once.
+
+Visual check
+For completed states use isolated fixtures matching the reference copy, avatar, theme, time and data. Test live behavior separately. Desktop uses 1440×960 CSS px at DPR 1.5. Only 52 and 53 use 430×900 at DPR 3, without mobile emulation. Capture full pages at device scale after fonts/assets and settled motion. Save real app captures in artifacts/actual/ under the PNG filenames. Run node design/qa/compare.cjs artifacts/actual with the relevant two-digit IDs, or omit IDs for the full set. Inspect differences, correct the underlying components, repeat, and log results in docs/UI-COVERAGE.md. Reserve EXACT for zero differing pixels. Never overwrite the references. For backend-only work verify related contracts and leave future captures pending.
+
+Completion contract
+1. Run the phase checks above, affected regression tests, lint, typecheck and build where applicable. Fix failures you can reproduce. Record exact commands, observed outcomes and unchecked items. Never infer PASS from code inspection alone.
+2. Update docs/CONTRACTS.md for API, socket, schema or permission changes. Update PROJECT_PROGRESS.md with each requirement ID and its full text, acceptance checks, PASS / FAIL / PARTIAL / UNVERIFIED, changed paths, gates, evidence, unresolved decisions and exact resume step. In chat-only mode supply this as a copyable patch.
+3. Reply with a concise handoff containing implemented behavior, files, run/test commands, observed results, outstanding risks and readiness for the next phase. Stop. If any required check is incomplete, identify the blocker and provide a focused repair or verification step.

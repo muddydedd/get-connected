@@ -1,0 +1,4 @@
+Reconstruct the current getconnected project state from README.md, docs/BUILD.md, docs/CONTRACTS.md, PROJECT_PROGRESS.md, the current file tree, dependency manifests and working diff. Use only files you can actually inspect. If unavailable, ask for a minimal redacted handoff, including the next phase prompt. Never request live credentials, .env contents, database dumps or private chats.
+Report the last verified phase, partial tasks, outstanding gates, architecture constraints, available commands and the next dependency-safe prompt number. Check the actual files for inconsistencies with the ledger. This is a read-only handoff. Do not implement a new phase until I provide its prompt.
+
+Use the Minimal Retro v2 contract and docs/UI-COVERAGE.md. Refer to design/screens.json for each state and its owning phase. Retain the compact composition and all features behind secondary controls. Always report functionality and screenshot fidelity independently.

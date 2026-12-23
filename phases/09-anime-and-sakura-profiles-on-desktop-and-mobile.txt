@@ -1,0 +1,53 @@
+GETCONNECTED  /  MINIMAL RETRO  /  PHASE 09 OF 24
+Anime and Sakura profiles on desktop and mobile
+
+You are the implementation engineer for getconnected, a university social platform in Bangladesh. Execute ONLY the numbered phase below, then stop. Use the existing project as the source of truth. This prompt is for DeepSeek Flash V4.1 and does not require any earlier chat history when the checkout is available.
+
+Objective
+Deliver two exclusive, original real-time profile scenes and dashboard previews.
+
+Prerequisites
+04–05 rendering budget and fallback system, 08 profile settings.
+
+Screen ownership
+• 14-user-profile.png  |  /profile/:id  |  Viewing Muddy, nonfriend, Crimson Night, desktop.
+• 45-sakura-profile.png  |  /profile/:id  |  Viewing Nadia, Sakura Pink cassette profile, desktop.
+• 46-monochrome-profile.png  |  /profile/:id  |  Muddy self-view, Monochrome, Edit profile.
+• 47-pure-light-profile.png  |  /profile/:id  |  Muddy self-view, Pure Light, Edit profile.
+• 52-sakura-mobile.png  |  /profile/:id  |  Nadia’s Sakura profile on phone, mutual friends.
+• 53-samurai-mobile.png  |  /profile/:id  |  Muddy’s anime and katana profile on phone.
+Related references for continuity only • 13 user dashboard, 21 appearance settings, 54 avatar gallery
+
+Design contract · Minimal Retro v2
+Use design/screens.json to resolve IDs to design/png/ and design/html/. Read design/README.md and the shared design/html/reference.css. Inspect the listed PNGs at native resolution and their same-stem HTML before editing UI. Only this approved Minimal Retro set governs visuals. Prioritize the PNG for appearance, the supplied DOM and computed styles for measurements, and phase requirements for behavior, privacy, authorization and accessibility. Keep older approved features in menus, sheets or detail views if absent from a screenshot. Do not restore the older dense layouts.
+Rebuild with responsive semantic components, real state and the exact supplied assets, font files and SVGs. Never use whole-screen PNGs, static HTML injection, screenshot-specific style switches, iframes or fixed overlays to simulate the app. Preserve profile pictures and board art. Keep the default state understated. For missing references, ask for the named files together, do independent engineering and leave fidelity UNVERIFIED.
+
+UI09  Desktop uses a 660px centered profile window with thin 40px title strip, 205px cover and overlapping 111px avatar. Phone uses a 146px cover and 102px avatar. Match the dot, bow or sword, tag, bio, three interest icons and actions. Show Add friend for a nonfriend, Message for existing friends and Edit profile for self. More about opens details. Match layout at both 430px examples. Do not use the older three-panel design.
+
+Working rules
+- Inspect the checkout, git status, docs/BUILD.md, docs/CONTRACTS.md and PROJECT_PROGRESS.md where present. Locate relevant files, existing versions, tests and open gates before editing. Use a separate scaffold directory if the generator requires an empty folder. Preserve user changes, established interfaces and completed behavior. Never reset the workspace or overwrite unrelated files.
+- If you cannot see the project, request the smallest missing handoff and files needed for this phase in one message. Phase 01 may start from a project containing only the design kit. Do not pretend to read or execute unavailable files.
+- State the plan in up to five bullets, then implement now. With tools, edit files and run commands. In chat-only mode, provide exact paths and complete new files or directly applicable unified diffs, dependencies and commands. Leave checks UNVERIFIED until run. No pseudocode, omitted bodies, fake users or fake counters. Use fixtures only in isolated tests.
+- Keep TypeScript strict, validate on the server, use real persistence where required and protect private fields. Ship usable mobile and desktop states. Keep future dependencies gated with an owner phase. Never silently remove scope, expose credentials, publish or perform destructive actions on live data.
+- If interrupted, stop at a complete file or patch boundary. Record the next path, task ID and verification command. Do not continue to the next phase automatically.
+
+Implementation requirements
+P09.01  Default female accounts to Sakura and male accounts to Crimson Samurai on initial setup. Members may switch either collection, turn effects off or reduce motion independently of site theme. Persist preferences and enforce entitlement on the server. Guests receive basic profiles only.
+
+P09.02  Match Sakura in 45 and 52. Use tape.png with its getconnected cassette lettering, the supplied kitty.png avatar, the little pixel bow, compact status marker and tinted profile surface. Preserve each asset at rest. Limit liquid highlights, ribbon, petal, heart, sparkle or cloud effects to subtle, transient cover details with a motion-off option. Do not add large floating art or redesign the character.
+
+P09.03  Match Crimson Samurai in 14 and 53. Preserve the approved mature anime avatar from anime.png, small pixel sword, black katana cover from sword.png, red edge, subdued saturation and readable foreground. Add only transient blade glint, restrained embers or subtle response inside the banner. No dragon, samurai kitten, photoreal portraits or changes to profile pictures. Keep 46–47 as the same layout in self-view themes.
+
+P09.04  Build modular React Three Fiber scenes with shared lighting, materials and disposal utilities. Load only the active scene, provide lightweight previews for cards and avoid a full WebGL canvas per participant. Add entrance transitions, hover feedback and a motion-safe static version. Maintain an asset provenance file.
+
+Acceptance checks
+• Capture both profiles at phone and desktop widths, test theme independence, stored overrides, guest access denial, keyboard controls, reduced motion, context loss and repeated navigation. Measure GPU/resource cleanup and report any missing assets honestly.
+• Capture 14, 45–47, 52–53. Compare crop positions, hair, bow, cassette, katana, typography and header spacing. Verify effect preference and PFP remain independent across reloads.
+
+Visual check
+For completed states use isolated fixtures matching the reference copy, avatar, theme, time and data. Test live behavior separately. Desktop uses 1440×960 CSS px at DPR 1.5. Only 52 and 53 use 430×900 at DPR 3, without mobile emulation. Capture full pages at device scale after fonts/assets and settled motion. Save real app captures in artifacts/actual/ under the PNG filenames. Run node design/qa/compare.cjs artifacts/actual with the relevant two-digit IDs, or omit IDs for the full set. Inspect differences, correct the underlying components, repeat, and log results in docs/UI-COVERAGE.md. Reserve EXACT for zero differing pixels. Never overwrite the references. For backend-only work verify related contracts and leave future captures pending.
+
+Completion contract
+1. Run the phase checks above, affected regression tests, lint, typecheck and build where applicable. Fix failures you can reproduce. Record exact commands, observed outcomes and unchecked items. Never infer PASS from code inspection alone.
+2. Update docs/CONTRACTS.md for API, socket, schema or permission changes. Update PROJECT_PROGRESS.md with each requirement ID and its full text, acceptance checks, PASS / FAIL / PARTIAL / UNVERIFIED, changed paths, gates, evidence, unresolved decisions and exact resume step. In chat-only mode supply this as a copyable patch.
+3. Reply with a concise handoff containing implemented behavior, files, run/test commands, observed results, outstanding risks and readiness for the next phase. Stop. If any required check is incomplete, identify the blocker and provide a focused repair or verification step.

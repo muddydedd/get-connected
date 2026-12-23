@@ -1,0 +1,50 @@
+GETCONNECTED  /  MINIMAL RETRO  /  PHASE 17 OF 24
+Shared multiplayer runtime and sound
+
+You are the implementation engineer for getconnected, a university social platform in Bangladesh. Execute ONLY the numbered phase below, then stop. Use the existing project as the source of truth. This prompt is for DeepSeek Flash V4.1 and does not require any earlier chat history when the checkout is available.
+
+Objective
+Build a single authoritative game lifecycle for both games while preserving chat.
+
+Prerequisites
+12–16 room lifecycle, moderation hooks and invitations.
+
+Screen ownership
+• 51-game-invitation.png  |  /room/:id  |  Chess invitation from Nadia with accept and decline.
+Related references for continuity only • 09 duo chat, 10 squad chat, 11 multiplayer ludo, 12 multiplayer chess
+
+Design contract · Minimal Retro v2
+Use design/screens.json to resolve IDs to design/png/ and design/html/. Read design/README.md and the shared design/html/reference.css. Inspect the listed PNGs at native resolution and their same-stem HTML before editing UI. Only this approved Minimal Retro set governs visuals. Prioritize the PNG for appearance, the supplied DOM and computed styles for measurements, and phase requirements for behavior, privacy, authorization and accessibility. Keep older approved features in menus, sheets or detail views if absent from a screenshot. Do not restore the older dense layouts.
+Rebuild with responsive semantic components, real state and the exact supplied assets, font files and SVGs. Never use whole-screen PNGs, static HTML injection, screenshot-specific style switches, iframes or fixed overlays to simulate the app. Preserve profile pictures and board art. Keep the default state understated. For missing references, ask for the named files together, do independent engineering and leave fidelity UNVERIFIED.
+
+UI17  Reproduce 51 centered with the chess illustration and typed invite. The template uses a generic blurred Squad backdrop. Keep a valid Duo room behind a real Chess invitation. Use an isolated presentation-only fixture for the exact example backdrop. Never enable four-player Chess to match decorative content. Sound and invitations must stay accessible with panels closed.
+
+Working rules
+- Inspect the checkout, git status, docs/BUILD.md, docs/CONTRACTS.md and PROJECT_PROGRESS.md where present. Locate relevant files, existing versions, tests and open gates before editing. Use a separate scaffold directory if the generator requires an empty folder. Preserve user changes, established interfaces and completed behavior. Never reset the workspace or overwrite unrelated files.
+- If you cannot see the project, request the smallest missing handoff and files needed for this phase in one message. Phase 01 may start from a project containing only the design kit. Do not pretend to read or execute unavailable files.
+- State the plan in up to five bullets, then implement now. With tools, edit files and run commands. In chat-only mode, provide exact paths and complete new files or directly applicable unified diffs, dependencies and commands. Leave checks UNVERIFIED until run. No pseudocode, omitted bodies, fake users or fake counters. Use fixtures only in isolated tests.
+- Keep TypeScript strict, validate on the server, use real persistence where required and protect private fields. Ship usable mobile and desktop states. Keep future dependencies gated with an owner phase. Never silently remove scope, expose credentials, publish or perform destructive actions on live data.
+- If interrupted, stop at a complete file or patch boundary. Record the next path, task ID and verification command. Do not continue to the next phase automatically.
+
+Implementation requirements
+P17.01  Create a server-side game adapter with typed initialState, legalActions, applyAction, publicSnapshot and outcome. Share invitation, lobby, turn/version, resume, result, rematch and cleanup logic. Clients submit intentions only. Authenticate every move, validate membership and active seat, reject stale versions, replayed actions and impossible turns. Use atomic state writes.
+
+P17.02  Implement idle → inviting → active → finished/aborted. Handle consent, decline, expiry, reconnect grace, voluntary leave, penalty and forfeit. Starting or restarting requires all required players to agree. One active game per room. Store live state with TTL, settle results once transactionally and update account stats without permanent guest identities.
+
+P17.03  Open the game picker from the gamepad in chat, the public Games view and the dashboard’s existing navigation or invite flow. Keep this panel closed initially. Support invitations to current participants and eligible friends via 16. Keep chat available alongside the game and in a mobile drawer. Show waiting, current turn, connection, result, rematch and return-to-chat controls. Enable each game only when its adapter is ready. Ludo supports Duo and Squad. Chess supports Duo only.
+
+P17.04  Implement Web Audio API sounds for match found, messages, notifications, dice, token moves, captures, chess moves, check and victory. Unlock after a user gesture. Provide per-category and global mute including keyboard controls. Avoid overlapping or duplicated playback on reconnect.
+
+P17.05  Use lazy imports and a shared dispose contract. Plan Babylon.js for Ludo and Three.js for Chess. Never download both engines on the landing page. Use a deterministic test-only adapter to exercise lifecycle until 18–19. Do not expose it in production.
+
+Acceptance checks
+• Test decline, expiry, racing invitations, rejection of forged seat or result, duplicate action, reconnect, penalty, one-time settlement, rematch consent and muted playback. Verify mobile chat stays usable, statistics update exactly once and engine chunks stay deferred.
+• Capture 51. Test both decline and accept, sound unlock, one active game per room and invalid Squad Chess denial. Retest with both real adapters.
+
+Visual check
+For completed states use isolated fixtures matching the reference copy, avatar, theme, time and data. Test live behavior separately. Desktop uses 1440×960 CSS px at DPR 1.5. Only 52 and 53 use 430×900 at DPR 3, without mobile emulation. Capture full pages at device scale after fonts/assets and settled motion. Save real app captures in artifacts/actual/ under the PNG filenames. Run node design/qa/compare.cjs artifacts/actual with the relevant two-digit IDs, or omit IDs for the full set. Inspect differences, correct the underlying components, repeat, and log results in docs/UI-COVERAGE.md. Reserve EXACT for zero differing pixels. Never overwrite the references. For backend-only work verify related contracts and leave future captures pending.
+
+Completion contract
+1. Run the phase checks above, affected regression tests, lint, typecheck and build where applicable. Fix failures you can reproduce. Record exact commands, observed outcomes and unchecked items. Never infer PASS from code inspection alone.
+2. Update docs/CONTRACTS.md for API, socket, schema or permission changes. Update PROJECT_PROGRESS.md with each requirement ID and its full text, acceptance checks, PASS / FAIL / PARTIAL / UNVERIFIED, changed paths, gates, evidence, unresolved decisions and exact resume step. In chat-only mode supply this as a copyable patch.
+3. Reply with a concise handoff containing implemented behavior, files, run/test commands, observed results, outstanding risks and readiness for the next phase. Stop. If any required check is incomplete, identify the blocker and provide a focused repair or verification step.
