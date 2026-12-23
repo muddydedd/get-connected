@@ -81,6 +81,8 @@ This starts four services: `caddy` (same-origin TLS proxy with WebSocket upgrade
 5. Member signup additionally needs `GOOGLE_CLIENT_ID` (Render asks for it when applying the Blueprint) and that exact origin as an Authorized JavaScript origin on the Google OAuth client — `docs/DEPLOYMENT.md` §3.6. Until it is set, account creation is closed and the site runs for guests only.
 6. Provision the owner out of band with `node tools/owner-cli.mjs provision <nickname#TAG>` and enrol the authenticator (step-by-step for the free plan in `docs/DEPLOYMENT.md` §3.3). Owner provisioning does not need Google.
 
+Use the **Blueprint** flow, not **New + → Web Service**: a manual web service does not read `render.yaml`, so it starts without `DATABASE_URL` and fails with `The datasource.url property is required in your Prisma config file…`. To repair a service already created that way, see `docs/DEPLOYMENT.md` §3.7.
+
 Render's free tier is for demos only: the web service sleeps after 15 idle minutes, free PostgreSQL **expires 30 days after creation** and has no backups, and free Key Value is memory-only. Read `docs/DEPLOYMENT.md` §3–4 before sharing a URL.
 
 ## Your first sessions (two and four people)
@@ -165,7 +167,7 @@ packages/    contracts · db (Prisma schema, 14 migrations, catalog sources, ema
 tests/       integration · e2e · visual
 tools/       local-pg, isolated-db, smoke, verify-release, backup/restore, owner-cli,
              measure-load, measure-perf, catalog tools, domain-list generator, ticket helper, generators
-docker/      entrypoint.sh, start-stack.mjs, healthcheck.mjs, Caddyfile
+docker/      entrypoint.sh, preflight.mjs, start-stack.mjs, healthcheck.mjs, Caddyfile
 docs/        ACCEPTANCE · OPERATIONS · DEPLOYMENT · ARCHITECTURE · CONTRACTS · POLICY · …
 design/      READ-ONLY Minimal Retro v2 kit (never edited, never shipped)
 phases/      the 24 phase prompts · helpers/ helper prompts · Guide.html prompt guide

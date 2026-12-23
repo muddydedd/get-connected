@@ -66,7 +66,7 @@ tests/
 tools/        local-pg, isolated-db, smoke, verify-release, generate-secrets, backup, restore,
               owner-cli, measure-load, measure-perf, catalog import/check/coverage, generators,
               gen-email-domains (pnpm domains:gen / domains:check), verification-ticket-lib
-docker/       entrypoint.sh, start-stack.mjs, healthcheck.mjs, Caddyfile
+docker/       entrypoint.sh, preflight.mjs, start-stack.mjs, healthcheck.mjs, Caddyfile
 docs/         ACCEPTANCE · OPERATIONS · DEPLOYMENT · ARCHITECTURE · CONTRACTS · POLICY · …
 design/       READ-ONLY Minimal Retro v2 kit: 137 files, 54 reference PNGs + HTML, licenses (never shipped)
 phases/       the 24 phase prompts and helper prompts (not shipped)

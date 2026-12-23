@@ -9,6 +9,11 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
+# Fail once with an actionable message when the platform did not supply the
+# runtime variables (for example a Render Web Service created manually instead
+# of from render.yaml - docs/DEPLOYMENT.md section 3.7).
+node docker/preflight.mjs
+
 if [ "${RUN_MIGRATIONS:-true}" = "true" ]; then
   attempt=1
   until pnpm --filter @getconnected/db migrate; do

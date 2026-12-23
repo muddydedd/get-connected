@@ -77,6 +77,8 @@ To require CI before merging: GitHub → Settings → Branches → add a branch 
 
 ## 3. Deploy on Render (Blueprint)
 
+> **Create the service from the Blueprint, not with New + → Web Service.** A manually created Web Service does not read `render.yaml`: it starts without `DATABASE_URL` / `REDIS_URL`, and the container stops with Prisma's `The datasource.url property is required in your Prisma config file…`. If you already created one that way (for example a service named `get-connected`), see §3.7.
+
 ### 3.1 Steps
 
 1. Sign in to Render and choose **New + → Blueprint**.
@@ -186,16 +188,82 @@ Creating a member account requires a Google ID token whose verified email is on 
 - To add or fix a university's student-email domain(s), edit `email-domain-overrides.json` (`{ "<university-slug>": ["example.edu.bd", "…"] }`), run `pnpm domains:gen`, `pnpm domains:check` and the db unit tests; commit the regenerated JSON with the override. Entries match the domain itself and its subdomains; never list a public suffix or a shared provider (`gmail.com`).
 - Adding a domain only affects the running app after the regenerated file is deployed (it is read at runtime by `packages/db/src/email-domains.ts`). Accounts already verified are unaffected.
 
+### 3.7 Troubleshooting the first deploy
+
+**Symptom** (observed on the first real Render deploy, 2026-12-23, commit `c8348c3`, on a service named `get-connected` that had been created manually):
+
+```
+[entrypoint] migrations failed after 10 attempts
+Error: The datasource.url property is required in your Prisma config file when using prisma migrate deploy.
+```
+
+The log shows the sequence below, repeated 10 times at about 9 s each (pnpm and the Prisma CLI start slowly on the free instance); the retry line says "database not ready", but no database is ever contacted:
+
+```
+$ prisma migrate deploy
+Loaded Prisma config from prisma.config.ts.
+Prisma schema loaded from prisma/schema.prisma.
+Error: The datasource.url property is required in your Prisma config file when using prisma migrate deploy.
+[entrypoint] database not ready for migrations; retry 2/10 in 3s
+...
+[entrypoint] migrations failed after 10 attempts
+==> Exited with status 1
+==> Instance … restarted
+```
+
+After the tenth attempt Render reports "Exited with status 1 while running your code" and restarts the instance, which starts the same loop again (a crash loop about every 3 minutes; Render also logs `No open ports detected, continuing to scan...` meanwhile). The image built and the container started; the container is simply running **without `DATABASE_URL`**. Images built from current `main` run `docker/preflight.mjs` first, which stops in under a second with `[entrypoint] missing required environment variable(s): DATABASE_URL, …` instead of the loop above.
+
+**Cause.** The service was created with **New + → Web Service** (or as an empty service inside a project) instead of from the Blueprint in `render.yaml`. A manual web service does not create a database or Key Value instance and does not inherit the `envVars:` wiring in `render.yaml`, so `DATABASE_URL` and `REDIS_URL` are absent. The image ships no `.env` (`.dockerignore`), on purpose. Prisma's wording is misleading: `packages/db/prisma.config.ts` passes `process.env.DATABASE_URL` to Prisma, and the CLI reports an absent value as a config error - the file is fine.
+
+- **Option A - use the Blueprint (recommended, one click).**
+  1. Delete the manually created web service (it was never live), or leave it unused.
+  2. Render Dashboard → **New + → Blueprint** → select `muddydedd/get-connected`, branch `main` → **Apply**.
+  3. The Blueprint creates `getconnected` (Web Service, Docker, free, singapore), `getconnected-db` (PostgreSQL 17, free) and `getconnected-kv` (Key Value, free) in the same workspace and region and wires `DATABASE_URL` / `REDIS_URL` from them. `APP_SECRET` is generated; `GOOGLE_CLIENT_ID` is left for you to enter (blank keeps member signup closed).
+  4. Watch `getconnected` → **Logs** for `[entrypoint] migrations applied`, `[entrypoint] catalog seed complete`, then follow §3.1 steps 5-7.
+  - Limitation: one free PostgreSQL and one free Key Value per workspace (§3.4). If the workspace already holds another free database or Key Value instance, remove/upgrade it first or use Option B.
+- **Option B - keep your manual Web Service and add the variables.**
+  1. In the same Render workspace and region (Singapore), create a **PostgreSQL** instance (free plan) and a **Key Value** instance (free plan). Keep both internal-only (no external addresses in Access Control) unless you need the external database URL for owner provisioning (§3.3).
+  2. Open the Web Service → **Environment** → add:
+
+     | Key                         | Value                                                                                                                                                                             |
+     | --------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+     | `NODE_ENV`                  | `production`                                                                                                                                                                      |
+     | `DATABASE_URL`              | PostgreSQL instance → **Connect → Internal Database URL** (same region; `postgresql://…`)                                                                                         |
+     | `REDIS_URL`                 | Key Value instance → **Connect → Internal connection string** (`redis://red-…:6379`)                                                                                              |
+     | `APP_SECRET`                | 32+ random characters, kept unchanged across deploys (for example generated by `node tools/generate-secrets.mjs` on your machine). Owners' MFA secrets are encrypted with it (§5) |
+     | `LOG_LEVEL`                 | `info`                                                                                                                                                                            |
+     | `AGE_GROUP_MIXING_APPROVED` | `false`                                                                                                                                                                           |
+     | `RETENTION_SWEEP_SECONDS`   | `21600`                                                                                                                                                                           |
+     | `RUN_MIGRATIONS`            | `true`                                                                                                                                                                            |
+     | `RUN_SEED`                  | `true`                                                                                                                                                                            |
+     | `GOOGLE_CLIENT_ID`          | optional (public OAuth client ID, §3.6); leave unset to keep member signup closed                                                                                                 |
+
+     Do **not** set `WEB_ORIGIN` / `NEXT_PUBLIC_APP_ORIGIN` for the `onrender.com` URL - both are derived from Render's `RENDER_EXTERNAL_URL`. Set them only for a custom domain (§3.2).
+
+  3. Save, then **Manual Deploy → Deploy latest commit** (or wait for the auto deploy). The container now runs `node docker/preflight.mjs`, then migrations, the seed and the stack.
+  4. If Render asks, the **Dockerfile Path** is `./Dockerfile` and the **Docker Build Context** is `.` (the repository root holds the Dockerfile).
+  5. Set `GOOGLE_CLIENT_ID` (§3.6 B), provision the owner (§3.3) and run §7.
+
+Other first-deploy errors:
+
+| Log line                                                                         | Cause                                                                                                                                                         | Fix                                                                                                          |
+| -------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| `[entrypoint] missing required environment variable(s): …`                       | A runtime variable is absent. `docker/preflight.mjs` (added after the deploy above) checks this before migrations and exits once with the variable names only | Add the listed variable(s) to the service's Environment; the message never prints values                     |
+| `Error: ERR_PNPM_IGNORED_BUILDS` at build                                        | An older commit that allow-listed only the Windows `@embedded-postgres` binary                                                                                | Deploy current `main` (`pnpm-workspace.yaml` lists all eight `@embedded-postgres/*` platform packages, §2.1) |
+| `Invalid environment configuration: REDIS_URL: Redis is required in production`  | `REDIS_URL` unset with `NODE_ENV=production`                                                                                                                  | Wire the Key Value internal URL                                                                              |
+| `Invalid environment configuration: WEB_ORIGIN` / `must use https in production` | `WEB_ORIGIN` set to plain `http://`, or no `RENDER_EXTERNAL_URL` on a non-Render host                                                                         | Use the `onrender.com` URL or set an `https://` origin (§3.2)                                                |
+| `APP_SECRET: must be at least 32 characters` or "example value" rejected         | Short or example secret in production                                                                                                                         | Set a real 32+ character secret and keep it stable (§5)                                                      |
+
 ## 4. Local release-like validation (no Render account needed)
 
-| What                                                                                | Command                                                                                                                                                                      | Status from this workspace                                                                                 |
-| ----------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
-| Container image build + run                                                         | `docker compose --env-file .env.release -f compose.release.yaml up -d --build`                                                                                               | Not run (no Docker here) — PARTIAL / UNVERIFIED                                                            |
-| Clean copy of the source, no build artifacts, no `.env`                             | copy to a temp folder → `pnpm install --frozen-lockfile` → `pnpm db:generate` → `pnpm build` → migrate + seed on an isolated database → `pnpm smoke` → `pnpm release:verify` | Executed locally on 2026-12-22 (see `PROJECT_PROGRESS.md`, Phase 24 evidence)                              |
-| Production environment contract (https origin, Redis required, non-example secrets) | `pnpm --filter @getconnected/contracts exec vitest run src/env.test.ts`                                                                                                      | Executed; fails fast on unsafe production config                                                           |
-| Email-domain allow-list drift                                                       | `pnpm domains:check`                                                                                                                                                         | Executed locally (180 universities, 165 domains); also a CI step                                           |
-| Live Google sign-in                                                                 | §3.6 steps A-C against a real OAuth client                                                                                                                                   | Not executed - no Google Cloud project or client ID in this workspace; mock JWKS + stubbed GIS script only |
-| Render blueprint                                                                    | `render.yaml`                                                                                                                                                                | Statically written; first real validation is the first Blueprint apply on Render                           |
+| What                                                                                | Command                                                                                                                                                                      | Status from this workspace                                                                                                                                                                                                                                        |
+| ----------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Container image build + run                                                         | `docker compose --env-file .env.release -f compose.release.yaml up -d --build`                                                                                               | Not run (no Docker here) — PARTIAL / UNVERIFIED                                                                                                                                                                                                                   |
+| Clean copy of the source, no build artifacts, no `.env`                             | copy to a temp folder → `pnpm install --frozen-lockfile` → `pnpm db:generate` → `pnpm build` → migrate + seed on an isolated database → `pnpm smoke` → `pnpm release:verify` | Executed locally on 2026-12-22 (see `PROJECT_PROGRESS.md`, Phase 24 evidence)                                                                                                                                                                                     |
+| Production environment contract (https origin, Redis required, non-example secrets) | `pnpm --filter @getconnected/contracts exec vitest run src/env.test.ts`                                                                                                      | Executed; fails fast on unsafe production config                                                                                                                                                                                                                  |
+| Email-domain allow-list drift                                                       | `pnpm domains:check`                                                                                                                                                         | Executed locally (180 universities, 165 domains); also a CI step                                                                                                                                                                                                  |
+| Live Google sign-in                                                                 | §3.6 steps A-C against a real OAuth client                                                                                                                                   | Not executed - no Google Cloud project or client ID in this workspace; mock JWKS + stubbed GIS script only                                                                                                                                                        |
+| Render blueprint                                                                    | `render.yaml`                                                                                                                                                                | Statically checked against the Blueprint spec; Blueprint apply not executed yet. The first real Render deploy (manual Web Service, 2026-12-23) built the image in Render's builder, then stopped at start because the manual service had no `DATABASE_URL` (§3.7) |
 
 ## 5. Secrets: generation, storage and rotation
 
