@@ -2,7 +2,7 @@
 
 How to run, watch, back up, restore and roll back getconnected. Deployment to Render and GitHub, secrets and the go-live checklist are in `docs/DEPLOYMENT.md`; the architecture and contract references are in `docs/ARCHITECTURE.md` and `docs/CONTRACTS.md`.
 
-> **What has actually been executed from this workspace** (2026-12-22, Windows 11, Node 26.15.1, pnpm 12.30.1, PostgreSQL 19, no Docker, no Redis, no Git): clean local start, migrations, repeated seed, production build, full-stack smoke, release artifact validation, the 54-screen visual sweep, and an encrypted backup → restore drill on throw-away databases. **Not executed here:** `docker build`, `docker compose`, Caddy TLS termination, a live Redis server, Render or GitHub Actions. Those steps were written from the contracts and checked statically; they are marked PARTIAL/UNVERIFIED in `docs/ACCEPTANCE.md` and must be confirmed once on the target host (`docs/DEPLOYMENT.md` §7).
+> **What has actually been executed** (2026-12-22 build session on Windows 11, Node 26.15.1, pnpm 12.30.1, PostgreSQL 19, no Docker, no Redis, no Git; updated 2026-12-23): clean local start, migrations, repeated seed, production build, full-stack smoke, release artifact validation, the 54-screen visual sweep, an encrypted backup → restore drill on throw-away databases, and the GitHub push + Linux GitHub Actions CI run #3 (commit `7910028`, all four jobs green — P24.02 PASS). **Not executed yet:** `docker build`, `docker compose`, Caddy TLS termination, a live Redis server and the Render deploy. Those steps were written from the contracts and checked statically; they are marked PARTIAL in `docs/ACCEPTANCE.md` and must be confirmed once on the target host (`docs/DEPLOYMENT.md` §7).
 
 ---
 
