@@ -557,6 +557,51 @@ async function swarmActOk(
   return ack.data
 }
 
+/**
+ * Sends any swarm socket event and rotates that seat onto a fresh connection
+ * once if the API's per-socket flood window is full. Used for `game:command`
+ * and `room:leave` after a long game, where the raw socket may be at the
+ * 120-event limit even though the last action succeeded.
+ */
+async function swarmEmit<T>(
+  swarm: SeatSwarm,
+  seat: number,
+  event: string,
+  payload: unknown,
+): Promise<Ack<T>> {
+  let ack = await emitAck<T>(swarm.socketOf(seat), event, payload)
+  if (isRateLimited(ack)) {
+    await swarm.rotate(seat)
+    ack = await emitAck<T>(swarm.socketOf(seat), event, payload)
+  }
+  return ack
+}
+
+async function swarmCommand(
+  swarm: SeatSwarm,
+  seat: number,
+  body: Record<string, unknown> & { roomId: string; command: string },
+): Promise<Ack<GameView>> {
+  const ack = await swarmEmit<GameView>(swarm, seat, 'game:command', {
+    requestId: token('req'),
+    idempotencyKey: token('cmd'),
+    ...body,
+  })
+  if (ack.ok) gameViewSchema.parse(ack.data)
+  return ack
+}
+
+async function swarmCommandOk(
+  swarm: SeatSwarm,
+  seat: number,
+  body: Record<string, unknown> & { roomId: string; command: string },
+): Promise<GameView> {
+  const ack = await swarmCommand(swarm, seat, body)
+  expect(ack.ok, `game:command refused: ${JSON.stringify(ack)}`).toBe(true)
+  if (!ack.ok) throw new Error('expected an ok game:command acknowledgement')
+  return ack.data
+}
+
 /** The turn-holder's own view: syncs when `view` belongs to another socket. */
 async function holderView(
   swarm: SeatSwarm,
@@ -1002,7 +1047,7 @@ describe('real Ludo in a Duo room (P18.01-P18.05)', () => {
       error: { code: GAME_CONFLICT },
     })
     expect(
-      await command(swarm.socketOf(seatA), { roomId, command: 'INVITE', gameType: 'LUDO' }),
+      await swarmCommand(swarm, seatA, { roomId, command: 'INVITE', gameType: 'LUDO' }),
     ).toMatchObject({
       ok: false,
       error: { code: GAME_CONFLICT },
@@ -1012,7 +1057,7 @@ describe('real Ludo in a Duo room (P18.01-P18.05)', () => {
     // --- rematch: one request is not enough; a decline keeps the result ---
     swarm.watchOf(seatA).events.length = 0
     swarm.watchOf(seatB).events.length = 0
-    const rematchVote = await commandOk(swarm.socketOf(seatA), { roomId, command: 'REMATCH' })
+    const rematchVote = await swarmCommandOk(swarm, seatA, { roomId, command: 'REMATCH' })
     expect(rematchVote.phase).toBe('inviting')
     expect(rematchVote.invite).toMatchObject({
       kind: 'REMATCH',
@@ -1031,7 +1076,7 @@ describe('real Ludo in a Duo room (P18.01-P18.05)', () => {
     expect(await prisma.gameResult.count({ where: { gameKey: gameId } })).toBe(1)
 
     swarm.watchOf(seatA).events.length = 0
-    const declined = await commandOk(swarm.socketOf(seatB), { roomId, command: 'DECLINE' })
+    const declined = await swarmCommandOk(swarm, seatB, { roomId, command: 'DECLINE' })
     expect(declined.phase).toBe('finished')
     expect(declined.invite).toBeNull()
     expect(declined.gameId).toBe(gameId)
@@ -1048,10 +1093,10 @@ describe('real Ludo in a Duo room (P18.01-P18.05)', () => {
     // --- fresh unanimous consent starts a brand-new real Ludo game under a new key ---
     swarm.watchOf(seatA).events.length = 0
     swarm.watchOf(seatB).events.length = 0
-    const secondVote = await commandOk(swarm.socketOf(seatA), { roomId, command: 'REMATCH' })
+    const secondVote = await swarmCommandOk(swarm, seatA, { roomId, command: 'REMATCH' })
     expect(secondVote.phase).toBe('inviting')
     expect(secondVote.declinedBy).toBeNull()
-    const restarted = await commandOk(swarm.socketOf(seatB), { roomId, command: 'ACCEPT' })
+    const restarted = await swarmCommandOk(swarm, seatB, { roomId, command: 'ACCEPT' })
     expect(restarted.phase).toBe('active')
     expect(restarted.gameType).toBe('LUDO')
     expect(restarted.gameId).toBeTruthy()
@@ -1249,16 +1294,19 @@ describe('real Ludo in a Squad room (P18.01, P18.02, P18.05)', () => {
 
     // --- a voluntary departure aborts the real Ludo game without any result ---
     const leaverSeat = [0, 1, 2, 3].find((seat) => seat !== holderNow)!
-    const leaver = swarm.socketOf(leaverSeat)
     for (const seat of [0, 1, 2, 3]) swarm.watchOf(seat).events.length = 0
-    const left = await emitAck<{ roomId: string; ended: boolean }>(leaver, 'room:leave', {
-      requestId: token('req'),
-      roomId,
-    })
+    const left = await swarmEmit<{ roomId: string; ended: boolean }>(
+      swarm,
+      leaverSeat,
+      'room:leave',
+      {
+        requestId: token('req'),
+        roomId,
+      },
+    )
     expect(left.ok, `room:leave refused: ${JSON.stringify(left)}`).toBe(true)
-    const watcher = [0, 1, 2, 3]
-      .filter((seat) => seat !== leaverSeat)
-      .map((seat) => swarm.watchOf(seat))[0]!
+    const watcherSeat = [0, 1, 2, 3].find((seat) => seat !== leaverSeat)!
+    const watcher = swarm.watchOf(watcherSeat)
     const aborted = await waitForEvent(
       watcher,
       'game:update',
@@ -1278,14 +1326,17 @@ describe('real Ludo in a Squad room (P18.01, P18.02, P18.05)', () => {
     ).toBe(0)
     // A confirmed departure ends the room for everyone: no sync, action or invite survives.
     expect(
-      await emitAck<GameView>(watcher.socket, 'game:sync', { requestId: token('req'), roomId }),
+      await swarmEmit<GameView>(swarm, watcherSeat, 'game:sync', {
+        requestId: token('req'),
+        roomId,
+      }),
     ).toMatchObject({ ok: false, error: { code: ROOM_UNAVAILABLE } })
-    expect(await act(watcher.socket, roomId, view, { type: 'ROLL' })).toMatchObject({
+    expect(await swarmAct(swarm, watcherSeat, roomId, view, { type: 'ROLL' })).toMatchObject({
       ok: false,
       error: { code: ROOM_UNAVAILABLE },
     })
     expect(
-      await command(watcher.socket, { roomId, command: 'INVITE', gameType: 'LUDO' }),
+      await swarmCommand(swarm, watcherSeat, { roomId, command: 'INVITE', gameType: 'LUDO' }),
     ).toMatchObject({
       ok: false,
       error: { code: ROOM_UNAVAILABLE },
