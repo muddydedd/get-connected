@@ -22,6 +22,9 @@ import { fileURLToPath } from 'node:url'
 const here = dirname(fileURLToPath(import.meta.url))
 const repoRoot = resolve(here, '..')
 const webPort = process.env.WEB_PORT?.trim() || '3000'
+const apiPort = process.env.API_PORT?.trim() || '4000'
+const apiTarget = process.env.API_INTERNAL_URL?.trim() || `http://127.0.0.1:${apiPort}`
+const webTarget = `http://127.0.0.1:${webPort}`
 const apiEntry = resolve(repoRoot, 'apps/api/dist/server.js')
 const gatewayEntry = resolve(repoRoot, 'apps/gateway/dist/server.js')
 const nextBin = resolve(repoRoot, 'apps/web/node_modules/next/dist/bin/next')
@@ -98,8 +101,41 @@ process.on('SIGINT', () => void stop(0))
 process.on('SIGTERM', () => void stop(0))
 process.on('SIGHUP', () => void stop(0))
 
-// Order matters only for logs: API and web become ready behind the gateway.
+async function answers(url) {
+  try {
+    const response = await fetch(url, { signal: AbortSignal.timeout(1500), redirect: 'manual' })
+    return response.status < 500
+  } catch {
+    return false
+  }
+}
+
+// The gateway opens the public port. Start it only after the API and Next.js
+// answer on loopback, so the platform's first port probe reaches a ready web
+// app instead of logging a proxy error while Next.js is still booting.
+async function waitForUpstreams(timeoutMs = 90_000) {
+  const deadline = Date.now() + timeoutMs
+  let apiReady = false
+  let webReady = false
+  while (!stopping && !(apiReady && webReady)) {
+    if (!apiReady) apiReady = await answers(`${apiTarget}/api/health/live`)
+    if (!stopping && !webReady) webReady = await answers(`${webTarget}/`)
+    if (apiReady && webReady) return
+    if (Date.now() >= deadline) {
+      console.error(
+        `[start-stack] upstreams not ready after ${Math.round(timeoutMs / 1000)}s (api=${apiReady}, web=${webReady}); starting the gateway anyway`,
+      )
+      return
+    }
+    await new Promise((resolveWait) => setTimeout(resolveWait, 250))
+  }
+}
+
+// API and web come up behind the gateway, in that order.
 launch('api', [apiEntry], resolve(repoRoot, 'apps/api'))
 launch('web', [nextBin, 'start', '-p', webPort, '-H', '127.0.0.1'], resolve(repoRoot, 'apps/web'))
-launch('gateway', [gatewayEntry], resolve(repoRoot, 'apps/gateway'))
-console.log('[start-stack] API, web and gateway started')
+await waitForUpstreams()
+if (!stopping) {
+  launch('gateway', [gatewayEntry], resolve(repoRoot, 'apps/gateway'))
+  console.log('[start-stack] API, web and gateway started')
+}

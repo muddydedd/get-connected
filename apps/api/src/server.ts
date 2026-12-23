@@ -29,6 +29,27 @@ const prisma = createPrismaClient({
   logLevels: env.NODE_ENV === 'development' ? ['warn', 'error'] : ['error'],
 })
 const liveState = createLiveState(env.REDIS_URL, logger)
+// The Redis live-state client connects asynchronously and rejects commands
+// until its socket is ready (enableOfflineQueue is false). Wait for it briefly
+// before wiring the services so the first matchmaking sweep and other timers
+// start against an open connection instead of logging a startup failure on a
+// cold host. In-process live state (development/tests) answers immediately; if
+// Redis is unreachable the API still starts after the timeout and readiness
+// reports the real state.
+async function waitForLiveState(timeoutMs: number): Promise<void> {
+  if (liveState.driver !== 'redis') return
+  const deadline = Date.now() + timeoutMs
+  for (;;) {
+    try {
+      await liveState.ping()
+      return
+    } catch {
+      if (Date.now() >= deadline) return
+      await new Promise<void>((resolveWait) => setTimeout(resolveWait, 100))
+    }
+  }
+}
+await waitForLiveState(8000)
 // One auth service drives both HTTP guards and the socket handshake/guard.
 const auth = createAuthService({
   prisma,
