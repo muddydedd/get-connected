@@ -9,9 +9,20 @@ import {
 import type { PrismaClient } from './generated/prisma/client.js'
 
 /**
+ * Interactive-transaction budget for the seed. The catalog is ~320 sequential
+ * upserts; Prisma's 5 s default is enough on a local database but not on a
+ * slow managed/free instance (Render free PostgreSQL failed the seed with
+ * "A query cannot be executed on an expired transaction. The timeout for this
+ * transaction was 5000 ms"). Same option shape the heavier repository
+ * transactions already use (15-20 s there, more here for 320 round trips).
+ */
+export const SEED_TRANSACTION_OPTIONS = { timeout: 180_000, maxWait: 15_000 } as const
+
+/**
  * Idempotent seed body shared by the CLI entry (prisma/seed.ts) and tests.
  * Running it twice leaves the database in the same state: every write is an
- * upsert keyed by a stable natural key (slug) inside one transaction.
+ * upsert keyed by a stable natural key (slug) inside one transaction with an
+ * explicit timeout so slow managed databases do not expire it mid-seed.
  *
  * Phase 02 seeds non-personal baseline metadata. Phase 03 adds the traceable
  * catalogs read from packages/db/catalog/*.json:
@@ -199,5 +210,5 @@ export async function runSeed(
       orderBy: { key: 'asc' },
       select: { key: true, value: true },
     })
-  })
+  }, SEED_TRANSACTION_OPTIONS)
 }
